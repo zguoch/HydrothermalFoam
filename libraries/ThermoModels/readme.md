@@ -1,0 +1,64 @@
+
+# ThermoModels
+
+**File structure**
+
+```
+.
+├── basic
+|   ├── hydroThermo
+|   |   ├── hydroThermo
+|   |   ├── htHydroThermo
+|   ├── mixture
+|   |   ├── hydrothermalMixture.H
+|   |   ├── hydrothermalMixture.C
+|   └── energy
+|   |   ├── temperatureEnergy.H
+|   |   ├── temperatureEnergy.C
+├── EOSlib
+|   ├── freesteam
+├── species
+|   ├── water
+|   |   ├── waterThermos.C
+|   |   ├── transport
+|   |   ├── thermo
+|   |   ├── equationOfState
+├── Make
+|   ├── files
+|   └── options
+└── readme.md
+```
+
+## basic
+To develop hydrothermal solvers in a much more elegant style. I have to develop some new basic classes.
+
+### hydroThermo
+Because OpenFoam native thermo model doesn't have thermal expansivity and compressibility(see eq. 5 in [Hasenclever et al.(2014)](https://doi.org/10.1038/nature13174)). Therefore I have to define a new thermo model including these two properties.
+**Note that** `hydroThermo` is based on `rhoThermo`, `htHydroThermo` is based on `heRhoThermo`.
+
+**htHydrothermal.C** implements rho(), mu(), alphaP(), betaT() properties update functions.
+
+### mixture
+Because OpenFoam native mixture class, pureMixture, doesn't have right to modify member variables(e.g. SteamState S_, region_ind_) in `htHydrothermo.C`->`calculate()`. But this is important to optimize the properties calculation using `freesteam` or `EOS_H2ONaCl`.
+Therefore I have to define a new mixture class to add a new member function of `cellMixtureModifiable`. **Note that** `hydrothermalMixture` is based on `pureMixture`
+
+HydrothermalSinglePhaseDarcyFoam calls `hydroThermo` in createField.H.
+
+### energy
+OpenFoam have two energy type, enthalpy (h) and interal energy (e), but doesn't have temperature (T) type. To formulate energy conservation equation in terms temperature in hydrothermal modeling, I have to define a new energy class to mark this.
+**Note that** `temperatureEnergy` is based on `sensibleEnthalpy`.
+
+## species
+This folder contains thermophysical models.
+### water
+The properties of water is implemented using freesteam (IAPWS-IF97).
+
+### seawater
+The properties of seawater is implemented using Diresner(2007) equations.
+
+## EOSlib
+This folder contains head files EOS library
+
+### freesteam
+
+### EOS_H2ONaCl

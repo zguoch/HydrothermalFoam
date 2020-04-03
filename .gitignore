@@ -1,0 +1,8 @@
+polyMesh
+.vscode
+doxygen/html/
+test/
+readme.html
+TODO.html
+.DS_Store
+.python-version

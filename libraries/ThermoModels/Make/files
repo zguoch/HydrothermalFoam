@@ -1,0 +1,8 @@
+
+basic/hydroThermo/hydroThermo.C
+
+EOSlib/freesteam/IAPWS-IF97.C
+
+species/water/waterThermos.C
+
+LIB = $(FOAM_USER_LIBBIN)/libHydroThermoPhysicalModels
