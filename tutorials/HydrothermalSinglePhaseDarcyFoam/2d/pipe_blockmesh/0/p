@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [1 -1 -2 0 0 0 0];
 
-internalField   uniform 0;
+internalField   uniform 200e5;
 
 boundaryField
 {
@@ -31,7 +31,9 @@ boundaryField
     }
     bottom
     {
-        type            fixedFluxPressure;
+        //type            HydrothermalMassFluxPressure;
+        //q               uniform -0.0115;
+        type              fixedFluxPressure;
     }
     frontAndBack
     {

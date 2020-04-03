@@ -22,11 +22,11 @@ boundaryField
 {
     left
     {
-        type            zeroGradient;
+        type            noFlux;
     }
     right
     {
-        type            zeroGradient;
+        type            noFlux;
     }
     top
     {

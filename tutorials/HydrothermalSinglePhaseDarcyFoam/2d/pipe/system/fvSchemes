@@ -31,8 +31,7 @@ divSchemes
 {
     default         none;
     div(phi,T)      Gauss vanLeer;
-    //div((phi|interpolate(rho)),T) Gauss vanLeer;
-    div((phi*interpolate(cp_f)),T) Gauss vanLeer;
+    div((phi*interpolate(Cp)),T) Gauss vanLeer;
 }
 
 laplacianSchemes

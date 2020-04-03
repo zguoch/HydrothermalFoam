@@ -35,7 +35,7 @@ boundaryField
         type            inletOutlet;
         phi                     phi;
         inletValue      uniform 278.15;
-        value           uniform 0;
+        value           uniform 278.15;
     }
     bottom
     {
