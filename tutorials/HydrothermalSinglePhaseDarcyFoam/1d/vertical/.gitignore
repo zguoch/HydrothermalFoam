@@ -1,0 +1,12 @@
+*/
+log.*
+pid*
+log*
+*.csv
+
+!0
+!constant
+!system
+!*.sh
+!gmsh
+gmsh/*.msh
