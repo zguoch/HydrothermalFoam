@@ -1,0 +1,56 @@
+[![Generic badge](https://img.shields.io/badge/Doxygen-Documentation-<COLOR>.svg)](https://gmdpapers.gitlab.io/hydrothermalfoam/)
+[![Generic badge](https://img.shields.io/badge/Online-Manual-<COLOR>.svg)](https://gmdpapers.gitlab.io/hydrothermalfoam/manual/)
+[![pipelinestate](https://gitlab.com/hydrothermal-openfoam/hydrothermalfoam/badges/master/pipeline.svg)](https://gitlab.com/gmdpapers/hydrothermalfoam/pipelines)
+
+
+
+# Build
+
+**build solvers**
+1. `cd solvers`
+2. `./Allwmake`
+
+**build libraries**
+1. `cd libraries`
+2. `./Allmake`
+
+
+## Solvers
+
+* HydrothermalSinglePhaseDarcyFoam
+
+## libraries
+### BoundaryConditions
+* HydrothermalHeatFlux
+* HydrothermalMassFluxPressure
+* SubmarinePressure
+* noFlux
+
+### Thermophysical Models
+* water
+
+example of **thermophysicalProperties** file
+
+```c++
+thermoType
+{
+    type            htHydroThermo;
+    mixture         pureMixture;
+    transport       IAPWS;
+    thermo          IAPWS;
+    equationOfState IAPWS;
+    specie          specie;
+    energy          temperature;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       18;
+    }
+}
+```
+
+# Debug
+The crash problem are mostly due to complex number, e.g. using `sqrt` to calculate squart root of a negative value. negative value to `log`, etc.
