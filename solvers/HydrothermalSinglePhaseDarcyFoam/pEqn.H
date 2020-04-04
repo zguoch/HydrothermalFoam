@@ -42,12 +42,8 @@
         pEqn.solve();
         if (pimple.finalNonOrthogonalIter())
         {
-            // option 1: calculate velocity using Darcy's law directly, calculate velocity in this way will cause unstable issue
-            // U=-permeability/mu*(fvc::grad(p)-rho*g);
-
             // option 2: using flux reconstruct velocity, magic function of reconstruct
             phi = phiHbyA + pEqn.flux();
-
             U = HbyA + rAU*fvc::reconstruct((phig + pEqn.flux())/rhorAUf);
             U.correctBoundaryConditions();
         }

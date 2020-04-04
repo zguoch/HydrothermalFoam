@@ -52,5 +52,42 @@ mixture
 }
 ```
 
+* simple
+
+```c++
+thermoType
+{
+    type            htHydroThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          const;
+    equationOfState Boussinesq;
+    specie          specie;
+    energy          temperature; //sensibleEnthalpy, temperature
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       18;
+    }
+    equationOfState
+    {
+        rho0            1000;
+        T0              273.15;
+        beta            0.001;
+    }
+    thermodynamics
+    {
+        Cp          5100;
+    }
+    transport
+    {
+        mu          0.0001;
+    }
+}
+```
+
 # Debug
 The crash problem are mostly due to complex number, e.g. using `sqrt` to calculate squart root of a negative value. negative value to `log`, etc.
