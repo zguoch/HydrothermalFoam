@@ -1,0 +1,14 @@
+*.log
+*.aux
+*.bbl
+*.blg
+*.gz
+*.pdf
+*.vtk
+Out_*
+*_log*
+
+
+
+.DS_Store
+.vscode/
