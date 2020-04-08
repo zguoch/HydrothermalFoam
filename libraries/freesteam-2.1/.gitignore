@@ -6,3 +6,4 @@ libfreesteam.*
 examples/freesteam_test
 .sconf_temp/
 freesteam-config
+libfreesteam.dylib
