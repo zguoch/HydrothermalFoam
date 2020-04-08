@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/2.10.0/github-markdown.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.13.1/highlight.min.js">
+<link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
+<link rel="stylesheet" href="https://gitcdn.xyz/repo/goessner/mdmath/master/css/texmath.css">
+<link rel="stylesheet" href="https://gitcdn.xyz/repo/goessner/mdmath/master/css/vscode-texmath.css">
+
+</head><body>
+<h1 id="dockere5aeb9e599a8e79a84e588b6e4bd9ce5928ce58f91e5b883-1" data-line="0" class="code-line">Docker容器的制作和发布</h1>
+<h2 id="e5b09de8af95e59ca8mace4b88ae9809ae8bf87dockere4bdbfe794a8openfoam-1" data-line="2" class="code-line">尝试在Mac上通过Docker使用OpenFOAM</h2>
+<p data-line="3" class="code-line">按照OpenFOAM官方的在<a href="https://openfoam.org/download/7-macos/" data-href="https://openfoam.org/download/7-macos/">Mac OS平台的安装指南</a>,</p>
+<ol>
+<li data-line="5" class="code-line"><strong>安装docker</strong> ：
+这一步很简单，直接下载mac版的<a href="https://docs.docker.com/docker-for-mac/install/" data-href="https://docs.docker.com/docker-for-mac/install/">docker安装文件</a>，双击安装。
+安装完成后在桌面顶部的工具栏里面会显示docker的图标，
+点击图标可以看到<code>Docker Desktop is running</code>的绿色状态，表示已经安装成功且已经在运行了。
+以下有几个常用的命令可以在终端直接使用：</li>
+</ol>
+<pre><code data-line="10" class="code-line language-bash"><div><span class="hljs-comment"># 1. 查看docker的版本号</span>
+docker --version
+<span class="hljs-comment"># 2. 从docker仓库中抓取一个镜像</span>
+docker image pull library/hello-world
+<span class="hljs-comment"># 3. 查看现在可用的镜像</span>
+docker image ls
+docker image rm [imageName] <span class="hljs-comment"># 删除镜像</span>
+<span class="hljs-comment"># 4. 运行一个镜像：从镜像生成一个容器</span>
+docker container run hello-world
+<span class="hljs-comment"># 5. 查看正在运行的容器的信息，包括id</span>
+docker container ls
+docker container ls --all  <span class="hljs-comment">#列出所有容器，包括已经终止的</span>
+<span class="hljs-comment"># 6. 终止一个运行的容器:容器的id可以通过docker container ls来获取</span>
+docker container <span class="hljs-built_in">kill</span> [container id]
+</div></code></pre>
+<ol start="2">
+<li data-line="27" class="code-line"><strong>安装openfoam7-macos</strong></li>
+</ol>
+<pre><code data-line="29" class="code-line"><code><div>curl --create-dirs -o ~/OpenFOAM_Docker/openfoam7-macos http://dl.openfoam.org/docker/openfoam7-macos
+chmod 755 ~/OpenFOAM_Docker/openfoam7-macos 
+</div></code></code></pre>
+<ol start="3">
+<li data-line="34" class="code-line"><strong>设置Xquartz</strong>
+因为OpenFOAM运行的ubuntu镜像的容器，可视化界面是依托Xquartz的，所以需要安装最新版的Xquartz，并且需要做如下设置</li>
+</ol>
+<ul>
+<li data-line="36" class="code-line">Start XQuartz.</li>
+<li data-line="37" class="code-line">Select XQuartz → Preferences → Security</li>
+<li data-line="38" class="code-line">Check “Allow connections from network clients” and “Authenticate connections”.</li>
+<li data-line="39" class="code-line">Shut down and Restart XQuartz.</li>
+</ul>
+<ol start="4">
+<li data-line="41" class="code-line"><strong>创建镜像</strong></li>
+</ol>
+<pre><code data-line="43" class="code-line language-bash"><div>curl -o ~/OpenFOAM_Docker/openfoam-macos-file-system http://dl.openfoam.org/docker/openfoam-macos-file-system
+chmod 755 ~/OpenFOAM_Docker/openfoam-macos-file-system
+</div></code></pre>
+<p data-line="47" class="code-line">对镜像的操作</p>
+<pre><code data-line="48" class="code-line language-bash"><div>openfoam-macos-file-system -s 20 create <span class="hljs-comment">#: creates a 20GB file system.</span>
+openfoam-macos-file-system mount <span class="hljs-comment">#: mounts the file system.</span>
+openfoam-macos-file-system unmount <span class="hljs-comment">#: unmounts the file system.</span>
+openfoam-macos-file-system automount <span class="hljs-comment">#: mounts the file system, automatically on machine boot.</span>
+openfoam-macos-file-system delete <span class="hljs-comment">#: deletes the file system permanently, losing all data.</span>
+</div></code></pre>
+<h2 id="e588b6e4bd9cdockere5aeb9e599a8-e59ca8e5ae98e696b9e5aeb9e599a8e59fbae7a180e4b88ae4bfaee694b9e68f90e4baa4-1" data-line="56" class="code-line">制作docker容器: 在官方容器基础上修改提交</h2>
+<ol>
+<li data-line="58" class="code-line">基于官方OpenFOAM镜像创建一个容器，并命名该容器为<code>openfoam</code></li>
+</ol>
+<pre><code data-line="59" class="code-line"><code><div>docker run -it -d --name openfoam openfoam/openfoam7-paraview56
+</div></code></code></pre>
+<ol start="2">
+<li data-line="62" class="code-line">以root用户运行容器</li>
+</ol>
+<pre><code data-line="63" class="code-line"><code><div>docker exec -u 0 -it openfoam /bin/bash
+</div></code></code></pre>
+<ol start="3">
+<li data-line="67" class="code-line">查看用户名并修改密码</li>
+</ol>
+<pre><code data-line="68" class="code-line"><code><div>apt-get update 
+apt-get install sudo
+cat /etc/passwd| cut -f 1 -d :
+passwd openfoam
+chmod 666 /etc/sudoers
+vim /etc/sudoers  # openfoam ALL=(ALL) ALL
+chmod 444 /etc/sudoers
+</div></code></code></pre>
+<p data-line="78" class="code-line">现在可以以普通用户身份运行容器了，<code>docker exec openfoam</code>，默认的用户名为openfoam，在里面可以用sudo命令了</p>
+<ol start="3">
+<li data-line="80" class="code-line">安装ohmyzsh</li>
+</ol>
+<pre><code data-line="82" class="code-line"><code><div>apt-get install zsh
+apt-get install git
+sh -c &quot;$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)&quot;
+sudo chown -R openfoam:openfoam /home/openfoam/.zsh_history
+</div></code></code></pre>
+<ol start="4">
+<li data-line="89" class="code-line">打包新镜像</li>
+</ol>
+<pre><code data-line="90" class="code-line"><code><div></div></code></code></pre>
+
+</body></html>
