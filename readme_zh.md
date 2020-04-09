@@ -9,19 +9,19 @@
 点击图标可以看到`Docker Desktop is running`的绿色状态，表示已经安装成功且已经在运行了。
 以下有几个常用的命令可以在终端直接使用：
 ```bash
-# 1. 查看docker的版本号
+# 1. check docker version
 docker --version
-# 2. 从docker仓库中抓取一个镜像
+# 2. pull docker image from dockerhub
 docker image pull library/hello-world
-# 3. 查看现在可用的镜像
+# 3. check available local images
 docker image ls
-docker image rm [imageName] # 删除镜像
-# 4. 运行一个镜像：从镜像生成一个容器
-docker container run hello-world
-# 5. 查看正在运行的容器的信息，包括id
+docker image rm [imageName] # remove a docker
+# 4. run a container from a image
+docker container run hydrothermalfoam
+# 5. check information of container
 docker container ls
-docker container ls --all  #列出所有容器，包括已经终止的
-# 6. 终止一个运行的容器:容器的id可以通过docker container ls来获取
+docker container ls --all  #list all the containers
+# 6. terminate a container
 docker container kill [container id]
 ```
 
@@ -89,5 +89,8 @@ sudo chown -R openfoam:openfoam /home/openfoam/.zsh_history
 
 4. 打包新镜像
 ```
+docker tag hydrothermalfoam zguo/hydrothermalfoam:1.0 #打标签
+docker commit openfoam hydrothermalfoam #生成镜像
+docker push zguo/hydrothermalfoam:1.0 #上传
 ```
 

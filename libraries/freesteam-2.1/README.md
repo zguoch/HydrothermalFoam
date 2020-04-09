@@ -5,6 +5,9 @@
 ## scons
 scons是一个类似make的工具，可以使用`brew install scons`进行安装
 
+## gsl库
+编译freesteam必须要gsl库，ubuntu下可以用命令`sudo apt-get install libgsl0-dev`进行安装。
+
 ## python2
 freestream的scons配置文件是python2的语法，因此需要在当前目录下将python环境切换为python2，可以使用命令`pyenv local anaconda2-5.0.1`进行切换，前提是你已经安装了pyenv并使用pyenv安装了anaconda2。可以使用`pyenv versions`查看有哪些python版本可以用，如果当前系统下没有python2，可以使用`pyenv install --list`查看有哪些可以安装，选中其一并使用`pyenv install anaconda2-xxxx`进行安装。
 
