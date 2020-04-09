@@ -28,7 +28,6 @@ Quick Start
    
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
    :caption: Contents
 
@@ -38,7 +37,6 @@ Quick Start
 
 
 .. toctree::
-   :hidden:
    :maxdepth: 3
    :caption: Tutorials
 
