@@ -1,0 +1,11 @@
+*/
+0/permeability
+log.*
+pid*
+log*
+
+!0
+!constant
+!system
+!*.sh
+!gmsh

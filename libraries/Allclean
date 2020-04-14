@@ -2,12 +2,6 @@
 cd ${0%/*} || exit 1    # run from this directory
 set -x
 
-# cp freesteam library to $FOAM_USER_LIBBIN
-cp freesteam-2.1/lib* $FOAM_USER_LIBBIN
-
-# build customized boundary conditions 
-wmake BoundaryConditions
-
-# build new defined thermophysical models 
-wmake ThermoModels
+wclean BoundaryConditions
+wclean ThermoModels
 
