@@ -70,7 +70,6 @@ functions
             const label cellZoneID = mesh().cellZones().findZoneID("hole");
             const cellZone& cells = mesh().cellZones()[cellZoneID];
             // 4. Change filed value with time in the specific zone 
-            
             if(time>(864000000*3))
             {
                 forAll(cells, i)

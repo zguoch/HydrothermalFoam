@@ -31,13 +31,11 @@ boundaryField
     }
     top
     {
-        type            fixedValue;
-        value           $internalField;
+        type            zeroGradient;
     }
     bottom
     {
-        type            fixedValue;
-        value           $internalField;
+        type            zeroGradient;
     }
     frontAndBack
     {
