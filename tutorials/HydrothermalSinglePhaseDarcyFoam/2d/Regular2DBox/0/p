@@ -22,11 +22,11 @@ boundaryField
 {
     left
     {
-        type            fixedFluxPressure;
+        type            noFlux;
     }
     right
     {
-        type            fixedFluxPressure;
+        type            noFlux;
     }
     top
     {
@@ -35,7 +35,7 @@ boundaryField
     }
     bottom
     {
-        type            fixedFluxPressure;
+        type            noFlux;
     }
     frontAndBack
     {

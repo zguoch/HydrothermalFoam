@@ -35,9 +35,9 @@ boundaryField
     }
     bottom
     {
-        //type            HydrothermalMassFluxPressure;
-        //q               uniform -0.0115;
-        type              fixedFluxPressure;
+        type            HydrothermalMassFluxPressure;
+        q               uniform -0.0115;
+        //type              fixedFluxPressure;
     }
     wall
     {

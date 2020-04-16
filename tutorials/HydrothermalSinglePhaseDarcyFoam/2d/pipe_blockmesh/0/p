@@ -22,7 +22,7 @@ boundaryField
 {
     sidewalls
     {
-        type            fixedFluxPressure;
+        type            noFlux;
     }
     top
     {

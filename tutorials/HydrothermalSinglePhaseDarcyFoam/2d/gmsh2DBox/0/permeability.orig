@@ -23,23 +23,19 @@ boundaryField
 {
     left
     {
-        type            fixedValue;
-        value           $internalField;
+        type            zeroGradient;
     }
     right
     {
-        type            fixedValue;
-        value           $internalField;
+        type            zeroGradient;
     }
     top
     {
-        type            fixedValue;
-        value           $internalField;
+        type            zeroGradient;
     }
     bottom
     {
-        type            fixedValue;
-        value           $internalField;
+        type            zeroGradient;
     }
     frontAndBack
     {

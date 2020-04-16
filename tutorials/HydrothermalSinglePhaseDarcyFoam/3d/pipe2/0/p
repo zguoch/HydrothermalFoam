@@ -9,43 +9,41 @@ FoamFile
 {
     version     2.0;
     format      ascii;
-    class       volVectorField;
-    object      U;
+    class       volScalarField;
+    object      p;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensions      [0 1 -1 0 0 0 0];
+dimensions      [1 -1 -2 0 0 0 0];
 
-internalField   uniform (0 0 0);
+internalField   uniform 300e5;
 
 boundaryField
 {
     left
     {
-        type            zeroGradient;
+        type            noFlux;
     }
     right
     {
-        type            zeroGradient;
+        type            noFlux;
     }
     top
     {
-        //type            freestreamVelocity;
-        //freestreamValue uniform (0 0 0);
-        type            zeroGradient;
+        type            fixedValue;
+        value           uniform 200e5; //200 bar
     }
     bottom
     {
-        type            fixedValue;
-        value       uniform (0 5e-7 0);
+        type            fixedFluxPressure;
     }
     wall
     {
-        type            zeroGradient;
+        type            noFlux;
     }
     frontAndBack
     {
-        type            empty;
+        type            fixedFluxPressure;
     }
 }
 
