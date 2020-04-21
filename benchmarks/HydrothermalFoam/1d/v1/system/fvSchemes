@@ -30,7 +30,7 @@ gradSchemes
 divSchemes
 {
     default         none;
-    div((phi*interpolate(cp_f)),T) Gauss upwind;
+    div((phi*interpolate(Cp)),T) Gauss upwind;
 }
 
 laplacianSchemes

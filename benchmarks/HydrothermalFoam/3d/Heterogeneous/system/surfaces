@@ -2,7 +2,7 @@
 cuttingPlane
 {
     type            surfaces;
-    libs            ("libsampling.dylib");
+    libs            ("libsampling.so");
 
     writeControl    writeTime;
 

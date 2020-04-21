@@ -50,15 +50,16 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "/usr/local/lib/libfreesteam.dylib.1.0" 
-    "libHydrothermalBoundaryConditions.dylib"
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );
 
 functions
 {
     calPlumeT
     {
-        libs                ("libutilityFunctionObjects.dylib");
+        libs                ("libutilityFunctionObjects.so");
         type                coded;
         enabled             true;
         writeControl        timeStep;

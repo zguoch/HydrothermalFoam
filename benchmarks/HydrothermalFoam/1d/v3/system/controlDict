@@ -50,8 +50,9 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "/usr/local/lib/libfreesteam.dylib.1.0" 
-    "libPureWaterThermophysicalModels.dylib"
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );
 
 functions
@@ -59,7 +60,7 @@ functions
     linesample
     {
         type            sets;
-        functionObjectLibs  ("libsampling.dylib");
+        functionObjectLibs  ("libsampling.so");
         writeControl        writeTime;
         outputInterval      1;
         interpolationScheme     cellPoint;

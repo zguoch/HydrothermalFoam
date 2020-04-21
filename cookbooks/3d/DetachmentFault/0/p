@@ -23,7 +23,7 @@ boundaryField
     top
     {
         type            submarinePressure;
-        value           uniform 0;
+        value           uniform 300e5;
     }
     bottom
     {

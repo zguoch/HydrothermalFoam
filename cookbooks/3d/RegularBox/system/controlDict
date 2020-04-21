@@ -46,7 +46,7 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "/usr/local/lib/libfreesteam.dylib.1.0" 
-    "libdarcyFluxPressure.dylib" 
-    "/Users/zguo/Downloads/PROST-4.1/libsteam4.a"
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );

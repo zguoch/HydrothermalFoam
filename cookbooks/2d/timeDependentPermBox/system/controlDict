@@ -46,15 +46,15 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "libfreesteam.dylib" 
-    "libHydrothermalBoundaryConditions.dylib"
-    "libHydroThermoPhysicalModels.dylib"
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );
 functions
 {
     changePermeability
     {
-        libs                ("libutilityFunctionObjects.dylib");
+        libs                ("libutilityFunctionObjects.so");
         type                coded;
         enabled             true;
         writeControl        runTime;

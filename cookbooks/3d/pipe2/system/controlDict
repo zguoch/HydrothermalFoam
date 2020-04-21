@@ -52,5 +52,7 @@ maxCo           1;
 
 libs 
 ( 
-    "/usr/local/lib/libfreesteam.dylib.1.0" 
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );

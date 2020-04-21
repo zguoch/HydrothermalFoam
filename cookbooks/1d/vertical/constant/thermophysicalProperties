@@ -21,9 +21,9 @@ thermoType
     mixture         pureMixture;
     transport       IAPWS;
     thermo          IAPWS;
-    equationOfState IAPWS;
+    equationOfState IAPWS; //Boussinesq
     specie          specie;
-    energy          temperature;
+    energy          temperature; //sensibleEnthalpy
 }
 
 mixture

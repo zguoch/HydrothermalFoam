@@ -50,7 +50,7 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "libfreesteam.dylib" 
-    "libHydrothermalBoundaryConditions.dylib"
-    "libHydroThermoPhysicalModels.dylib"
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );

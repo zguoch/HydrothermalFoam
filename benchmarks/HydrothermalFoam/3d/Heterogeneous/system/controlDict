@@ -50,8 +50,9 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "/usr/local/lib/libfreesteam.dylib.1.0" 
-    "libHydrothermalBoundaryConditions.dylib"
+    "libfreesteam.so" 
+    "libHydrothermalBoundaryConditions.so"
+    "libHydroThermoPhysicalModels.so"
 );
 
 functions
@@ -59,7 +60,7 @@ functions
     probes
     {
         type        probes;
-        libs  ("libsampling.dylib");
+        libs  ("libsampling.so");
         enabled         true;
         writeControl       timeStep;
         writeInterval      1;
@@ -81,7 +82,7 @@ functions
     cuttingPlane
     {
         type            surfaces;
-        libs            ("libsampling.dylib");
+        libs            ("libsampling.so");
 
         writeControl    writeTime;
 
