@@ -10,7 +10,7 @@ Tutorial
 How to set up a case
 ------------------------------
 
-.. literalinclude:: ../../../../tutorials/HydrothermalSinglePhaseDarcyFoam/2d/Regular2DBox/constant/thermophysicalProperties
+.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/constant/thermophysicalProperties
    :language: bash
    :emphasize-lines: 4,5,6
    :linenos:
