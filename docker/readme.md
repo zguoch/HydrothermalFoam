@@ -15,3 +15,5 @@ The working directory on host is `~/HydrothermalFoam_run`, in container is `/hom
 ```
 
 # Video tutorial of quick starting
+
+[![Video: 5 minutes quick start](https://img.youtube.com/vi/6czcxC90gp0/0.jpg)](https://youtu.be/6czcxC90gp0)
