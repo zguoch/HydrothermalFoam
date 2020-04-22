@@ -4,7 +4,11 @@
 
 .. _Gmsh: http://gmsh.info
 
-.. |foam| replace:: HydrothermalFoam
+.. _freesteam: http://freesteam.sourceforge.net
+
+.. _HydrothermalFoam: https://gitlab.com/gmdpapers/hydrothermalfoam
+
+.. |foam| replace:: HydrothermalFoam_
 
 .. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam
 

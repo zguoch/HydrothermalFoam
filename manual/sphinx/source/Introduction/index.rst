@@ -6,32 +6,48 @@ Introduction
 
 .. include:: ../include.rst_
 
-HydrothermalFoam —combination of Hydrothermal and OpenFOAM — is a series of programs or toolbox tended to solve the equations that describe natural hydrothermal convection and minerial reactions in porous media, fractured-porous media. It is primarily developed by Zhikui Guo and Lars Rüpke based on OpenFOAM_, which is a open source C++ library for CFD (Computational Fluid Dynamics). 
-See :cite:`kawada2010formation` for an introduction to non-standard analysis :cite:`kawada2010formation` .
+HydrothermalFoam —combination of **hydrothermal** and **OpenFOAM** — 
+a three dimensional hydro-thermo-transport model designed to resolvefluid flow within submarine hydrothermal circulation systems. 
+HydrothermalFoam has been developed on the OpenFOAMplatform, 
+which is a Finite Volume based C++ toolbox for fluid-dynamic simulations 
+and for developing customized numericalsolvers that provides access to 
+state-of-the-art parallelized solvers and to a wide range of pre- and post-processing tools. 
+We have implemented a porous media Darcy-flow model with associated boundary conditions designed to facilitate numerical 
+simulations of submarine hydrothermal systems. 
+The current implementation is valid for single-phase fluid states and uses apure water equation-of-state (IAPWS-97). 
+We here present the model formulation, OpenFOAM implementation details, anda sequence of 1-D, 2-D and 3-D benchmark tests. 
+The source code repository further includes a number of tutorials that canbe used as starting points 
+for building specialized hydrothermal flow models. 
+
+Features
+===============
+Features of the |foam| are summarized as following:
+
+- **Original characteristics of OpenFOAM**: |foam| keeps all the original characteristics of OpenFoam, for example, file structure of case, syntax of all the input files and output files, mesh, utilities, even part of varable names in the source code are kept the same. This principle has two advantages, one is that it is easy to understand and to use |foam| if you are a OpenFoam user. The other is that it is easy to compar and understand |foam| solver and the other standard solvers in OpenFoam.
+
+- **Mesh**: HydrothermalFoam supports both structured regular mesh and unsructured mesh. The internal structured regular mesh tool, :code:`blockMesh`, is recommended for new users. While Gmsh_ is also an excellent open source unstuctured mesh generator, and there is a utility named :code:`gmshToFoam` can transfoam gmsh to OpenFoam mesh.
+
+- **Boundary conditions**: even though OpenFoam has a lot of build-in boundary conditions, we also developed some specific boundary conditions, e.g. :code:`noFlux`, :code:`HydrothermalHeatFlux` for the specific problem — Hydrothermal system.
 
 
+Information
+=================
 
-.. figure:: /_figures/filetree_main.*
-   :width: 500 px
-   :align: center
+- Development team: `Zhikui Guo <https://orcid.org/0000-0002-0604-0455>`_ , `Lars Rüpke <https://orcid.org/0000-0001-7025-4362>`_
 
-   Folder/file layout of HydrothermalFoam.
+- License: `GNU GeneralPublic License v3.0 <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/LICENSE>`_
 
-The second part of the script shows how to make the color version of
+- Software doi: `10.5281/zenodo.3755648 <https://doi.org/10.5281/zenodo.3755648>`_
 
-Features of the HydrothermalFoam are summarized as following:
+- GitLab repository: `https://gitlab.com/gmdpapers/hydrothermalfoam <https://gitlab.com/gmdpapers/hydrothermalfoam>`_ 
 
-- Original characteristics of OpenFOAM: HydrothermalFoam keeps all the original characteristics of Open- Foam, for example, file structure of case, syntax of all the input files and output files, mesh, utilities, even part of varable names in the source code are kept the same. This principle has two advantages, one is that it is easy to understand and to use HydrothermalFoam if you are a OpenFoam user. The other is that it is easy to compar and understand HydrothermalFoam solver and the other standard solvers in OpenFoam.
+- Docker Hub repository: `zguo/hydrothermalfoam <https://hub.docker.com/repository/docker/zguo/hydrothermalfoam>`_
 
-- Mesh: HydrothermalFoam supports both structured regular mesh and unsructured mesh. The internal structured regular mesh tool, blockMesh, is recommended for new users. While Gmsh_ is also an excellent open source unstuctured mesh generator, and there is a utility named gmshToFoam can transfoam gmsh to OpenFoam mesh.
+Dependent package
+=====================
 
-- Boundary conditions: even though OpenFoam has a lot of build-in boundary conditions, we also developed some specific boundary conditions, e.g. fixedHeatFlux, fixedMassFlux for the specific problem — Hydrothermal system.
+- OpenFOAM_
 
+- freesteam_
 
-
-Acknowledgments
------------------
-
-Cite
-=======
-
+- Gmsh_

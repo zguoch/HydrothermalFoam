@@ -26,14 +26,12 @@
 #
 #------------------------------------------------------------------------------
 
-username="$USER"
-user="$(id -u)"
-home="${1:-$HOME}"
-
+homeInHost="${1:-$HOME}"
+dirInContainer="/home/openfoam/HydrothermalFoam_runs"
+dirInHost="${homeInHost}/HydrothermalFoam_runs"
 imageName="zguo/hydrothermalfoam"
 containerName="hydrothermalfoam"
 displayVar="$DISPLAY"
-
 # List container in docker environment
 echo "*********************************************************"
 echo "List of Container in docker environment:"
@@ -42,15 +40,9 @@ docker ps -a
 echo "**************************************** "
 echo "			"
 echo "Creating Docker OpenFOAM container ${containerName}"
-
 # Create docker container with OpenFOAM environment
-docker run  -it -d --name ${containerName}                  \
-    --workdir="/home/openfoam"                                \
-    -v="${home}/HydrothermalFoam_runs":/home/openfoam/HydrothermalFoam_runs                    \
-    ${imageName}
-
+docker run  -it -d --name ${containerName} --workdir="/home/openfoam" -v=${dirInHost}:${dirInContainer} ${imageName}
 echo "Container ${containerName} was created."
-
 echo "*********************************************************"
 echo "Run the ./startMacOpenFoam  script to launch container"
 echo "*********************************************************"

@@ -3,11 +3,8 @@
 HydrothermalFoam Manual
 =======================================
 
-Welcome to the HydrothermalFoam Manual! Here you'll find resources for using HydrothermalFoam and examples of what
+Welcome to the HydrothermalFoam Manual! Here you will find resources for using HydrothermalFoam and examples of what
 it can do.
-
-Quick Start
------------------
 
 .. raw:: html
 
@@ -21,16 +18,9 @@ Quick Start
    :caption: Contents
 
    Introduction/index.rst
-   Models_Equations/index.rst
    Installation/index.rst
-
-
-.. toctree::
-   :maxdepth: 3
-   :caption: Tutorials
-
+   Models_Equations/index.rst
    Tutorial/index.rst
-
 
 References
 ^^^^^^^^^^^^

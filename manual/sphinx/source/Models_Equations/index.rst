@@ -1,38 +1,20 @@
 .. _models-equations:
 
 **************************
-Models and Equations
+Model description
 **************************
 
 .. include:: ../include.rst_
 
 
-Single phase convection model
-----------------------------------------
+Solver
+=========
 
-
-
-Basic equations
-=======================
-
+The solver is named :code:`HydrothermalSinglePhaseDarcyFoam`.
 
 Boundary conditions
 =======================
 
 
-Single phase anhydrite reaction model
-----------------------------------------
-
-
-
-Govening equations of chemical species transport
-=====================================================================
-
-
-
-Boundary conditions of chemical species
-==============================================
-
-
-Anhydrite reaction and permeability feedback
-==============================================
+Thermophysical model
+=======================

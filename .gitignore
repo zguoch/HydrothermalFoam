@@ -8,3 +8,4 @@ TODO.html
 .DS_Store
 .python-version
 *.json
+*_temp.tex
