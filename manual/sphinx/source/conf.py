@@ -49,7 +49,7 @@ language = 'en'
 smartquotes_action = 'qe'
 # default language to highlight source code
 highlight_language = 'cpp'
-pygments_style = 'monokai'
+pygments_style = 'xcode'
 
 # -- Project configuration ------------------------------------------------
 project = 'HydrothermalFoam'
@@ -123,7 +123,7 @@ latex_elements = {
 }
 # latex_logo='_static/latex_logo.pdf'
 # 设置公式和图片编号依赖于章节
-numfig = True
+numfig = True 
 math_numfig = True
 math_eqref_format = '({number})'
 # 只对make latex有效

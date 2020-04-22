@@ -31,7 +31,6 @@ dirInContainer="/home/openfoam/HydrothermalFoam_runs"
 dirInHost="${homeInHost}/HydrothermalFoam_runs"
 imageName="zguo/hydrothermalfoam"
 containerName="hydrothermalfoam"
-displayVar="$DISPLAY"
 # List container in docker environment
 echo "*********************************************************"
 echo "List of Container in docker environment:"

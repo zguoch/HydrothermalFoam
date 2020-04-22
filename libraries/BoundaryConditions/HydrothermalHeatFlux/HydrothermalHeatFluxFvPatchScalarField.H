@@ -93,7 +93,7 @@ class HydrothermalHeatFlux
 public:
 
     //- Runtime type information
-    TypeName("HydrothermalHeatFlux");
+    TypeName("hydrothermalHeatFlux");
 
 
     // Constructors

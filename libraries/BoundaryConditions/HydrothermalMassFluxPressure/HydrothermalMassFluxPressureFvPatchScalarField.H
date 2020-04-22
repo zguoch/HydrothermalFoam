@@ -74,7 +74,7 @@ class HydrothermalMassFluxPressure
 public:
 
     //- Runtime type information
-    TypeName("HydrothermalMassFluxPressure");
+    TypeName("hydrothermalMassFluxPressure");
 
 
     // Constructors

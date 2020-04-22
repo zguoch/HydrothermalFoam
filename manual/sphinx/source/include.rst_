@@ -6,10 +6,24 @@
 
 .. _freesteam: http://freesteam.sourceforge.net
 
+.. _ParaView: https://www.paraview.org
+
+.. _Tecplot: https://www.tecplot.com
+
 .. _HydrothermalFoam: https://gitlab.com/gmdpapers/hydrothermalfoam
+
+.. _scons: https://scons.org
+
+.. _python 2: https://www.python.org/downloads/release/python-272/
+
+.. _GSL: https://www.gnu.org/software/gsl/doc/html/
+
+.. _freesteam-2.1: http://freesteam.sourceforge.net
 
 .. |foam| replace:: HydrothermalFoam_
 
 .. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam
 
 .. |anhydritefoam| replace:: HydrothermalSinglePhaseDarcyAnhydriteFoam
+
+.. |paper_hydrothermalfoam| replace:: the manuscript(Guo, Ruepke & Tao, 2020)
