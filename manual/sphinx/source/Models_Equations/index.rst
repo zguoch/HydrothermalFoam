@@ -43,27 +43,132 @@ where the pressure equation :eq:`eq:pressure` is derived from continuity equatio
 Boundary conditions
 =======================
 
-The available boundary conditions of temperature and pressure for :code:`HydrothermalSinglePhaseDarcyFoam` are presented below.
+The available boundary conditions (BCs) of temperature and pressure for :code:`HydrothermalSinglePhaseDarcyFoam` are presented below.
+
+.. tip::
+    Syntax of all the input files of OpenFOAM, thus of |foam| is C++ style.
+    The basic form of a boundary condition can be written as following dictionary structure,
+
+    .. code-block:: cpp
+
+        patchName
+        {
+            type    boundaryConditionType; //compulsive
+            value   flotNumber; //compulsive
+            option1 valueOfOption1; //optional
+            option2 valueOfOption2; //optional
+        }
+
+    where :code:`type` and :code:`value` are always compulsive keys, 
+    and sometime the :code:`value` key is just a placeholder but have to be there.
+    :code`option*` represents some optional parameters for a special boundary condition,
+    e.g. :code:`qmax` for :code:`HydrothermalHeatFlux` shown blow.
 
 Basic boundary conditions
 --------------------------------
 
-- :code:`fixedValue`
+- **Empty BC**: :code:`empty`
 
-This is a basic boundary condition
+The empty BC is used and only applied on non-computed patches for one-dimensional and two-dimensional models. See :numref:`lst:BC_empty` for example.
 
-- :code:`zeroGradient`
+.. code-block:: cpp
+    :caption: Example of empty BC for a 2D model
+    :name: lst:BC_empty
 
-dadfafa
+    frontAndBack
+    {
+        type            empty;
+    }
 
-- :code:`fixedGradient`
+- **Fixed value BC**: :code:`fixedValue`
 
-dsfdsa
+This is the basic and commonly used Dirichlet BC in OpenFOAM, 
+:math:`f=f_0\ on\ \partial \Omega`, where :math:`f` denotes some field and :math:`\Omega` represents a boundary patch (*same meaning as belows*).
+See :numref:`lst:BC_fixedValue` for example.
 
-- :code:`fixedFluxPressure`
+.. code-block:: cpp
+    :caption: Example of fixedValue BC
+    :name: lst:BC_fixedValue
 
-- :code:`inletOutlet`
+    bottom
+    {
+        type            fixedValue;
+        value           uniform 473.15;//473.15 K = 200 C
+    }
 
+- **Fixed gradient**: :code:`fixedGradient`
+
+Just like its name, fixedGradient specify a Neumann boundary condition on a patch. 
+:math:`\nabla f=g_0\ on\ \partial \Omega`.
+See :numref:`lst:BC_fixedGradient` for example.
+
+.. code-block:: cpp
+    :caption: Example of fixedGradient BC.
+    :name: lst:BC_fixedGradient
+
+    bottom
+    {
+        type            fixedGradient;
+        gradient        0.005; //required
+    }
+
+- **Zero gradient**: :code:`zeroGradient`
+
+It is a special case of :code:`fixedGradient`. 
+:math:`\nabla f=0\ on\ \partial \Omega`.
+See :numref:`lst:BC_zeroGradient` for example.
+
+.. code-block:: cpp
+    :caption: Example of zeroGradient BC for temperature.
+    :name: lst:BC_zeroGradient
+
+    right
+    {
+        type            zeroGradient;
+    }
+
+.. tip:: 
+    :code:`zeroGradient` **is always applied for permeability**.
+    Because permeability is not a primary variable and thus dont't need to solve it.
+    But we have to regard it as a field variable just like temperature to initialize the field value, because permeability in our model is not always uniform distribution.
+    Therefore we have to specify a boundary condition for permeability.
+
+- **Fixed flux pressure**: :code:`fixedFluxPressure`
+
+This boundary condition sets the pressure gradient to the provided value such that the flux on the boundary is that specified by the velocity boundary condition.
+This :code:`fixedFluxPressure` BC for pressure :code:`p` is commonly combined with :code:`fixedValue` BC for velocity :code:`U`, 
+and of course the velocity field :code:`U` have to be set in :code:`0` folder even though :code:`U` is not a primary variable.
+see :numref:`lst:BC_fixedFluxPressure` for example.
+
+.. tip::
+    We highly recommend the new defined :code:`noFlux` or :code:`hydrothermalMassFluxPressure` (see Pressure_ section) for Neumann boundary condition of pressure.
+
+.. code-block:: cpp
+    :caption: Example of fixedFluxPressure BC
+    :name: lst:BC_fixedFluxPressure
+
+    right
+    {
+        type            fixedFluxPressure;
+    }
+
+- **Inlet and outlet BC**: :code:`inletOutlet`
+
+This is a generic outflow boundary condition and is commonly applied to temperature :code:`T` at seafloor boundary.
+It is a mixed boundary condition that using :code:`zeroGradient` BC when fluid flow out of the boundary and using a :code:`fixedValue` BC when fluid flow into the boundary.
+See :numref:`lst:BC_inletOutlet` for example and options.
+
+.. code-block:: cpp
+    :caption: Example of inletOutlet BC
+    :name: lst:BC_inletOutlet
+
+    top
+    {
+        type            inletOutlet;
+        phi                     phi; //optional
+        inletValue      uniform 278.15; //required, fixed value for inflow
+        value           uniform 278.15; //required, recommend the same value as inletValue
+    }
 
 Customized boundary conditions 
 ------------------------------------
@@ -71,16 +176,47 @@ Customized boundary conditions
 Pressure 
 ^^^^^^^^^^^^^
 
-The HydrothermalSinglePhaseDarcyFoam solver accepts Dirichlet boundary condition or Neumann boundary condition (mass flux related boundary condition).
+The following customized boundary conditions of pressure :code:`p` are designed for seafloor hydrothermal models.
+
+- **Zero mass flux BC**: :code:`noFlux`
+
+This boundary condition is always applied on impermeable insulting boundary, e.g. side wall.
+See :numref:`lst:BC_noFlux` for example and options.
+
+.. code-block:: cpp
+    :caption: Example of noFlux BC
+    :name: lst:BC_noFlux
+
+    left
+    {
+        type            noFlux;
+    }
+    right
+    {
+        type            noFlux;
+    }
 
 
-- :code:`noFlux`
+- **Seafloor BC**: :code:`submarinePressure`
+
+This is a spatial coordinate dependent Dirichlet BC and is derived from :code:`fixedValue` BC.
+The pressure boundary value is the hydrostatic pressure on the boundary patch, 
+which is calculated from coordinate :math:`y` of the patch.
+This is designed for seafloor boundary.
+See :numref:`lst:BC_submarinePressure` for example.
+
+.. code-block:: cpp
+    :caption: Example of submarinePressure BC
+    :name: lst:BC_submarinePressure
+
+    top
+    {
+        type            submarinePressure;
+    }
 
 
-- :code:`submarinePressure`
 
-
-- :code:`hydrothermalMassFluxPressure`
+- **Mass flux BC**: :code:`hydrothermalMassFluxPressure`
 
 
 :code:`HydrothermalMassFluxPressure`
