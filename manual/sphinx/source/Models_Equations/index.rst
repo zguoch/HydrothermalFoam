@@ -40,6 +40,8 @@ where the pressure equation :eq:`eq:pressure` is derived from continuity equatio
 .. note::
     see |paper_hydrothermalfoam| for details of symbols and mathmatic model description.
 
+.. _sec:boundaryConditions:
+
 Boundary conditions
 =======================
 
@@ -61,13 +63,16 @@ The available boundary conditions (BCs) of temperature and pressure for :code:`H
 
     where :code:`type` and :code:`value` are always compulsive keys, 
     and sometime the :code:`value` key is just a placeholder but have to be there.
-    :code`option*` represents some optional parameters for a special boundary condition,
+    :code:`option*` represents some optional parameters for a special boundary condition,
     e.g. :code:`qmax` for :code:`HydrothermalHeatFlux` shown blow.
 
 Basic boundary conditions
 --------------------------------
 
-- **Empty BC**: :code:`empty`
+.. _sec:BC_empty:
+
+Empty BC: :code:`empty`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The empty BC is used and only applied on non-computed patches for one-dimensional and two-dimensional models. See :numref:`lst:BC_empty` for example.
 
@@ -80,7 +85,10 @@ The empty BC is used and only applied on non-computed patches for one-dimensiona
         type            empty;
     }
 
-- **Fixed value BC**: :code:`fixedValue`
+.. _sec:BC_fixedValue:
+
+Fixed value BC: :code:`fixedValue`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This is the basic and commonly used Dirichlet BC in OpenFOAM, 
 :math:`f=f_0\ on\ \partial \Omega`, where :math:`f` denotes some field and :math:`\Omega` represents a boundary patch (*same meaning as belows*).
@@ -96,7 +104,10 @@ See :numref:`lst:BC_fixedValue` for example.
         value           uniform 473.15;//473.15 K = 200 C
     }
 
-- **Fixed gradient**: :code:`fixedGradient`
+.. _sec:BC_fixedGradient:
+
+Fixed gradient: :code:`fixedGradient`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Just like its name, fixedGradient specify a Neumann boundary condition on a patch. 
 :math:`\nabla f=g_0\ on\ \partial \Omega`.
@@ -112,7 +123,10 @@ See :numref:`lst:BC_fixedGradient` for example.
         gradient        0.005; //required
     }
 
-- **Zero gradient**: :code:`zeroGradient`
+.. _sec:BC_zeroGradient:
+
+Zero gradient: :code:`zeroGradient`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 It is a special case of :code:`fixedGradient`. 
 :math:`\nabla f=0\ on\ \partial \Omega`.
@@ -133,7 +147,10 @@ See :numref:`lst:BC_zeroGradient` for example.
     But we have to regard it as a field variable just like temperature to initialize the field value, because permeability in our model is not always uniform distribution.
     Therefore we have to specify a boundary condition for permeability.
 
-- **Fixed flux pressure**: :code:`fixedFluxPressure`
+.. _sec:BC_fixedFluxPressure:
+
+Fixed flux pressure: :code:`fixedFluxPressure`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This boundary condition sets the pressure gradient to the provided value such that the flux on the boundary is that specified by the velocity boundary condition.
 This :code:`fixedFluxPressure` BC for pressure :code:`p` is commonly combined with :code:`fixedValue` BC for velocity :code:`U`, 
@@ -141,7 +158,7 @@ and of course the velocity field :code:`U` have to be set in :code:`0` folder ev
 see :numref:`lst:BC_fixedFluxPressure` for example.
 
 .. tip::
-    We highly recommend the new defined :code:`noFlux` or :code:`hydrothermalMassFluxPressure` (see Pressure_ section) for Neumann boundary condition of pressure.
+    We highly recommend the new defined :code:`noFlux` or :code:`hydrothermalMassFluxPressure` (see :numref:`sec:BC_pressure`, :numref:`sec:BC_hydrothermalMassFluxPressure`) for Neumann boundary condition of pressure.
 
 .. code-block:: cpp
     :caption: Example of fixedFluxPressure BC
@@ -152,7 +169,10 @@ see :numref:`lst:BC_fixedFluxPressure` for example.
         type            fixedFluxPressure;
     }
 
-- **Inlet and outlet BC**: :code:`inletOutlet`
+.. _sec:BC_inletOutlet:
+
+Inlet and outlet BC: :code:`inletOutlet`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This is a generic outflow boundary condition and is commonly applied to temperature :code:`T` at seafloor boundary.
 It is a mixed boundary condition that using :code:`zeroGradient` BC when fluid flow out of the boundary and using a :code:`fixedValue` BC when fluid flow into the boundary.
@@ -170,15 +190,17 @@ See :numref:`lst:BC_inletOutlet` for example and options.
         value           uniform 278.15; //required, recommend the same value as inletValue
     }
 
-Customized boundary conditions 
-------------------------------------
+.. _sec:BC_pressure:
 
-Pressure 
-^^^^^^^^^^^^^
+Customized boundary conditions for pressure
+----------------------------------------------
 
 The following customized boundary conditions of pressure :code:`p` are designed for seafloor hydrothermal models.
 
-- **Zero mass flux BC**: :code:`noFlux`
+.. _sec:BC_noFlux:
+
+Zero mass flux BC: :code:`noFlux`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This boundary condition is always applied on impermeable insulting boundary, e.g. side wall.
 See :numref:`lst:BC_noFlux` for example and options.
@@ -196,8 +218,10 @@ See :numref:`lst:BC_noFlux` for example and options.
         type            noFlux;
     }
 
+.. _sec:BC_submarinePressure:
 
-- **Seafloor BC**: :code:`submarinePressure`
+Seafloor BC: :code:`submarinePressure`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 This is a spatial coordinate dependent Dirichlet BC and is derived from :code:`fixedValue` BC.
 The pressure boundary value is the hydrostatic pressure on the boundary patch, 
@@ -214,9 +238,10 @@ See :numref:`lst:BC_submarinePressure` for example.
         type            submarinePressure;
     }
 
+.. _sec:BC_hydrothermalMassFluxPressure:
 
-
-- **Mass flux BC**: :code:`hydrothermalMassFluxPressure`
+Mass flux BC: :code:`hydrothermalMassFluxPressure`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 According Darcy's law :eq:`eq:darcy`, 
 gradient of pressure can be expressed by velocity, thus expressed by mass flux.
@@ -236,10 +261,13 @@ where :code:`q` in the dictionary denotes mass flux value with unit of :math:`kg
 If mass flux represents inflow through the boundary, 
 the value is negative, otherwist is positive.
 
-Temperature
-^^^^^^^^^^^^^^
+Customized boundary conditions for temperature
+--------------------------------------------------
 
-- **Heat flux BC**: :code:`hydrothermalHeatFlux`
+.. _sec:BC_hydrothermalHeatFlux:
+
+Heat flux BC: :code:`hydrothermalHeatFlux`
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 A commonly used Neumann boundary condition of temperature :code:`T` in hydrothermal modeling is heat flux (:math:`W/m^2`) BC.
 For example, it is applied on bottom boundary representing heat source.
@@ -356,12 +384,14 @@ Properties
 
 The parameters in the governing equations can be classified as transport and thermophysical properties.
 
+.. _sec:transportProperties:
+
 Transport properties
 --------------------------
 
 The transport properties in |foam| are :code:`porosity`, thermal conductivity :code:`kr` of rock, 
 specific heat capacity :code:`cp_rock` of rock, 
-density :code:`rho_rock` or rock.
+density :code:`rho_rock` of rock.
 All the transport properties are stored in :code:`constant/transportProperties` file, see :numref:`lst:transportProperties` for example.
 
 .. literalinclude:: ../../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/transportProperties
@@ -374,6 +404,8 @@ All the transport properties are stored in :code:`constant/transportProperties` 
 
 .. note::
     The head (line 1-8 in :numref:`lst:transportProperties`) of the transportProperties file always keep the same, users just need to modify the transport properties (line 10-12 in :numref:`lst:transportProperties`) for a specific hydrothermal system.
+
+.. _sec:thermophysicalProperties:
 
 Thermophysical properties
 -------------------------------
@@ -394,7 +426,7 @@ the usage of water :code:`htHydroThermo` is shown in :numref:`lst:thermophysical
 
 .. note::
     :code:`htHydroThermo` is the unique support thermophysical model for solver of :code:`HydrothermalSinglePhaseDarcyFoam` so far. 
-    Therefore, please always copy :numref:`lst:thermophysicalProperties` and save it in file of :code:`constant/thermophysicalProperties`.
+    Therefore, **please always copy** :numref:`lst:thermophysicalProperties` **and save it in file of** :code:`constant/thermophysicalProperties`.
 
 .. warning::
     The temperature and pressure limitation of :code:`htHydroThermo` are :math:`[273.15, 1073.15]\ K` and :math:`[10^5, 10^8]\ Pa`, respectively. 

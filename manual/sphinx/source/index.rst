@@ -16,6 +16,7 @@ it can do.
 .. toctree::
    :maxdepth: 3
    :caption: Contents
+   :numbered:
 
    Introduction/index.rst
    Installation/index.rst

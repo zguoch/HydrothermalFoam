@@ -13,11 +13,8 @@ FoamFile
     object      T;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-
 dimensions      [0 0 0 1 0 0 0];
-
 internalField   uniform 278.15;     //5 C
-
 boundaryField
 {
     left
@@ -50,5 +47,4 @@ boundaryField
         type            empty;
     }
 }
-
 // ************************************************************************* //

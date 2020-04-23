@@ -10,6 +10,12 @@ function makelatexfigures()
     mv filetree_main.svg ../../$figpath
     mv filetree_main.pdf ../../$figpath
 
+    
+    xelatex casetree_main.tex
+    pdf2svg casetree_main.pdf casetree_main.svg
+    mv casetree_main.svg ../../$figpath
+    mv casetree_main.pdf ../../$figpath
+
     # mv out to the original path
     cd ../../
 }
