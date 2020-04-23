@@ -39,7 +39,10 @@ release = ''
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-extensions = ['sphinx.ext.mathjax', 'jinja','sphinxcontrib.bibtex']
+extensions = ['sphinx.ext.mathjax', 
+              'jinja','sphinxcontrib.bibtex',
+              'matplotlib.sphinxext.plot_directive'
+              ]
 source_encoding = 'utf-8-sig'
 source_suffix = '.rst'
 master_doc = 'index'

@@ -218,17 +218,98 @@ See :numref:`lst:BC_submarinePressure` for example.
 
 - **Mass flux BC**: :code:`hydrothermalMassFluxPressure`
 
+According Darcy's law :eq:`eq:darcy`, 
+gradient of pressure can be expressed by velocity, thus expressed by mass flux.
+See :numref:`lst:BC_hydrothermalMassFluxPressure` for example.
 
-:code:`HydrothermalMassFluxPressure`
+.. code-block:: cpp
+    :caption: Example of hydrothermalMassFluxPressure BC
+    :name: lst:BC_hydrothermalMassFluxPressure
 
-temperature
+    bottom
+    {
+        type    hydrothermalMassFluxPressure;
+        q       uniform -0.015; // inflow
+    }
+
+where :code:`q` in the dictionary denotes mass flux value with unit of :math:`kg/m^2/s`. 
+If mass flux represents inflow through the boundary, 
+the value is negative, otherwist is positive.
+
+Temperature
 ^^^^^^^^^^^^^^
 
-- :code:`hydrothermalHeatFlux`
+- **Heat flux BC**: :code:`hydrothermalHeatFlux`
 
+A commonly used Neumann boundary condition of temperature :code:`T` in hydrothermal modeling is heat flux (:math:`W/m^2`) BC.
+For example, it is applied on bottom boundary representing heat source.
+A basic example is shown in :numref:`lst:BC_hydrothermalHeatFlux`, 
+heat flux on the boundary patch (named :code:`heatsource`) is a constant equal to :math:`5\ W/m^2`.
+
+.. code-block:: cpp
+    :caption: Example of hydrothermalHeatFlux BC
+    :name: lst:BC_hydrothermalHeatFlux
+
+    heatsource
+    {
+        type        HydrothermalHeatFlux;
+        shape       fixed; //Optional, default is fixed.
+        q           uniform 5; //W/m^2
+        value       uniform 0; //Placeholder
+    }
+
+The :code:`hydrothermalHeatFlux` also support Gaussian shape heat flux, see equation :eq:`eq:gauss_hf` and :numref:`fig:gauss_hf`.
+
+.. math::
+    :label: eq:gauss_hf
+
+    q_h(x,z) = q_{min} + (q_{max}-q_{min})e^{-\frac{(x-x_0)^2 + (y-z_0)^2}{2c^2}}
+
+See :numref:`lst:BC_hydrothermalHeatFlux_2D` and :numref:`lst:BC_hydrothermalHeatFlux_3D` for 2D and 3D example, respectively.
+
+.. code-block:: cpp
+    :caption: Example of Gaussian shape heat flux BC for 2D model (see also :numref:`fig:gauss_hf`)
+    :name: lst:BC_hydrothermalHeatFlux_2D
+
+    bottom
+    {
+        type        hydrothermalHeatFlux;
+        q           uniform 0.05; //placeholder
+        value       uniform 0; //placeholder
+        shape       gaussian2d;
+        x0          0;
+        qmax        5;
+        qmin        0.05;
+        c           500;
+    }
+
+.. figure:: /_figures/Gaussian_hf_2d.*
+   :width: 500 px
+   :align: center
+   :name: fig:gauss_hf
+
+   Gaussian shape heat flux curve corresponding to :numref:`lst:BC_hydrothermalHeatFlux_2D`.
+
+.. code-block:: cpp
+    :caption: Example of Gaussian shape heat flux BC for 3D model
+    :name: lst:BC_hydrothermalHeatFlux_3D
+
+    bottom
+    {
+        type        hydrothermalHeatFlux;
+        q           uniform 0.05; //placeholder
+        value       uniform 0; //placeholder
+        shape       gaussian2d;
+        x0          0;
+        z0          0;
+        qmax        5;
+        qmin        0.5;
+        c           500;
+    }
 
 Coded boundary conditions
 --------------------------------------
+
 
 
 Thermophysical model

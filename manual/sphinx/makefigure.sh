@@ -13,6 +13,17 @@ function makelatexfigures()
     # mv out to the original path
     cd ../../
 }
-
+function makepythonfigures()
+{
+    cd figures/python
+    python plot_gaussian_hf.py
+    mv Gaussian_hf_2d.svg ../../$figpath
+    mv Gaussian_hf_2d.pdf ../../$figpath
+    # mv out to the original path
+    cd ../../
+}
 # latex figures
 makelatexfigures
+
+# python figures
+makepythonfigures
