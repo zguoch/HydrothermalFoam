@@ -41,7 +41,6 @@ release = ''
 # ones.
 extensions = ['sphinx.ext.mathjax', 
               'jinja','sphinxcontrib.bibtex',
-              'matplotlib.sphinxext.plot_directive'
               ]
 source_encoding = 'utf-8-sig'
 source_suffix = '.rst'
