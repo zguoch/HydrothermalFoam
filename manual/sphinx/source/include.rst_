@@ -20,6 +20,8 @@
 
 .. _freesteam-2.1: http://freesteam.sourceforge.net
 
+.. _IAPWS-IF97: http://www.iapws.org/relguide/IF97-Rev.html
+
 .. |foam| replace:: HydrothermalFoam_
 
 .. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam

@@ -310,7 +310,92 @@ See :numref:`lst:BC_hydrothermalHeatFlux_2D` and :numref:`lst:BC_hydrothermalHea
 Coded boundary conditions
 --------------------------------------
 
+The :code:`fixedValue` BC metioned above basiclly specifys a constant boundary condition value.
+OpenFOAM provided a so-called dynamic compiling mechanism which allown user define a customized fixed value boundary condition, e.g. a coordinate dependent :code:`fixedValue` BC.
 
+- **Coded fixed value BC**: :code:`codedFixedValue`
 
-Thermophysical model
-=======================
+.. warning::
+    Some programing experience of OpenFOAM, at least C++ is required to use this boundary condition.
+
+An example of a Gaussian shape fixed temperature boundary condition is shown in :numref:`lst:BC_codedFixedValue`.
+
+.. code-block:: bash
+    :caption: Example of Gaussian shape fixed temperature (:code:`T`) BC of a 2D model.
+    :name: lst:BC_codedFixedValue
+    :emphasize-lines: 3,4,5,6,13
+
+    bottom
+    {
+        type    codedFixedValue;
+        value   uniform 873.15; //placeholder
+        name    gaussShapeT;
+        code    #{
+                    scalarField x(this->patch().Cf().component(0)); 
+                    double wGauss=200;
+                    double x0=1000;
+                    double Tmin=573;
+                    double Tmax=873.15;
+                    scalarField T(Tmin+(Tmax-Tmin)*exp(-(x-x0)*(x-x0)/(2*wGauss*wGauss)));
+                    operator==(T);
+                #};
+    }
+
+The code shown in :numref:`lst:BC_codedFixedValue` implements a Dirichlet boundary condition for temperature :code:`T` which varies along **bottom** boundary with coordinate :math:`x`, the temperature distribution curve is shown in :numref:`fig:gauss_T`. 
+In addition, there is also a :code:`codedMixed` BC available for dynamic compiled mixed boundary condition, see `OpenFOAM documentation <https://openfoam.org>`_ for more details. 
+
+.. figure:: /_figures/Gaussian_T_2d.*
+   :width: 500 px
+   :align: center
+   :name: fig:gauss_T
+
+   Gaussian shape temperature curve corresponding to :numref:`lst:BC_codedFixedValue`.
+
+Properties 
+================
+
+The parameters in the governing equations can be classified as transport and thermophysical properties.
+
+Transport properties
+--------------------------
+
+The transport properties in |foam| are :code:`porosity`, thermal conductivity :code:`kr` of rock, 
+specific heat capacity :code:`cp_rock` of rock, 
+density :code:`rho_rock` or rock.
+All the transport properties are stored in :code:`constant/transportProperties` file, see :numref:`lst:transportProperties` for example.
+
+.. literalinclude:: ../../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/transportProperties
+   :language: bash
+   :emphasize-lines: 10-
+   :linenos:
+   :lines: 8-
+   :caption: Example of transport properties.
+   :name: lst:transportProperties
+
+.. note::
+    The head (line 1-8 in :numref:`lst:transportProperties`) of the transportProperties file always keep the same, users just need to modify the transport properties (line 10-12 in :numref:`lst:transportProperties`) for a specific hydrothermal system.
+
+Thermophysical properties
+-------------------------------
+
+The thermophysical properties describe the equation of state (EOS) and thermodynamic properties of a specific fluid, e.g. water.
+For single phase hydrothermal circulation modeling, 
+we developed a `OpenFOAM thermophysical model <https://cfd.direct/openfoam/user-guide/v6-thermophysical/>`_ (named :code:`htHydroThermo`) of water based on IAPWS-IF97_ and `freesteam-2.1`_ project. 
+Similar as other `OpenFOAM thermophysical model <https://cfd.direct/openfoam/user-guide/v6-thermophysical/>`_ for other specific solvers, 
+the usage of water :code:`htHydroThermo` is shown in :numref:`lst:thermophysicalProperties`.
+
+.. literalinclude:: ../../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/thermophysicalProperties
+   :language: bash
+   :emphasize-lines: 12-18
+   :linenos:
+   :lines: 8-
+   :caption: Usage of thermophysical model of :code:`htHydroThermo`.
+   :name: lst:thermophysicalProperties
+
+.. note::
+    :code:`htHydroThermo` is the unique support thermophysical model for solver of :code:`HydrothermalSinglePhaseDarcyFoam` so far. 
+    Therefore, please always copy :numref:`lst:thermophysicalProperties` and save it in file of :code:`constant/thermophysicalProperties`.
+
+.. warning::
+    The temperature and pressure limitation of :code:`htHydroThermo` are :math:`[273.15, 1073.15]\ K` and :math:`[10^5, 10^8]\ Pa`, respectively. 
+    Please make sure the temperature and pressure field value are in the valid range. 

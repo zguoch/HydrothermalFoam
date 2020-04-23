@@ -19,6 +19,11 @@ function makepythonfigures()
     python plot_gaussian_hf.py
     mv Gaussian_hf_2d.svg ../../$figpath
     mv Gaussian_hf_2d.pdf ../../$figpath
+
+    python plot_gaussian_T.py
+    mv Gaussian_T_2d.svg ../../$figpath
+    mv Gaussian_T_2d.pdf ../../$figpath
+
     # mv out to the original path
     cd ../../
 }
