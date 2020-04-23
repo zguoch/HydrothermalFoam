@@ -183,6 +183,62 @@ used to update the explicit non-orthogonal correction of Laplacian term (see Ope
 Mesh generation
 ====================
 
+The are several ways to generat mesh, including OpenFOAM's built-in :code:`blockMesh` application for generating meshes of simple geometries, 
+:code:`snappyHexMesh` application for meshing complex geometries and 
+applications that convert meshes from well known formats into the OpenFOAM format, e.g. :code:`fluentMeshToFoam`, :code:`gmshToFoam`.
+see OpenFOAM user guide-`mesh generation and conversion <https://cfd.direct/openfoam/user-guide/v7-mesh/>` for details.
+
+This section we simply present how to use :code:`blockMesh` and :code:`gmshToFoam` for generating mesh and defining boundary patches.
+
+Simple mesh generation: :code:`blockMesh`
+----------------------------------------------
+
+The mesh is generated from a dictionary file named :code:`blockMeshDict` located in the :code:`system` directory of a case. :code:`blockMesh` reads this dictionary, generates the mesh and writes out the mesh data 
+to :code:`points` and :code:`faces`, 
+:code:`cells` and :code:`boundary` files in the :code:`constant/polyMesh` directory (see :numref:`fig:case_structure_main`).
+
+:code:`blockMesh` decomposes the domain geometry into a set of 1 or more three dimensional, hexahedral blocks. 
+Each block of the geometry is defined by 8 vertices, one at each corner of a hexahedron. 
+An simple example block and vertices numbering is shown in :numref:`fig:blockMesh`.
+The vertices are written in a list so that each vertex can be accessed using its label, 
+remembering that OpenFOAM always uses the C++ convention that the first element of the list has label ‘0’. 
+
+
+.. figure:: /_figures/blockMesh.*
+   :align: center
+   :name: fig:blockMesh
+   :width: 50 %
+
+   The coordinate system and vertices numbering of single block for :code:`blockMesh`.
+
+An example of :code:`blockMeshDict` for describing a 2D box is shown in :numref:`lst:blockMeshDict`.
+The key entries are :code:`vertices`, :code:`blocks` and :code:`boundary`.
+
+- **vertices** contains all three-dimension coordinate of each vertex (line 15-25), e.g. vertex 0 is :code:`(0 $ymin 0)` and the vertex 5 is :code:`($Lx $ymin $Lz)`, the coordinate system is shown in :numref:`fig:blockMesh`.
+
+- **blocks** contains vertex connection of a hexahedron, numbers of cells in each direction and cell expansion ratios. The order of vertex connection is :code:`(0 1 2 3 4 5 6 7)`. :code:`(100 50 1)` means the number of cells in :math:`x`, :math:`y` and :math:`z` direction will be 100, 50 and 1 (for 2D case), respectively. :code:`simpleGrading` is typically set to :code:`(1 1 1)`, see OpenFOAM user gide-`blockMesh <https://cfd.direct/openfoam/user-guide/v7-blockMesh/>`_ for more details.
+
+- **boundary** contains sub-dictionarys for defining boundary patches. The name (e.g. :code:`right` or whatever the user like) of the sub-dictionary is the boundary patch name which will be used in filed data (see :numref:`sec:boundaryConditions`). There are two key entries, :code:`type` and :code:`faces` in each sub-dictionary. The :code:`type` is typically set to :code:`patch` or :code:`empty` for a non-computing boundary patch of a non-three-dimensional case. :code:`faces` is a list of block faces that make up the patch with a user defined name (see lines 43-46 for :code:`right` patch or lines 67-71 for :code:`frontAndBack` patch shown as transparent surface in :numref:`fig:blockMesh`)
+
+.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/blockMeshDict
+   :language: bash
+   :linenos:
+   :lines: 8- 
+   :emphasize-lines: 5-6,10
+   :caption: Example of :code:`blockMeshDict` for a 2D box.
+   :name: lst:blockMeshDict
+
+.. tip::
+   We can also use variable in :code:`blockMeshDict`. 
+   For example :code:`ymin -3000;`, it should be noted that there is no :code:`=` between variable name and value, 
+   and :code:`;` is required. 
+   In addition, the :code:`convertToMeters` keyword specifies a scaling factor by which all vertex coordinates in the mesh description are multiplied, e.g. `convertToMeters 0.01;` scales to mm.
+
+   Then just type :code:`blockMesh` command in the terminal in the root directory of the case after finishing :code:`blockMeshDict`.
+
+Convert gmsh to OpenFOAM: :code:`gmshToFoam`
+-----------------------------------------------
+
 .. _sec:setFields:
 
 Set fields
