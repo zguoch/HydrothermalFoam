@@ -75,7 +75,7 @@ For |foam|, the constant directory always contains three files named :code:`g`, 
 
 - **g** contains gravitational acceleration constant. It is same for basically all cases of OpenFOAM-based solvers. Therefor, please just copy this file from any existed case to a new case.
 
-- **thermophysicalProperties** contains thermophysical model. It is the same for all cases of HydrothermalSinglePhaseDarcy solver, see :numref:`sec:thermophysicalProperties`.
+- **thermophysicalProperties** contains thermophysical model. It is the same for all cases of HydrothermalSinglePhaseDarcyFoam solver, see :numref:`sec:thermophysicalProperties`.
 
 - **transportProperties** contains constant parameters about transport, see :numref:`sec:transportProperties`.
 
@@ -86,11 +86,97 @@ For |foam|, the constant directory always contains three files named :code:`g`, 
 System
 ------------
 
-.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/constant/thermophysicalProperties
+As shown in :numref:`fig:case_structure_main`, 
+the **system** directory contains three compulsive directory files of 
+**controlDict**, **fvSchemes** and **fvSolution**, and optional dictionary file, 
+e.g. **blockMeshDict** for OpenFOAM build-in meshing utility :code:`blockMesh`.
+
+Time and data input/output control
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The **controlDict** dictionary sets time and data input/output control, 
+the commonly used entries for *HydrothermalSinglePhaseDarcyFoam* solver are shown in :numref:`lst:controlDict`.
+See OpenFOAM user guide-`controlDict <https://cfd.direct/openfoam/user-guide/v7-controldict/>`_ for more details of each entry.
+A few entries that need to be emphasized are highlighted in the :numref:`lst:controlDict`.
+
+- **application** specifies solver name, which should be `HydrothermalSinglePhaseDarcyFoam`.
+
+- **libs** contains some shared libraries using in the case. These three libraries listed in **lines 46-48** must be inlcuded in **libs** sub-dictionary for customized thermophysical model and boundary conditions.
+
+.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/controlDict
    :language: bash
-   :emphasize-lines: 4,5,6
    :linenos:
-   :lines: 18-49
+   :lines: 8- 
+   :emphasize-lines: 10, 44-49
+   :caption: Example entries from a :code:`controlDict` dictionary.
+   :name: lst:controlDict
+
+.. note::
+   There are three options (:code:`firstTime, startTime, latestTime`) available for the :code:`startFrom` keyword entry.
+   :code:`startTime` specifies start time for the simulation when :code:`startFrom startTime;`.
+
+Numerical schemes
+^^^^^^^^^^^^^^^^^^^^
+
+The :code:`fvSchemes` dictionary in the :code:`system` directory sets the numerical schemes for terms, 
+such as derivatives in equations, that are calculated during a simulation. 
+The commonly used entries of :code:`fvSchemes` for :code:`HydrothermalSinglePhaseDarcyFoam` solver are shown in :numref:`lst:fvSchemes`.
+See OpenFOAM user guide-`fvSchemes <https://cfd.direct/openfoam/user-guide/v7-fvSchemes/>`_ for more available scheme options of each terms.
+
+As shown in :numref:`lst:fvSchemes`, 
+user have to specify numerical scheme for transient (lines 11-14), 
+gradient of pressure :code:`p` (line 19) and temperature :code:`T` (line 20), 
+laplacian terms (line 33-34), surface interpolation (lines 37-40), surface gradient (lines 42-45).
+In addition, the :code:`fluxRequired` sub-dictionary have to be specified for reconstructing Darcy velocity from flux after solving pressure. 
+See **Model development** section in |paper_hydrothermalfoam| 
+or `source code the solver <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/solvers/HydrothermalSinglePhaseDarcyFoam>`_ 
+for more detail implementation of each terms.
+
+.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/fvSchemes
+   :language: bash
+   :linenos:
+   :lines: 8- 
+   :emphasize-lines: 19,20,26,27,33,34,47-51
+   :caption: Example entries from a :code:`fvSchemes` dictionary.
+   :name: lst:fvSchemes
+
+.. tip::
+   The basic numerical schemes of :code:`HydrothermalSinglePhaseDarcyFoam` solver are shown in :numref:`lst:fvSchemes`, 
+   user can other available schemes of each term (see OpenFOAM-`fvSchemes <https://cfd.direct/openfoam/user-guide/v7-fvSchemes/>`_), 
+   e.g. :code:`Gauss vanLeer` for :code:`div(phi,T)`.
+
+Solution and algorithm control
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The equation solvers, tolerances and algorithms are controlled from the :code:`fvSolution` dictionary 
+in the :code:`system` directory. 
+An example set of entries from the :code:`fvSolution` dictionary required 
+for the :code:`HydrothermalSinglePhaseDarcyFoam` solver is shown in :numref:`lst:fvSolution`.
+See OpenFOAM user guide-`fvSolution <https://cfd.direct/openfoam/user-guide/v7-fvSolution/>`_ for more details of each entry.
+
+As shown in :numref:`lst:fvSolution`, 
+user have to specify linear equations :code:`solver`, :code:`preconditioner`, :code:`tolerance` and :code:`relTol` 
+for pressure  and temperature in sub-dictionary of :code:`p` and :code:`T`, respectively.
+In addition, a sub-dictionary named in format of :code:`*Final` is required as well (see lines 20-24 and 32-36). 
+The prefix of :code:`*` denotes primary variable name, e.g. :code:`p` for pressure.
+The key entry :code:`relTol` is typically set to 0.
+For :code:`HydrothermalSinglePhaseDarcyFoam` solver, key entry :code:`PIMPLE` is also required besides :code:`solvers`, 
+because we adopt :code:`pimple.correctNonOrthogonal()` for non-orthogonal correction.
+The key entry :code:`nNonOrthogonalCorrectors` in :code:`PIMPLE` dictionary specifies repeated solutions of the pressure equation, 
+used to update the explicit non-orthogonal correction of Laplacian term (see OpenFOAM user guide-`Surface normal gradient schemes <https://cfd.direct/openfoam/user-guide/v7-fvSchemes/#x20-1490004.5.4>`_ for more details).
+:code:`nNonOrthogonalCorrectors` is typically set to 0 or 1.
+
+.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/fvSolution
+   :language: bash
+   :linenos:
+   :lines: 8- 
+   :emphasize-lines: 39-42
+   :caption: Example entries from a :code:`fvSolution` dictionary.
+   :name: lst:fvSolution
+
+.. warning::
+   The entries and values shown in :numref:`lst:fvSolution` are the recommended options, 
+   it is unnecessary to modify it unless the user understands source code of the solver and OpenFOAM and then wants to test other available parameters of :code:`fvSolution`.
 
 .. _sec:meshing:
 

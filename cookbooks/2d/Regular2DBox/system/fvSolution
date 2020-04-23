@@ -36,7 +36,7 @@ solvers
         tolerance       1e-06;
         relTol          0;
     }
-    "(T)Final"
+    TFinal
     {
         $T;
         relTol          0;
@@ -45,9 +45,6 @@ solvers
 
 PIMPLE
 {
-    momentumPredictor no;
-    nOuterCorrectors 1;
-    nCorrectors     2;
     nNonOrthogonalCorrectors 0;
 }
 
