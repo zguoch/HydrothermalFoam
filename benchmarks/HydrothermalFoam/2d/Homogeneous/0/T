@@ -32,13 +32,13 @@ boundaryField
     }
     bottom
     {
-        type              HydrothermalHeatFlux;
+        type              hydrothermalHeatFlux;
         q                 uniform 0.05;
         value             uniform 0;
     }
     heatsource
     {
-        type              HydrothermalHeatFlux;
+        type              hydrothermalHeatFlux;
         q                 uniform 5;
         value             uniform 0;
     }

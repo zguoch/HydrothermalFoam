@@ -22,6 +22,10 @@
 
 .. _IAPWS-IF97: http://www.iapws.org/relguide/IF97-Rev.html
 
+.. _cookbooks: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks
+
+.. _benchmarks: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/benchmarks
+
 .. |foam| replace:: HydrothermalFoam_
 
 .. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam

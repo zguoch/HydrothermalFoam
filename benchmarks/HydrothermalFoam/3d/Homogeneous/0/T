@@ -31,7 +31,7 @@ boundaryField
     }
     bottom
     {
-        type              HydrothermalHeatFlux;
+        type              hydrothermalHeatFlux;
         q                 uniform 0.05;
         value             uniform 0;
         shape             gaussian3d;

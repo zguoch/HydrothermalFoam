@@ -41,7 +41,7 @@ boundaryField
     {
         //type            fixedGradient;
         //gradient        uniform 0.025;
-        type              HydrothermalHeatFlux;
+        type              hydrothermalHeatFlux;
         q                 uniform 0.05;
         value             uniform 0;
     }
@@ -49,7 +49,7 @@ boundaryField
     {
         //type            fixedGradient;
         //gradient        uniform 2.5;
-        type              HydrothermalHeatFlux;
+        type              hydrothermalHeatFlux;
         q                 uniform 5;
         value             uniform 0;
     }

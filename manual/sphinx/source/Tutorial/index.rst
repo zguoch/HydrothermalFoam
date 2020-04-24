@@ -236,6 +236,8 @@ But for 2D case, the user have to set :code:`empty` boundary pathches by modifyi
 
       python setEmptyPatch.py frontAndBack
 
+.. _sec:case_setup:
+
 Case setup
 ==================
 
@@ -289,8 +291,7 @@ A field data file basicly contains its
 - **Boundary conditions** (:code:`boundaryField`). The boundary patch name, e.g. :code:`bottom`, is defined in mesh file of *constant/polyMesh/boundary* (see :numref:`fig:case_structure_main` and :numref:`sec:meshing`). The available boundary conditions and their usage can be found in :numref:`sec:boundaryConditions`.
 
 .. tip::
-   To avoid making mistakes, user should copy the field data files form any case in :download:`cookbooks <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/2d/Regular2DBox>` or 
-   :download:`benchmarks <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/benchmarks/HydrothermalFoam/2d/Homogeneous>` and then make some changes.
+   To avoid making mistakes, user should copy the field data files form any case in cookbooks_ or benchmarks_ and then make some changes.
 
 .. _sec:constant:
 
@@ -484,6 +485,18 @@ e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/mas
    :lines: 8-
    :caption: Example of :code:`decomposeParDict` dictionary file.
    :name: lst:decomposeParDict
+
+.. note::
+
+   It is of course possible to set up input files for cases completely from scratch. 
+   However, in practice, it is often simpler to go through the list of cookbooks_ already provided 
+   and find one that comes close to what you want to do. 
+   You would then modify this cookbook until it does what you want to do. 
+   The advantage is that you can start with something you already know works, 
+   and you can inspect how each change you make – 
+   changing the details of the geometry, 
+   changing the boundary conditons, 
+   or changing initial field distribution – affects what you get.
 
 .. _sec:post-processing:
 
