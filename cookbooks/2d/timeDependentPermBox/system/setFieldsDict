@@ -13,14 +13,10 @@ FoamFile
     location    "system";
     object      setFieldsDict;
 }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-
-
 defaultFieldValues
 (
     volScalarFieldValue permeability 1e-9
 );
-
 regions
 (
     zoneToCell
@@ -40,5 +36,3 @@ regions
         );
     }
 );
-
-// ************************************************************************* //

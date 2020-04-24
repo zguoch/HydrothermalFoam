@@ -22,6 +22,7 @@ it can do.
    Installation/index.rst
    Models_Equations/index.rst
    Tutorial/index.rst
+   Cookbooks/index.rst
 
 References
 ^^^^^^^^^^^^

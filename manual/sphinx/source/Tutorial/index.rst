@@ -89,7 +89,7 @@ System
 As shown in :numref:`fig:case_structure_main`, 
 the **system** directory contains three compulsive directory files of 
 **controlDict**, **fvSchemes** and **fvSolution**, and optional dictionary file, 
-e.g. **blockMeshDict** for OpenFOAM build-in meshing utility :code:`blockMesh`.
+e.g. **blockMeshDict** for OpenFOAM built-in meshing utility :code:`blockMesh`.
 
 Time and data input/output control
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -107,7 +107,7 @@ A few entries that need to be emphasized are highlighted in the :numref:`lst:con
    :language: bash
    :linenos:
    :lines: 8- 
-   :emphasize-lines: 10, 44-49
+   :emphasize-lines: 9, 27-32
    :caption: Example entries from a :code:`controlDict` dictionary.
    :name: lst:controlDict
 
@@ -136,7 +136,7 @@ for more detail implementation of each terms.
    :language: bash
    :linenos:
    :lines: 8- 
-   :emphasize-lines: 19,20,26,27,33,34,47-51
+   :emphasize-lines: 17,18,23,24,29,30,40-44
    :caption: Example entries from a :code:`fvSchemes` dictionary.
    :name: lst:fvSchemes
 
@@ -170,7 +170,7 @@ used to update the explicit non-orthogonal correction of Laplacian term (see Ope
    :language: bash
    :linenos:
    :lines: 8- 
-   :emphasize-lines: 39-42
+   :emphasize-lines: 37-40
    :caption: Example entries from a :code:`fvSolution` dictionary.
    :name: lst:fvSolution
 
@@ -189,6 +189,8 @@ applications that convert meshes from well known formats into the OpenFOAM forma
 see OpenFOAM user guide-`mesh generation and conversion <https://cfd.direct/openfoam/user-guide/v7-mesh/>` for details.
 
 This section we simply present how to use :code:`blockMesh` and :code:`gmshToFoam` for generating mesh and defining boundary patches.
+
+.. _sec:meshing_blockMesh:
 
 Simple mesh generation: :code:`blockMesh`
 ----------------------------------------------
@@ -236,20 +238,223 @@ The key entries are :code:`vertices`, :code:`blocks` and :code:`boundary`.
 
    Then just type :code:`blockMesh` command in the terminal in the root directory of the case after finishing :code:`blockMeshDict`.
 
+.. _sec:meshing_gmsh:
+
 Convert gmsh to OpenFOAM: :code:`gmshToFoam`
 -----------------------------------------------
+
+The OpenFOAM built-in meshing utility, :code:`blockMesh`, can generate some simple mesh, 
+but it is difficulty to describe complex geometry in :code:`blockMeshDict` dictionary file.
+In this section, we introduce how to use gmsh_ to generate mesh and then use :code:`gmshToFoam` convert the mesh to OpenFOAM format.
+
+.. _sec:gmsh_geometry_boundary:
+
+Create geometry and define boundary patches 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Here we present a example for creating 2D and 3D box geometry, and defining boundary patches.
+See `gmsh manual <https://gmsh.info/doc/texinfo/gmsh.html>`_ 
+(:download:`pdf <https://gmsh.info/doc/texinfo/gmsh.pdf>`) 
+for more details about geometry definition and mesh generation.
+
+- **Geometry description**
+
+The geometry descriptions are stored in a gmsh geometry script file with extension :code:`.geo`.
+Gmsh script files support both C and C++ style comments and the syntax is similar to C/C++ as well.
+The user can use gmsh GUI to create a geometry script file, 
+and also can write the geometry script file directly in your favorive text editor, 
+e.g. `Visual Stuio Code <https://code.visualstudio.com>`_ with 
+`gmsh extension <https://marketplace.visualstudio.com/items?itemName=Bertrand-Thierry.vscode-gmsh>`_.
+An gmsh geometry script file of a 3D box is shown in :numref:`lst:3Dbox_geo` 
+(:download:`box.geo <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/2d/gmsh2DBox/gmsh/box.geo>`).
+
+.. literalinclude:: ../../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
+   :language: cpp
+   :linenos:
+   :lines: 1-27
+   :emphasize-lines: 23-27
+   :caption: Example of gmsh geometry script of a 3D box.
+   :name: lst:3Dbox_geo
+
+The geometry script file can be opened and visualized by gmsh GUI, see :numref:`fig:box_geo_gmsh_gui`. 
+Gmsh supports three-dimensional interactive operation and there are mouse tooltips of 
+number and other informations for each point, line, surface and volume.
+Therefor the user can easily get the number of each boundary pathches and volume (cell region).
+
+.. figure:: /_figures/box_geo_gmsh_gui.png
+   :align: center
+   :name: fig:box_geo_gmsh_gui
+
+   Gmsh GUI display a 2D box geometry.
+
+- **Boundary patches and cell regions definition**
+
+The user can specify a specific name, e.g. :code:`bottom`, for each :code:`Surface` (gmsh keyword) or a name for boundary patches group, 
+e.g. :code:`frontAndBack`. 
+These boundary patches name will be used to specify boundary conditions in field data file(see :numref:`sec:boundaryConditions`).
+In addition, the user can also specify specific name for each :code:`Volume` (gmsh keyword).
+This volume name will be used to set field distribution, e.g. permeability (see :numref:`sec:setFields`).
+The specification of boundary pathch name and cell region name can be done by :code:`Physical` keyword, see 
+
+.. literalinclude:: ../../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
+   :language: cpp
+   :linenos:
+   :lines: 28-35
+   :caption: Example of boundary patch definition in gmsh geometry script.
+   :name: lst:3Dbox_geo_boundary
+
+.. tip::
+   Gmsh will specify some default colors for every surfaces and volumes.
+   The user can also set specific color for each pathch and volume (see blow) to check boundary mesh.
+   
+   .. literalinclude:: ../../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
+      :language: cpp
+      :linenos:
+      :lines: 36-
+
+Generate mesh 
+^^^^^^^^^^^^^^^^^^^
+
+.. figure:: /_figures/box_msh_gmsh_gui.png
+   :align: center
+   :name: fig:box_msh_gmsh_gui
+
+   Gmsh GUI display a 2D box mesh.
+
+Mesh generation process is pretty easy, the user can do it using gmsh GUI :code:`Mesh->3D`.
+The mesh result is shown in :numref:`fig:box_msh_gmsh_gui`.
+Because :code:`gmshToFoam` in OpenFOAM-7 can only read gmsh :code:`.msh` file in format of version 2, 
+the user have to export (:code:`File->Export->Gmsh MESH`) the mesh file to  **Version 2 ASCII** format (see :numref:`fig:gmsh_save_gui`).
+
+.. figure:: /_figures/gmsh_save_gui.png
+   :align: center
+   :name: fig:gmsh_save_gui
+   :width: 30 %
+
+   Export msh to Version 2.
+
+Alternately, the mesh generation and save file can be done by a single line of command (see :numref:`lst:gmsh_meshing_save`)
+
+.. code-block:: bash
+   :name: lst:gmsh_meshing_save
+   :caption: Meshing and saving command of gmsh.
+
+   gmsh gmsh/mesh.geo -3 -o gmsh/mesh.msh -format msh22`.
+
+
+Convert mesh 
+^^^^^^^^^^^^^^^^^^^
+
+If the mesh file is generated successfully, 
+the user can convert the mesh to OpenFOAM format by running command of :code:`gmshToFoam mymesh.msh` in the root directory of a case.
+Then a directory named :code:`polyMesh` will be generated in :code:`constant` directory.
+All the defined boundary patches are converted to :code:`polyMesh/boundary` file (see :numref:`lst:gmsh_convert_boundary`).
+If the case is three-dimensional, now the mesh generation process is done.
+But for 2D case, the user have to set :code:`empty` boundary pathches by modifying the :code:`boundary` file directly.
+
+.. code-block:: bash
+   :name: lst:gmsh_convert_boundary
+   :caption: :code:`polyMesh/boundary` converted by :code:`gmshToFoam`.
+
+   5
+   (
+      frontAndBack
+      {
+         type            patch;
+         physicalType    patch;
+         nFaces          6240;
+         startFace       4600;
+      }
+      left
+      {
+         type            patch;
+         physicalType    patch;
+         nFaces          20;
+         startFace       10840;
+      }
+      top
+      {
+         type            patch;
+         physicalType    patch;
+         nFaces          60;
+         startFace       10860;
+      }
+      right
+      {
+         type            patch;
+         physicalType    patch;
+         nFaces          20;
+         startFace       10920;
+      }
+      bottom
+      {
+         type            patch;
+         physicalType    patch;
+         nFaces          60;
+         startFace       10940;
+      }
+   )
+
+.. tip::
+   We provide a python script (:download:`setEmptyPatch.py <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/benchmarks/HydrothermalFoam/2d/Homogeneous/setEmptyPatch.py>`) to modify a boundary patch to :code:`empty` by patch name.
+   For example, set :code:`frontAndBack` patches to :code:`empty` by running the following command at case root directory.
+
+   .. code-block:: bash 
+
+      python setEmptyPatch.py frontAndBack
 
 .. _sec:setFields:
 
 Set fields
 ==============
 
+The user can set a specific value for a field(e.g. :code:`permeability`) in a specific cell region using utility :code:`setFields`,
+which reads dictionary file :code:`setFieldsDict` in :code:`system` directory.
+An example of :code:`setFieldsDict` is shown in :numref:`lst:setFieldsDict` (see :numref:`sec:cookbooks_pipe`).
+
+.. literalinclude:: ../../../../cookbooks/3d/pipe/system/setFieldsDict
+   :language: cpp
+   :linenos:
+   :lines: 8-
+   :caption: Example of :code:`setFieldsDict` file.
+   :name: lst:setFieldsDict
+
+The option (e.g. :code:`layer2A` in line 17) of key entry :code:`name` in :code:`zoneToCell` sub-dictionary in :numref:`lst:setFieldsDict` is defined as :code:`Physical Volume("xxx")={...};` in gmsh geometry (:code:`.geo`) file (see :numref:`sec:gmsh_geometry_boundary`).
+Another commonly used key entry is :code:`boxToCell` which sets field value in a box 
+defined by the two ends of the diagonal, see :numref:`lst:setFieldsDict_boxToCell`.
+
+.. code-block:: cpp
+   :linenos:
+   :caption: Example of :code:`boxToCell` in :code:`setFieldsDict` file.
+   :name: lst:setFieldsDict_boxToCell
+
+   regions
+   (
+      boxToCell
+      {
+         box (0 0 0) (10 10 10);
+         fieldValues
+         (
+            volScalarFieldValue permeability 4e-14
+         );
+      }
+   )
+
 .. _sec:post-processing:
 
 Post-processing and visualization
 ======================================
 
-.. _sec:parallelComputing:
+The commonly used post-processing tool is ParaView_.
+There is a built-in utility :code:`paraFoam`, which is based on ParaView, can read and render generic results of OpenFOAM case.
+The user can run the :code:`paraFoam` command in the root directory of case direction, 
+or run command of :code:`paraFoam -case <caseDir>` in any other directory.
 
-Parallel computing
-======================
+.. tip::
+
+   The new version (e.g. 5.5.0) of ParaView_ has OpenFOAM case reader which will read a file with extension of :code:`.foam` in the root directory of a case.
+   Therefor, if the user install OpenFOAM or HydrothermalFoam tool via Docker (see :numref:`sec:install_docker` and `video <https://youtu.be/6czcxC90gp0>`_), 
+   the results can be visualized in host through the shared folder.
+   The results will saved in the shared folder when running a case in the container, 
+   and then create a empty file, e.g. :code:`results.foam`, in the shared folder.
+   The user can open file :code:`results.foam` in the shared folder in host by ParaView to display the results.

@@ -25,6 +25,7 @@ def setEmptyPatch(patchName,fname_boundary='constant/polyMesh/boundary'):
 def main(argv):
     if(len(argv)!=2):
         print('useage: ./setEmptyPatch.py frontAndBack')
+        exit(0)
     patchName=argv[1]
     setEmptyPatch(patchName)
 

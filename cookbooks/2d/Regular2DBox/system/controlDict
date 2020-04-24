@@ -12,42 +12,25 @@ FoamFile
     class       dictionary;
     object      controlDict;
 }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 application HydrothermalSinglePhaseDarcyFoam;
-
 startFrom latestTime;
-
 startTime 0;
-
 stopAt endTime;
-
 endTime 6912000000; //86400000000
-
 deltaT 864000;
-
 adjustTimeStep yes;
 maxCo           0.8; 
 maxDeltaT       86400000; 
-
 writeControl adjustableRunTime;
-
 writeInterval 86400000;
-
 purgeWrite 0;
-
 writeFormat ascii;
-
 writePrecision 6;
-
 writeCompression off;
-
 timeFormat general;
-
 timePrecision 14;
-
 runTimeModifiable true;
-
 libs 
 ( 
     "libfreesteam.so" 

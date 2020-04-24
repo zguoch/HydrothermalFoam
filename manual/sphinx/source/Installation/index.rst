@@ -16,6 +16,7 @@ The easiest way is intalling via Docker image, see section of `Docker image`_.
 Another way is building from source code if user has experience of OpenFOAM installation, see section of `Build from source`_.
 
 
+.. _sec:install_docker:
 
 Docker image
 ===================
