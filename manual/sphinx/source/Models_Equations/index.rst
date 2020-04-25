@@ -4,7 +4,7 @@
 Model description
 **************************
 
-.. include:: ../include.rst_
+.. include:: /include.rst_
 
 
 Solver and equations
@@ -394,7 +394,7 @@ specific heat capacity :code:`cp_rock` of rock,
 density :code:`rho_rock` of rock.
 All the transport properties are stored in :code:`constant/transportProperties` file, see :numref:`lst:transportProperties` for example.
 
-.. literalinclude:: ../../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/transportProperties
+.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/transportProperties
    :language: bash
    :emphasize-lines: 10-
    :linenos:
@@ -416,7 +416,7 @@ we developed a `OpenFOAM thermophysical model <https://cfd.direct/openfoam/user-
 Similar as other `OpenFOAM thermophysical model <https://cfd.direct/openfoam/user-guide/v6-thermophysical/>`_ for other specific solvers, 
 the usage of water :code:`htHydroThermo` is shown in :numref:`lst:thermophysicalProperties`.
 
-.. literalinclude:: ../../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/thermophysicalProperties
+.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/Homogeneous/constant/thermophysicalProperties
    :language: bash
    :emphasize-lines: 12-18
    :linenos:

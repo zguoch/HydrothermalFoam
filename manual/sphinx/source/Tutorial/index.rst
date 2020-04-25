@@ -4,7 +4,7 @@
 Tutorial
 *******************
  
-.. include:: ../include.rst_
+.. include:: /include.rst_
 
 Usage of |foam| tool is similar to any other solver of OpenFOAM, 
 see OpenFOAM :download:`user guide <http://foam.sourceforge.net/docs/Guides-a4/OpenFOAMUserGuide-A4.pdf>` for more details.
@@ -55,7 +55,7 @@ The key entries are :code:`vertices`, :code:`blocks` and :code:`boundary`.
 
 - **boundary** contains sub-dictionarys for defining boundary patches. The name (e.g. :code:`right` or whatever the user like) of the sub-dictionary is the boundary patch name which will be used in filed data (see :numref:`sec:boundaryConditions`). There are two key entries, :code:`type` and :code:`faces` in each sub-dictionary. The :code:`type` is typically set to :code:`patch` or :code:`empty` for a non-computing boundary patch of a non-three-dimensional case. :code:`faces` is a list of block faces that make up the patch with a user defined name (see lines 43-46 for :code:`right` patch or lines 67-71 for :code:`frontAndBack` patch shown as transparent surface in :numref:`fig:blockMesh`)
 
-.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/blockMeshDict
+.. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/blockMeshDict
    :language: bash
    :linenos:
    :lines: 8- 
@@ -101,7 +101,7 @@ e.g. `Visual Stuio Code <https://code.visualstudio.com>`_ with
 An gmsh geometry script file of a 3D box is shown in :numref:`lst:3Dbox_geo` 
 (:download:`box.geo <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/2d/gmsh2DBox/gmsh/box.geo>`).
 
-.. literalinclude:: ../../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
+.. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
    :language: cpp
    :linenos:
    :lines: 1-27
@@ -129,7 +129,7 @@ In addition, the user can also specify specific name for each :code:`Volume` (gm
 This volume name will be used to set field distribution, e.g. permeability (see :numref:`sec:setFields`).
 The specification of boundary pathch name and cell region name can be done by :code:`Physical` keyword, see 
 
-.. literalinclude:: ../../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
+.. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
    :language: cpp
    :linenos:
    :lines: 28-35
@@ -140,7 +140,7 @@ The specification of boundary pathch name and cell region name can be done by :c
    Gmsh will specify some default colors for every surfaces and volumes.
    The user can also set specific color for each pathch and volume (see blow) to check boundary mesh.
    
-   .. literalinclude:: ../../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
+   .. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
       :language: cpp
       :linenos:
       :lines: 36-
@@ -276,7 +276,7 @@ A field data file basicly contains its
 **boundary field** value (boundary conditions, line 11-42).
 
 
-.. literalinclude:: ../../../../benchmarks/HydrothermalFoam/2d/Homogeneous/0/T
+.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/Homogeneous/0/T
    :language: cpp
    :emphasize-lines: 5,6,9-11,21-25
    :linenos:
@@ -330,7 +330,7 @@ A few entries that need to be emphasized are highlighted in the :numref:`lst:con
 
 - **libs** contains some shared libraries using in the case. These three libraries listed in **lines 46-48** must be inlcuded in **libs** sub-dictionary for customized thermophysical model and boundary conditions.
 
-.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/controlDict
+.. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/controlDict
    :language: bash
    :linenos:
    :lines: 8- 
@@ -359,7 +359,7 @@ See **Model development** section in |paper_hydrothermalfoam|
 or `source code the solver <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/solvers/HydrothermalSinglePhaseDarcyFoam>`_ 
 for more detail implementation of each terms.
 
-.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/fvSchemes
+.. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/fvSchemes
    :language: bash
    :linenos:
    :lines: 8- 
@@ -393,7 +393,7 @@ The key entry :code:`nNonOrthogonalCorrectors` in :code:`PIMPLE` dictionary spec
 used to update the explicit non-orthogonal correction of Laplacian term (see OpenFOAM user guide-`Surface normal gradient schemes <https://cfd.direct/openfoam/user-guide/v7-fvSchemes/#x20-1490004.5.4>`_ for more details).
 :code:`nNonOrthogonalCorrectors` is typically set to 0 or 1.
 
-.. literalinclude:: ../../../../cookbooks/2d/Regular2DBox/system/fvSolution
+.. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/fvSolution
    :language: bash
    :linenos:
    :lines: 8- 
@@ -414,7 +414,7 @@ The user can set a specific value for a field(e.g. :code:`permeability`) in a sp
 which reads dictionary file :code:`setFieldsDict` in :code:`system` directory.
 An example of :code:`setFieldsDict` is shown in :numref:`lst:setFieldsDict` (see :numref:`sec:cookbooks_pipe`).
 
-.. literalinclude:: ../../../../cookbooks/3d/pipe/system/setFieldsDict
+.. literalinclude:: /../../../cookbooks/3d/pipe/system/setFieldsDict
    :language: cpp
    :linenos:
    :lines: 8-
@@ -457,7 +457,7 @@ All the pre-processing steps can be assembled into a bash file,
 e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/cookbooks/2d/pipe/run.sh>` shown in :numref:`lst:run.sh`. 
 
 
-.. literalinclude:: ../../../../cookbooks/2d/pipe/run.sh
+.. literalinclude:: /../../../cookbooks/2d/pipe/run.sh
    :language: bash
    :linenos:
    :lines: 1-
@@ -465,7 +465,7 @@ e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/mas
    :caption: Example of command set(:code:`run.sh`) to run a case.
    :name: lst:run.sh
 
-.. literalinclude:: ../../../../cookbooks/2d/pipe/clean.sh
+.. literalinclude:: /../../../cookbooks/2d/pipe/clean.sh
    :language: bash
    :linenos:
    :lines: 1-
@@ -479,7 +479,7 @@ e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/mas
    In addition, the user have to setup the :download:`decomposeParDict <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/cookbooks/2d/pipe/system/decomposeParDict.orig>` dictionary file in :code:`system` directory (see :numref:`lst:decomposeParDict` for example).
    See `OpenFOAM user guide <https://cfd.direct/openfoam/user-guide/v6-running-applications-parallel/>`_ for more details about parallel computing.
 
-.. literalinclude:: ../../../../cookbooks/2d/pipe/system/decomposeParDict.orig
+.. literalinclude:: /../../../cookbooks/2d/pipe/system/decomposeParDict.orig
    :language: bash
    :linenos:
    :lines: 8-

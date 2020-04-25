@@ -4,7 +4,7 @@
 Introduction
 *******************
 
-.. include:: ../include.rst_
+.. include:: /include.rst_
 
 HydrothermalFoam —combination of **hydrothermal** and **OpenFOAM** — 
 a three dimensional hydro-thermo-transport model designed to resolvefluid flow within submarine hydrothermal circulation systems. 

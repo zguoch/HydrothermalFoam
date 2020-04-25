@@ -5,7 +5,7 @@
 Installation
 *******************
 
-.. include:: ../include.rst_
+.. include:: /include.rst_
 
 .. note::
 
@@ -31,7 +31,7 @@ It's pretty simple to install |foam| via Docker, all the steps are summarized be
 
 3. **Install a container** from the docker image by running shell script which can be fond in source code directory of `docker <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/docker>`_ (see also :numref:`lst_docker_mac` and :numref:`lst_docker_win`). The :code:`directorynamedHydrothermalFoam_runs` directory is a shared folder between the container and host machine. 
 
-.. literalinclude:: ../../../../docker/installMacHydrothermalFoam.sh
+.. literalinclude:: /../../../docker/installMacHydrothermalFoam.sh
    :language: bash
    :emphasize-lines: 15
    :linenos:
@@ -39,7 +39,7 @@ It's pretty simple to install |foam| via Docker, all the steps are summarized be
    :caption: Script for Mac OS (`installMacHydrothermalFoam.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/docker/installMacHydrothermalFoam.sh>`_)
    :name: lst_docker_mac
 
-.. literalinclude:: ../../../../docker/installWindowsHydrothermalFoam.ps1
+.. literalinclude:: /../../../docker/installWindowsHydrothermalFoam.ps1
    :language: bat
    :emphasize-lines: 15
    :linenos:
