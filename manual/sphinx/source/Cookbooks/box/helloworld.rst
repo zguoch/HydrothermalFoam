@@ -3,8 +3,8 @@
 .. include:: /include.rst_
 
 
-Hellow world
---------------
+Hellow world: 2D box
+----------------------
 
 This is the firs simplest example to show the basic steps to run a case.
 The geometry and boundary conditions are shown in figure :numref:`fig:geometry_2Dbox`.

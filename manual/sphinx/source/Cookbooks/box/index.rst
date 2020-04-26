@@ -19,3 +19,4 @@ We will start from a 2D box example and then make some changes to show its featu
    parallelComputing.rst
    nonuniformFixedValueBC.rst
    timeDependentPerm.rst
+   3Dbox.rst
