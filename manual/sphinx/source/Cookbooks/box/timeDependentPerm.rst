@@ -1,4 +1,39 @@
 .. _sec:cookbooks_timePerm:
 
+.. include:: /include.rst_
+
+.. _cookbook_timeDependentPerm:
+
 Time-dependent permeability
 -------------------------------
+
+The change of permeability over time, e.g. due to mineral precipitation,
+is an important process real hydrothermal systems.
+This exmple, based on :ref:`cookbook_helloworld`, 
+presents how to set time-dependent permeability at run time in |foam| tools.
+This can be reached using :code:`function` sub-dictionary in :code:`controlDict` file (see :numref:`lst:timeDependentPerm:controlDict`).
+
+
+.. literalinclude:: /../../../cookbooks/timeDependentPerm/system/controlDict
+   :language: bash
+   :linenos:
+   :lines: 37-73
+   :emphasize-lines: 14, 16, 26, 28
+   :caption: Change permeability at run time: :code:`controlDict`.
+   :name: lst:timeDependentPerm:controlDict
+
+The model geometry and boundary conditions are shown in :numref:`fig:timeDependentPerm`.
+
+.. figure:: /_figures/model_timeDependentPerm.*
+   :align: center
+   :name: fig:timeDependentPerm
+
+   The geometry, BCs and permeability of the :ref:`cookbook_timeDependentPerm` model.
+
+The temperature and permeability results are shown in :numref:`fig:timeDependentPerm:result_T`.
+
+.. figure:: /_figures/T_noUniformFixedBC.*
+   :align: center
+   :name: fig:timeDependentPerm:result_T
+
+   Temperature result of the :ref:`cookbook_timeDependentPerm` model.

@@ -15,7 +15,7 @@ This exmple, based on :ref:`cookbook_helloworld`, presents how to set a nonunifo
    :caption: Example of nonuniform boundary condition: :code:`codedFixedValue`.
    :name: lst:noUniformFixedBC:T
 
-The model geometry and boundary conditions are shown in 
+The model geometry and boundary conditions are shown in :numref:`fig:noUniformFixedBC`.
 
 .. figure:: /_figures/model_noUniformFixedBC.*
    :align: center
@@ -23,6 +23,7 @@ The model geometry and boundary conditions are shown in
 
    The geometry and boundary conditions of the :ref:`cookbook_noUniformFixedBC` model.
 
+The temperature result is shown in :numref:`fig:noUniformFixedBC:result_T`
 
 .. figure:: /_figures/T_noUniformFixedBC.*
    :align: center

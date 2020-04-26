@@ -61,7 +61,7 @@ filename=datapath+'/'
 x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 # p=[ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)]
 p=[ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
-text=[ax_field.text(0.02,0.98,str('%.1f years' % (times[-1]/86400/365)),color='g',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
+text=[ax_field.text(0.02,0.98,str('%.1f years' % (times[-1]/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
 # progressbar
 pb = ProgressBar(total=len(times),prefix=C_BLUE+'Progress: '+C_DEFAULT, suffix=' Completed'+C_DEFAULT, decimals=3, length=50, fill=C_GREEN+'#', zfill=C_DEFAULT+'-')
 

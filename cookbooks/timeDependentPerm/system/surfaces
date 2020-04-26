@@ -21,7 +21,7 @@ surfaces
     writeControl    writeTime;
 
     surfaceFormat   vtk;
-    fields          (p U T);
+    fields          (p U T permeability);
 
     interpolationScheme cellPoint;
 

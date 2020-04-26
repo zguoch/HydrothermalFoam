@@ -37,3 +37,4 @@ makepythonfigures Gaussian_hf_2d
 makepythonfigures Gaussian_T_2d
 makepythonfigures model_helloworld
 makepythonfigures model_noUniformFixedBC
+makepythonfigures model_timeDependentPerm
