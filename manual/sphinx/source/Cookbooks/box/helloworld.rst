@@ -2,8 +2,9 @@
 
 .. include:: /include.rst_
 
+.. _cookbook_helloworld:
 
-Hellow world: 2D box
+Hello World: 2D box
 ----------------------
 
 This is the firs simplest example to show the basic steps to run a case.
@@ -11,10 +12,9 @@ The geometry and boundary conditions are shown in figure :numref:`fig:geometry_2
 The following steps present how to setup a case from scratch, 
 see `helloworld <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/helloworld>`_ case.
 
-.. figure:: /_figures/blockMesh.*
+.. figure:: /_figures/model_helloworld.*
    :align: center
    :name: fig:geometry_2Dbox
-   :width: 50 %
 
    The geometry and boundary conditions of the 2D box model.
 

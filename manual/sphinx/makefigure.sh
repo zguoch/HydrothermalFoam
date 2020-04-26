@@ -21,15 +21,11 @@ function makelatexfigures()
 }
 function makepythonfigures()
 {
+    name=$1
     cd figures/python
-    python plot_gaussian_hf.py
-    mv Gaussian_hf_2d.svg ../../$figpath
-    mv Gaussian_hf_2d.pdf ../../$figpath
-
-    python plot_gaussian_T.py
-    mv Gaussian_T_2d.svg ../../$figpath
-    mv Gaussian_T_2d.pdf ../../$figpath
-
+    python $name.py
+    mv $name.svg ../../$figpath
+    mv $name.pdf ../../$figpath
     # mv out to the original path
     cd ../../
 }
@@ -37,4 +33,7 @@ function makepythonfigures()
 makelatexfigures
 
 # python figures
-makepythonfigures
+makepythonfigures Gaussian_hf_2d
+makepythonfigures Gaussian_T_2d
+makepythonfigures model_helloworld
+makepythonfigures model_noUniformFixedBC
