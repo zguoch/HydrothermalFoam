@@ -83,10 +83,10 @@ def update(i):
 def animationWriter(fmt='mp4'):
     if(fmt_movie=='mp4'):
         Writer = animation.writers['ffmpeg']
-        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2019, JGR-solid earth',title='Evolution: Concentration of SO4 in Seawater and Fe in Hydrothermal Fluids (K_ext=4E-14 m^2)',genre='Geophysical Research',subject='Hydrothermal Circulation Simulation and Chimney Formation',copyright='Zhikui Guo, 2018',comment='PhD project supervised by Lars H. Rüpke in GEOMAR, Germany'), bitrate=1800)
+        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2020, GMD',title='Cookbook of HydrothermalFoam tools',copyright='Zhikui Guo, 2018',comment='HydrothermalFoam open source tools for hydrothermal modeling'), bitrate=1800)
     elif(fmt_movie=='avi'):
         Writer = animation.writers['avconv']
-        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2019, JGR-solid earth',title='Evolution: Concentration of SO4 in Seawater and Fe in Hydrothermal Fluids (K_ext=4E-14 m^2)',genre='Geophysical Research',subject='Hydrothermal Circulation Simulation and Chimney Formation',copyright='Zhikui Guo, 2018',comment='PhD project supervised by Lars H. Rüpke in GEOMAR, Germany'), bitrate=1800)
+        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2020, GMD',title='Cookbook of HydrothermalFoam tools',copyright='Zhikui Guo, 2018',comment='HydrothermalFoam open source tools for hydrothermal modeling'), bitrate=1800)
     elif(fmt_movie=='gif'):
         writer='imagemagick'
     else:

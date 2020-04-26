@@ -32,8 +32,8 @@ The model geometry and boundary conditions are shown in :numref:`fig:timeDepende
 
 The temperature and permeability results are shown in :numref:`fig:timeDependentPerm:result_T`.
 
-.. figure:: /_figures/T_noUniformFixedBC.*
+.. figure:: /_figures/T_timeDependentPerm.*
    :align: center
    :name: fig:timeDependentPerm:result_T
 
-   Temperature result of the :ref:`cookbook_timeDependentPerm` model.
+   Temperature and permeability result of the :ref:`cookbook_timeDependentPerm` model.

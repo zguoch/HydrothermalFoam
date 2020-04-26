@@ -91,20 +91,23 @@ pb = ProgressBar(total=len(times),prefix=C_BLUE+'Progress: '+C_DEFAULT, suffix='
 
 def update(i):
     time=times[i]
-    pcolor_T[0].remove()
-    text[0].remove()
-    pcolor_perm[0].remove()
-    text_perm[0].remove()
     datapath=postProcessDataPath+str(time)
     filename=datapath+'/'
+
+    # temperature
+    pcolor_T[0].remove()
+    text[0].remove()
     x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
     # p[0]=ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)
     pcolor_T[0]=ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
-    x,y,z,triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
     text[0]=ax_field.text(0.02,0.98,str('%.1f years' % (time/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)
+    
     # permeability
-    pcolor_perm[0]=ax_perm.tripcolor(triangles,perm/np.min(perm),shading='gouraud',cmap=cmap_perm,vmin=vmax_perm,vmax=vmax_perm)
-    text_perm[0]=ax_perm.text(0.02,0.98,str('%.1f years' % (time/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_perm.transAxes)
+    pcolor_perm[0].remove()
+    text_perm[0].remove()
+    x,y,z,triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+    pcolor_perm[0]=ax_perm.tripcolor(triangles,perm/np.min(perm),shading='gouraud',cmap=cmap_perm,vmin=vmin_perm,vmax=vmax_perm)
+    text_perm[0]=ax_perm.text(0.02,0.98,str('%.1f years\n%.2f $\\times $10$^{\mathregular{-14}}$ m$^{\mathregular{2}}$' % (time/86400/365, np.max(perm/np.min(perm)))),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_perm.transAxes)
     
     if(time==times[-1]):
         plt.savefig('T_'+model+'.pdf')
@@ -114,10 +117,10 @@ def update(i):
 def animationWriter(fmt='mp4'):
     if(fmt_movie=='mp4'):
         Writer = animation.writers['ffmpeg']
-        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2019, JGR-solid earth',title='Evolution: Concentration of SO4 in Seawater and Fe in Hydrothermal Fluids (K_ext=4E-14 m^2)',genre='Geophysical Research',subject='Hydrothermal Circulation Simulation and Chimney Formation',copyright='Zhikui Guo, 2018',comment='PhD project supervised by Lars H. Rüpke in GEOMAR, Germany'), bitrate=1800)
+        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2020, GMD',title='Cookbook of HydrothermalFoam tools',copyright='Zhikui Guo, 2018',comment='HydrothermalFoam open source tools for hydrothermal modeling'), bitrate=1800)
     elif(fmt_movie=='avi'):
         Writer = animation.writers['avconv']
-        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2019, JGR-solid earth',title='Evolution: Concentration of SO4 in Seawater and Fe in Hydrothermal Fluids (K_ext=4E-14 m^2)',genre='Geophysical Research',subject='Hydrothermal Circulation Simulation and Chimney Formation',copyright='Zhikui Guo, 2018',comment='PhD project supervised by Lars H. Rüpke in GEOMAR, Germany'), bitrate=1800)
+        writer = Writer(fps=15, metadata=dict(artist='Zhikui Guo, et al., 2020, GMD',title='Cookbook of HydrothermalFoam tools',copyright='Zhikui Guo, 2018',comment='HydrothermalFoam open source tools for hydrothermal modeling'), bitrate=1800)
     elif(fmt_movie=='gif'):
         writer='imagemagick'
     else:
