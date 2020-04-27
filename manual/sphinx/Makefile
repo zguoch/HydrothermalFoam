@@ -7,6 +7,7 @@ SPHINXBUILD   = sphinx-build
 SPHINXPROJ    = HydrothermalFoam
 SOURCEDIR     = source
 BUILDDIR      = build
+BUILDDIR_ZH      = build_zh
 
 # Put it first so that "make" without argument is like "make help".
 help:
@@ -18,3 +19,8 @@ help:
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
 %: Makefile
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	# build zh: first run `make gettext`
+	sphinx-intl build
+	sphinx-intl update --language=zh
+	SPHINXOPTS="-D language=zh"
+	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR_ZH)" $(SPHINXOPTS) $(O)

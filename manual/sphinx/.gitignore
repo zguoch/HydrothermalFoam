@@ -1,2 +1,3 @@
-build/
+build*/
 __latex*.tex
+source/locale/
