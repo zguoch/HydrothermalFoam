@@ -93,7 +93,7 @@ html_context = {
             
         ),
         (
-            '<img class="inline-orcid" src="https://zenodo.org/static/img/orcid.png"> Zhikui Guo',
+            '<img src="https://zenodo.org/static/img/orcid.png" height=14px> Zhikui Guo',
             'https://orcid.org/0000-0002-0604-0455'
         ),
         (

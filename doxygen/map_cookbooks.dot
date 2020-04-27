@@ -4,7 +4,7 @@
     fontname="Arial", fontcolor=darkgray, fontsize=24,
     labelloc=t, labeljust=c,
     compound=true]
-    label = "Navigation map of the source code documentation"
+    label = "Navigation map of cookbooks"
     // 定义共用节点属性
     node [shape="cds", color="#1c1c1c", penwidth="0.5", style="filled",
     fixedsize=true, width=3, height=0.5, fontname="Arial", fontsize=10]
