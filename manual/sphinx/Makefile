@@ -19,8 +19,8 @@ help:
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
 %: Makefile
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
-	# build zh: first run `make gettext`
-	sphinx-intl build
-	sphinx-intl update --language=zh
-	SPHINXOPTS="-D language=zh"
-	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR_ZH)" $(SPHINXOPTS) $(O)
+	# # build zh: first run `make gettext`
+	# sphinx-intl build
+	# sphinx-intl update --language=zh
+	# SPHINXOPTS="-Dlanguage=zh"
+	# @$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR_ZH)" $(SPHINXOPTS) $(O)
