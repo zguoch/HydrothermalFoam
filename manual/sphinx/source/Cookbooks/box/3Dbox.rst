@@ -3,8 +3,6 @@
 3D box
 ----------
 
-`3D model <../../_static/vtk_js/index.html?fileURL=3D_TwoLayers.vtkjs>`_
-
 .. raw:: html
 
     <iframe src="../../_static/vtk_js/index.html?fileURL=3D_TwoLayers.vtkjs" width="100%" height="500px"></iframe>
