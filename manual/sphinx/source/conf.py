@@ -41,7 +41,8 @@ release = ''
 # ones.
 extensions = ['sphinx.ext.mathjax', 
               'jinja','sphinxcontrib.bibtex',
-              'sphinx.ext.graphviz'
+              'sphinx.ext.graphviz',
+              'sphinx_rtd_theme'
               ]
 graphviz_output_format='svg'
 source_encoding = 'utf-8-sig'
@@ -73,30 +74,47 @@ release = '1.0'
 # a list of builtin themes.
 #
 html_theme = 'rtd'
-html_theme_path = ["themes"]
+html_theme_path = ["_themes"]
 html_theme_options = {
     'sticky_navigation': False,
     'includehidden': False,
+    'logo_only' : True,
+    'sticky_navigation': True,
+    'titles_only': True,
+    'display_version': True,
+    'prev_next_buttons_location': 'both',
+    'style_nav_header_background': '#000000',
+    # 'gitlab_url': 'https://gitlab.com/gmdpapers/hydrothermalfoam'
 }
 html_context = {
     "menu_links": [
         (
-            '<i class="fa fa-book fa-fw"></i> License',
-            "xxx",
+            '<i class="fa fa-envelope fa-fw"></i> Contact',
+            "mailto:zguo@geomar.de",
+            
         ),
         (
-            '<i class="fa fa-comment fa-fw"></i> Contact',
-            "xxx",
+            '<img class="inline-orcid" src="https://zenodo.org/static/img/orcid.png"> Zhikui Guo',
+            'https://orcid.org/0000-0002-0604-0455'
         ),
         (
-            '<i class="fa fa-github fa-fw"></i> Source Code',
-            "https://gitlab.com/hydrothermal-openfoam/hydrothermalfoam",
+            '<i class="fa fa-book fa-fw"></i> LICENCE',
+            "https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/LICENSE",
         ),
-    ]
+        (
+            '<i class="fa fa-gitlab fa-fw"></i> Source Code',
+            "https://gitlab.com/gmdpapers/hydrothermalfoam",
+        ),
+        (
+            '<img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3755648.svg" alt="DOI">',
+            'https://doi.org/10.5281/zenodo.3755648'
+        ),
+    ],
 }
 
 # favicon of the docs
-# html_favicon = "_static/favicon.png"
+html_favicon = "_static/favicon.png"
+html_logo="_static/logo.png"
 html_static_path = ['_static']
 html_last_updated_fmt = '%b %d, %Y'
 # If true, links to the reST sources are added to the pages.
@@ -125,7 +143,7 @@ latex_elements = {
 \setmainfont{Arial}
     ''',
 }
-# latex_logo='_static/latex_logo.pdf'
+latex_logo='_static/logo.pdf'
 # 设置公式和图片编号依赖于章节
 numfig = True 
 math_numfig = True

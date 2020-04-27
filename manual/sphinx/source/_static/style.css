@@ -125,3 +125,7 @@ td, th {
 tr:nth-child(even) {
 	background-color: #ffffff;
 }
+
+.inline-orcid{
+	height: 14px;
+}

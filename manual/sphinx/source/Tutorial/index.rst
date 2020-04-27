@@ -154,10 +154,10 @@ Generate mesh
 
    Gmsh GUI display a 2D box mesh.
 
-Mesh generation process is pretty easy, the user can do it using gmsh GUI :code:`Mesh->3D`.
+Mesh generation process is pretty easy, the user can do it using gmsh GUI :guilabel:`Mesh` -> :guilabel:`3D`.
 The mesh result is shown in :numref:`fig:box_msh_gmsh_gui`.
 Because :code:`gmshToFoam` in OpenFOAM-7 can only read gmsh :code:`.msh` file in format of version 2, 
-the user have to export (:code:`File->Export->Gmsh MESH`) the mesh file to  **Version 2 ASCII** format (see :numref:`fig:gmsh_save_gui`).
+the user have to export (:guilabel:`File` -> :guilabel:`Export` -> :guilabel:`Gmsh MESH`) the mesh file to  **Version 2 ASCII** format (see :numref:`fig:gmsh_save_gui`).
 
 .. figure:: /_figures/gmsh_save_gui.png
    :align: center

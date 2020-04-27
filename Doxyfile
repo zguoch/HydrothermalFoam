@@ -44,7 +44,7 @@ PROJECT_BRIEF          = "Seafloor Modelling Group "
 # exceed 55 pixels and the maximum width should not exceed 200 pixels.
 # Doxygen will copy the logo to the output directory.
 
-PROJECT_LOGO           = doxygen/CFDFoundation55x55.png
+PROJECT_LOGO           = doxygen/favicon.png
 
 # The OUTPUT_DIRECTORY tag is used to specify the (relative or absolute)
 # base path where the generated documentation will be put.
@@ -1666,6 +1666,7 @@ DOT_PATH               =
 
 DOTFILE_DIRS           = ./solvers/HydrothermalSinglePhaseDarcyFoam \
                         ./solvers/HydrothermalSinglePhaseDarcyAnhydriteFoam \
+                        doxygen \
 
 # The MSCFILE_DIRS tag can be used to specify one or more directories that
 # contain msc files that are included in the documentation (see the
