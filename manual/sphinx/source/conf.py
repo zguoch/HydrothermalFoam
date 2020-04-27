@@ -41,8 +41,7 @@ release = ''
 # ones.
 extensions = ['sphinx.ext.mathjax', 
               'jinja','sphinxcontrib.bibtex',
-              'sphinx.ext.graphviz',
-              'sphinx_rtd_theme'
+              'sphinx.ext.graphviz'
               ]
 graphviz_output_format='svg'
 source_encoding = 'utf-8-sig'
@@ -81,9 +80,9 @@ html_theme_options = {
     'logo_only' : True,
     'sticky_navigation': True,
     'titles_only': True,
-    'display_version': True,
+    'display_version': False,
     'prev_next_buttons_location': 'both',
-    'style_nav_header_background': '#000000',
+    'style_nav_header_background': 'purple',
     # 'gitlab_url': 'https://gitlab.com/gmdpapers/hydrothermalfoam'
 }
 html_context = {
