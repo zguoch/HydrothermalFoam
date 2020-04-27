@@ -50,7 +50,7 @@ Step 2: mesh generation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In this step we create dictionary :code:`blockMeshDict` (just copy :numref:`lst:blockMeshDict`) in :code:`system` to setup geometry of the 2D box.
-Then we just run command :code:`blockMesh` to generate mesh.
+Then we just run command :code:`blockMesh` to generate mesh (see :numref:`fig:geometry_2Dbox`).
 The directory :code:`constant` will be created automatically and the mesh files will be generated 
 in :code:`polyMesh` directory.
 

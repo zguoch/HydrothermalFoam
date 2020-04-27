@@ -18,5 +18,6 @@ We will start from a 2D box example and then make some changes to show its featu
    helloworld.rst
    nonuniformFixedValueBC.rst
    timeDependentPerm.rst
+   gmsh.rst
    3Dbox.rst
    parallelComputing.rst

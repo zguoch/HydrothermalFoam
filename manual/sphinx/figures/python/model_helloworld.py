@@ -51,6 +51,10 @@ ax.set_xlim(np.min(x),np.max(x))
 ax.set_ylim(np.max(y),np.min(y))
 ax.set_xlabel('x (km)')
 ax.set_ylabel('Depth (km)')
+ax.grid(axis='both',which='both',linewidth=0.1,color='k')
+ax.xaxis.set_minor_locator(MultipleLocator(0.02))
+ax.yaxis.set_minor_locator(MultipleLocator(0.02))
+
 # boundary conditions
 wspan=0.02
 ax.axhspan(ymin=3-wspan,ymax=3,color='r',label='Bottom (heat source)\nT: $fixedValue$ (600$^{\circ}$C)\np: $noFlux$',zorder=4)

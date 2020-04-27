@@ -22,7 +22,8 @@ This can be reached using :code:`function` sub-dictionary in :code:`controlDict`
    :caption: Change permeability at run time: :code:`controlDict`.
    :name: lst:timeDependentPerm:controlDict
 
-The model geometry and boundary conditions are shown in :numref:`fig:timeDependentPerm`.
+The model geometry and boundary conditions are shown in :numref:`fig:timeDependentPerm`, 
+the permeability in shallow region (depth < 2.4 km) will be increase after 500 years (the inset curve).
 
 .. figure:: /_figures/model_timeDependentPerm.*
    :align: center

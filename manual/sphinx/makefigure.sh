@@ -29,6 +29,18 @@ function makepythonfigures()
     # mv out to the original path
     cd ../../
 }
+function makeDotfigures()
+{
+    name=$1
+    cd figures/dot
+    dot -Tsvg $name.dot -o $name.svg 
+    dot -Tpdf $name.dot -o $name.pdf 
+    mv $name.svg ../../$figpath
+    mv $name.pdf ../../$figpath
+    # mv out to the original path
+    cd ../../
+}
+
 # latex figures
 makelatexfigures
 
@@ -38,3 +50,7 @@ makepythonfigures Gaussian_T_2d
 makepythonfigures model_helloworld
 makepythonfigures model_noUniformFixedBC
 makepythonfigures model_timeDependentPerm
+makepythonfigures model_gmsh
+
+# graphviz figures
+makeDotfigures map_cookbooks

@@ -23,7 +23,7 @@ scifig.usePaperStyle(mpl,fontsize=12)
 cmap='Spectral_r'
 levels=60
 # data path
-model='noUniformFixedBC'
+model='gmsh'
 caseDir='../../../../cookbooks/'+model
 postProcessDataPath=caseDir+'/postProcessing/surfaces/'
 
@@ -43,7 +43,8 @@ name_fmt=lambda  name : name + '_zNormal.vtk'
 # read data
 x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 # plot
-fig, ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(triangles, T,figwidth=18)
+ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(None,triangles, T,figwidth=18)
+fig=plt.gcf()
 ax_field.xaxis.set_major_locator(MultipleLocator(0.5))
 ax_field.xaxis.set_minor_locator(MultipleLocator(0.1))
 ax_field.yaxis.set_major_locator(MultipleLocator(0.5))

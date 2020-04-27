@@ -24,9 +24,6 @@ it can do.
    Tutorial/index.rst
    Cookbooks/index.rst
 
-References
-^^^^^^^^^^^^
-
 .. bibliography:: manual.bib
     :cited: 
     :style: apa 

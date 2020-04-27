@@ -12,11 +12,8 @@ The following graph shows the connections between cookbook cases.
 Click on any of the boxes to go to one of the cases. 
 If you hover your mouse pointer over a box, a brief description of the program should appear.
 
-.. graphviz:: map.dot
+.. graphviz:: /../figures/dot/map_cookbooks.dot
    :align: center
-
-**Legend**
-
 
 .. toctree::
    :maxdepth: 2
