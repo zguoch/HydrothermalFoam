@@ -17,10 +17,18 @@ help:
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
-%: Makefile
+
+# build zh: first run `make gettext`
+html:
+	
+	sphinx-intl update --language=zh
+	sphinx-intl build
+	sphinx-build -b $@ source build/$@/en
+	sphinx-build -b $@ source build/$@/zh -Dlanguage=zh
+latex:
+	sphinx-intl update --language=zh
+	sphinx-intl build
+	sphinx-build -b $@ source build/$@/en
+	sphinx-build -b $@ source build/$@/zh -Dlanguage=zh
+gettext:
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
-	# # build zh: first run `make gettext`
-	# sphinx-intl build
-	# sphinx-intl update --language=zh
-	# SPHINXOPTS="-Dlanguage=zh"
-	# @$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR_ZH)" $(SPHINXOPTS) $(O)

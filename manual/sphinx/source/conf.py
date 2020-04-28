@@ -53,7 +53,7 @@ templates_path = ['_templates']
 language = 'en'
 locale_dirs = ['locale/']
 gettext_compact = True
-
+gettext_auto_build=True
 # Set smartquotes_action to 'qe' to disable Smart Quotes transform of -- and ---
 smartquotes_action = 'qe'
 # default language to highlight source code
