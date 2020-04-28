@@ -10,7 +10,7 @@ pages:
   script:
   # doxygen documentation
   - doxygen Doxyfile
-  - mv doxygen/html public/doxygen
+  - mv doxygen/html public/
   # sphinx manual
   # to use sphinxcontrib-bibtex, the sphinx version must be 1.6.7 or lower
   - pip install sphinx==1.6.7
