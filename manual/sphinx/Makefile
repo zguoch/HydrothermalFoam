@@ -20,15 +20,15 @@ help:
 
 # build zh: first run `make gettext`
 html:
-	
 	sphinx-intl update --language=zh
 	sphinx-intl build
 	sphinx-build -b $@ source build/$@/en
 	sphinx-build -b $@ source build/$@/zh -Dlanguage=zh
 latex:
-	sphinx-intl update --language=zh
 	sphinx-intl build
 	sphinx-build -b $@ source build/$@/en
 	sphinx-build -b $@ source build/$@/zh -Dlanguage=zh
+	
 gettext:
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+	sphinx-intl update --language=zh 

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-28 01:48+0200\n"
+"POT-Creation-Date: 2020-04-28 11:46+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgid ""
 "tests. The source code repository further includes a number of tutorials "
 "that canbe used as starting points for building specialized hydrothermal "
 "flow models."
-msgstr ""
+msgstr "HydrothermalFoam 是 **hydrothermal** 和 **OpenFOAM** 结合，是一个三维热液运输模型 "
 
 #: ../../source/Introduction/index.rst:23
 msgid "Features"
@@ -48,7 +48,7 @@ msgstr "特性"
 
 #: ../../source/Introduction/index.rst:24
 msgid "Features of the |foam| are summarized as following:"
-msgstr ""
+msgstr "下面总结 |foam| 的一些特性："
 
 #: ../../source/Introduction/index.rst:26
 msgid ""

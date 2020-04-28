@@ -75,22 +75,22 @@
   <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="breadcrumb navigation">
     {% if next %}
     <a href="{{ next.link|e }}" class="btn btn-neutral float-right" title="{{ next.title|striptags|e }}" accesskey="n">
-      <!-- <select onchange="lang_select(this)">
+      <select id="selector_lang" onchange="lang_select(this)">
         <option value='en'>English</option>
         <option value='zh'>简体中文</option>
-      </select> -->
+      </select>
       {{ _('Next') }} <span class="fa fa-arrow-circle-right"></span></a>
     {% endif %}
     {% if prev %}
     <a href="{{ prev.link|e }}" class="btn btn-neutral float-left" title="{{ prev.title|striptags|e }}"
       accesskey="p"><span class="fa fa-arrow-circle-left"></span> {{ _('Previous') }}
-      <!-- {% if next %}
+      {% if next %}
       {% else %}
-      <select onchange="lang_select(this)">
+      <select id="selector_lang" onchange="lang_select(this)">
         <option value='en'>English</option>
         <option value='zh'>简体中文</option>
       </select>
-      {% endif %} -->
+      {% endif %}
     </a>
     {% endif %}
   </div>
@@ -99,27 +99,40 @@
 </div>
 
 <!-- js 切换语言 -->
-<!-- <script type="text/javascript">
+<script type="text/javascript">
   //跳转到选择的语言对应的页面
   function lang_select(obj) {
     var ext = ".html";
     var url = window.location.href;
     var lang = obj.options[obj.selectedIndex].value;
-    if (lang == "en") {
-      var endStr = url.substr(url.length - 8, 8);
-      if (endStr == "_zh.html") {
-        url = url.substr(0, url.length - endStr.length);
-        alert(url);
-        alert("切换为英文");
+    if (lang == "en") //en -> zh
+    {
+      var ind_zh = url.indexOf("/zh/");
+      if (ind_zh > 0) {
+        url_new = url.replace("/zh/", "/en/");
       }
-    } else {
-      var endStr = url.substr(url.length - 5, 5);
-      if (endStr == ".html") {
-        url = url.substr(0, url.length - endStr.length) + "_zh" + ext;
-        alert(url);
-        alert("切换为中文");
+    } else if (lang == "zh") //zh -> en
+    {
+      var ind_en = url.indexOf("/en/");
+      if (ind_en > 0) {
+        url_new = url.replace("/en/", "/zh/");
       }
     }
     window.open(url_new, "_self");
   }
-</script> -->
+
+  function autoLangSelector() {
+    var url = window.location.href;
+    var ind_en = url.indexOf("/en/");
+    var ind_zh = url.indexOf("/zh/");
+    var select_lang = document.getElementById("selector_lang");
+    if (ind_en > 0) {
+      select_lang.selectedIndex = "0";
+      // alert("英文版");
+    } else if (ind_zh > 0) {
+      select_lang.selectedIndex = "1";
+      // alert("中文版");
+    }
+  }
+  window.onload = autoLangSelector;
+</script>
