@@ -10,7 +10,8 @@ pages:
   script:
   # doxygen documentation
   - doxygen Doxyfile
-  - mv doxygen/html/ public/
+  - mkdir public/doxygen
+  - mv doxygen/html/ public/doxygen
   # sphinx manual
   # to use sphinxcontrib-bibtex, the sphinx version must be 1.6.7 or lower
   - pip install sphinx==1.6.7
@@ -19,6 +20,8 @@ pages:
   - sphinx-intl build # generate translation .mo files
   - sphinx-build -b html manual/sphinx/source public/manual/en
   - sphinx-build -b html manual/sphinx/source public/manual/zh -Dlanguage=zh
+  - cp manual/sphinx/index.html public/manual # the default entrance
+  - sed 's/en\/index.html/manual\/en\/index.html/g' manual/sphinx/index.html >public/index.html # main entrance
   # - sphinx-build -b html manual/sphinx/source public/manual
   artifacts:
     paths:
