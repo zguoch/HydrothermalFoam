@@ -1,7 +1,7 @@
 
   digraph G {
       graph [bgcolor="#FFFFFF", style="rounded", color="#1c1c1c", penwidth="0.5",
-    fontname="Arial", fontcolor=darkgray, fontsize=24,
+    fontname="Arial", fontcolor=darkgray, fontsize=16,
     labelloc=t, labeljust=c,
     compound=true]
     label = "Navigation map of cookbooks"
