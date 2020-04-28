@@ -10,6 +10,7 @@ pages:
   script:
   # doxygen documentation
   - doxygen Doxyfile
+  - mkdir public/doxygen 
   - mv doxygen/html public/
   # sphinx manual
   # to use sphinxcontrib-bibtex, the sphinx version must be 1.6.7 or lower
