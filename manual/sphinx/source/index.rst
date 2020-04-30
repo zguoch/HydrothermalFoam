@@ -6,12 +6,21 @@ HydrothermalFoam Manual
 Welcome to the HydrothermalFoam Manual! Here you will find resources for using HydrothermalFoam and examples of what
 it can do.
 
-.. raw:: html
+.. ifconfig:: language=='zh'
 
-   <div class="iframe-16x9">
-      <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://www.youtube.com/embed/6czcxC90gp0"></iframe>
-   </div>
-   
+   .. raw:: html
+
+      <div class="iframe-16x9">
+         <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://v.qq.com/txp/iframe/player.html?vid=p09599iy5yt"></iframe>
+      </div>
+
+.. ifconfig:: language=='en'
+
+   .. raw:: html
+
+      <div class="iframe-16x9">
+         <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://www.youtube.com/embed/6czcxC90gp0"></iframe>
+      </div>
 
 .. toctree::
    :maxdepth: 3

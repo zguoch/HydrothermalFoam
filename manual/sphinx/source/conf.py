@@ -41,7 +41,8 @@ release = ''
 # ones.
 extensions = ['sphinx.ext.mathjax', 
               'jinja','sphinxcontrib.bibtex',
-              'sphinx.ext.graphviz'
+              'sphinx.ext.graphviz',
+              'sphinx.ext.ifconfig'
               ]
 graphviz_output_format='svg'
 source_encoding = 'utf-8-sig'

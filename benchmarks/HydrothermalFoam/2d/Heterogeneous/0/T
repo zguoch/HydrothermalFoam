@@ -30,25 +30,17 @@ boundaryField
     }
     top
     {
-        //type            inletOutlet;
-        //phi                     phi;
-        //inletValue      uniform 283.15;
-        //value           $internalField;
         type        fixedValue;
         value       uniform 278.15;
     }
     bottom
     {
-        //type            fixedGradient;
-        //gradient        uniform 0.025;
         type              hydrothermalHeatFlux;
         q                 uniform 0.05;
         value             uniform 0;
     }
     heatsource
     {
-        //type            fixedGradient;
-        //gradient        uniform 2.5;
         type              hydrothermalHeatFlux;
         q                 uniform 5;
         value             uniform 0;
