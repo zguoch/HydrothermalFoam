@@ -7,7 +7,7 @@ log*
 !constant
 !system
 !*.sh
-!gmsh/*.geo
+!gmsh
 
 *.mp4
 animation.py
