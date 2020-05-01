@@ -23,6 +23,11 @@
 #     To post-process, please install Paraview for your MAC seprately
 #
 #------------------------------------------------------------------------------
-
+# you have to configure XQuartzs ifrstly: (1) XQuartzs -> Preferences -> Security -> Authenticate connections
+#                                         (2) XQuartzs -> Preferences -> Security -> Allow connections from network clients
+# then exit XQuartzs and open it again
+IP="127.0.0.1"
+export DISPLAY=$IP":0.0"
+xhost + $IP
 docker start  hydrothermalfoam
 docker attach hydrothermalfoam

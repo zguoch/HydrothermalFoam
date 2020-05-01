@@ -40,7 +40,7 @@ echo "**************************************** "
 echo "			"
 echo "Creating Docker OpenFOAM container ${containerName}"
 # Create docker container with OpenFOAM environment
-docker run  -it -d --name ${containerName} --workdir="/home/openfoam" -v=${dirInHost}:${dirInContainer} ${imageName}
+docker run  -it -d --name ${containerName} --workdir="/home/openfoam" -v=${dirInHost}:${dirInContainer} -e DISPLAY=host.docker.internal:0 ${imageName}
 echo "Container ${containerName} was created."
 echo "*********************************************************"
 echo "Run the ./startMacOpenFoam  script to launch container"
