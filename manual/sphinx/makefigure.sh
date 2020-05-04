@@ -22,10 +22,12 @@ function makelatexfigures()
 function makepythonfigures()
 {
     name=$1
+    fmt1=$2
+    fmt2=$3
     cd figures/python
     python $name.py
-    mv $name.svg ../../$figpath
-    mv $name.pdf ../../$figpath
+    mv $name.$fmt1 ../../$figpath
+    mv $name.$fmt2 ../../$figpath
     # mv out to the original path
     cd ../../
 }
@@ -41,16 +43,17 @@ function makeDotfigures()
     cd ../../
 }
 
-# latex figures
-makelatexfigures
+# # latex figures
+# makelatexfigures
 
-# python figures
-makepythonfigures Gaussian_hf_2d
-makepythonfigures Gaussian_T_2d
-makepythonfigures model_helloworld
-makepythonfigures model_nonUniformFixedValueBC
-makepythonfigures model_timeDependentPerm
-makepythonfigures model_gmsh
+# # python figures
+# makepythonfigures Gaussian_hf_2d svg pdf 
+# makepythonfigures Gaussian_T_2d svg pdf 
+# makepythonfigures model_helloworld svg pdf 
+# makepythonfigures model_nonUniformFixedValueBC svg pdf 
+# makepythonfigures model_timeDependentPerm svg pdf 
+# makepythonfigures model_gmsh svg pdf 
+# makepythonfigures model_3Dbox jpg pdf 
 
-# graphviz figures
-makeDotfigures map_cookbooks
+# # graphviz figures
+# makeDotfigures map_cookbooks

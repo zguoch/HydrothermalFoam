@@ -21,7 +21,7 @@ surfaces
     writeControl    writeTime;
 
     surfaceFormat   vtk;
-    fields          (p U T);
+    fields          (T);
 
     interpolationScheme cellPoint;
 
@@ -38,6 +38,11 @@ surfaces
             }
             interpolate     true;
             triangulate     true;
+        }
+        bottom2
+        {
+            type            patch;
+        patchname           bottom; 
         }
     );
 }

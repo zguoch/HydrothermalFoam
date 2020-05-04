@@ -15,6 +15,7 @@ C_DEFAULT=attr('reset')
 
 import sciPyFoam.postProcessing.cuttingPlane as pc
 import sciPyFoam.figure as scifig
+import sciPyFoam.readvtk as readvtk
 
 # config font
 mpl.rcParams['font.family'] = 'Arial'
@@ -39,16 +40,16 @@ datapath=postProcessDataPath+str(times[-1])
 filename=datapath+'/'
 name_fmt=lambda  name : name + '_zNormal.vtk'
 # read data
-x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 
 # plot model geometry and boundary conditions
 
-fig=plt.figure(figsize=scifig.figsize_cm(24,x=x,y=y))
+fig=plt.figure(figsize=scifig.figsize_cm(24,x=triangles.x,y=triangles.y))
 ax=plt.gca()
 plt.axis('scaled')
 # ax.triplot(triangles,lw=0.2,color='k')
-ax.set_xlim(np.min(x),np.max(x))
-ax.set_ylim(np.max(y),np.min(y))
+ax.set_xlim(np.min(triangles.x),np.max(triangles.x))
+ax.set_ylim(np.max(triangles.y),np.min(triangles.y))
 ax.set_xlabel('x (km)')
 ax.set_ylabel('Depth (km)')
 ax.grid(axis='both',which='both',linewidth=0.1,color='k')

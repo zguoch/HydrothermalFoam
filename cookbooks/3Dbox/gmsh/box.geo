@@ -5,7 +5,7 @@ ymin=-3000;
 ymax=-2000;
 zmin=0;
 zmax=xmax;
-lc=20;
+lc=25;
 // 1. define points
 Point(1) = {xmin, ymax, zmin, lc};
 Point(2) = {xmax, ymax, zmin, lc};
@@ -25,7 +25,7 @@ Plane Surface(6) = {6};
 // 4. extrude 2D surface to a 3D volume
 Extrude {0, 0, zmax} {
 Surface{6};
-Layers{40}; //set layer number to 1 for 2D model
+Layers{80}; //set layer number to 1 for 2D model
 Recombine;
 }
 // 5. define boundary patches via Physical keyword

@@ -42,12 +42,19 @@ We just to make the following three changes to make a 3D box model,
 
     .. tabs::
 
-        .. tab:: Static
+        .. tab:: Mesh
 
             .. figure:: /_figures/3Dbox_mesh_gmsh.png
                 :align: center
 
                 The screenshot of mesh of 3D box model.
+
+        .. tab:: BC
+
+            .. figure:: /_figures/model_3Dbox.jpg
+                :align: center
+
+                The bottom boundary condition of temperature of the 3D box model.
 
         .. tab:: Interactive
 
@@ -59,13 +66,19 @@ We just to make the following three changes to make a 3D box model,
 
 .. only:: latex
 
-    The mesh is shown in :numref:`fig:3Dbox:mesh`.
+    The mesh is shown in :numref:`fig:3Dbox:mesh` and the bottom boundary condition of temperature is shown in :numref:`fig:3Dbox:bcT`.
 
     .. figure:: /_figures/3Dbox_mesh_gmsh.png
         :align: center
         :name: fig:3Dbox:mesh
 
         The screenshot of mesh of 3D box model.
+    
+    .. figure:: /_figures/model_3Dbox.pdf
+        :align: center
+        :name: fig:3Dbox:bcT
+
+        The bottom boundary condition of temperature of the 3D box model.
 
 .. raw:: html
 

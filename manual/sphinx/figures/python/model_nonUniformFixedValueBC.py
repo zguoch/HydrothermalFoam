@@ -40,16 +40,16 @@ datapath=postProcessDataPath+str(times[-1])
 filename=datapath+'/'
 name_fmt=lambda  name : name + '_zNormal.vtk'
 # read data
-x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 
 # plot model geometry and boundary conditions
 
-fig=plt.figure(figsize=scifig.figsize_cm(24,x=x,y=y))
+fig=plt.figure(figsize=scifig.figsize_cm(24,x=triangles.x,y=triangles.y))
 ax=plt.gca()
 plt.axis('scaled')
 # ax.triplot(triangles,lw=0.2,color='k')
-ax.set_xlim(np.min(x),np.max(x))
-ax.set_ylim(np.max(y),np.min(y))
+ax.set_xlim(np.min(triangles.x),np.max(triangles.x))
+ax.set_ylim(np.max(triangles.y),np.min(triangles.y))
 ax.set_xlabel('x (km)')
 ax.set_ylabel('Depth (km)')
 ax.xaxis.set_major_locator(MultipleLocator(0.25))
@@ -94,6 +94,6 @@ ax.legend(loc='upper left', bbox_to_anchor=(0.02,-0.02,1,1),ncol=2)
 im = plt.imshow(bc_T, interpolation='bilinear', cmap='Spectral_r', origin='lower', extent=[0.036,0.08,0.87,0.9],zorder=10,transform=ax.transAxes)
 
 plt.tight_layout(pad=0)
-plt.savefig('model_noUniformFixedBC.pdf')
-plt.savefig('model_noUniformFixedBC.svg')
+plt.savefig('model_nonUniformFixedValueBC.pdf')
+plt.savefig('model_nonUniformFixedValueBC.svg')
 # plt.show()
