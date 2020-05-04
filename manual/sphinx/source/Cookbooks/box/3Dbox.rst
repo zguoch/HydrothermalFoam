@@ -42,8 +42,6 @@ The mesh is shown in :numref:`fig:3Dbox:mesh`.
 
     .. tab:: Static
 
-        Apples are green, or sometimes red.
-        
         .. figure:: /_figures/3Dbox_mesh_gmsh.png
             :align: center
             :name: fig:3Dbox:mesh
@@ -51,6 +49,8 @@ The mesh is shown in :numref:`fig:3Dbox:mesh`.
             The screenshot of mesh of 3D box model.
 
     .. tab:: Interactive
+
+        Interactive is only available on online manual.
 
         <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_mesh_bcT.vtkjs" width="100%" height="500px"></iframe>
 
