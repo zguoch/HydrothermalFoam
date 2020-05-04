@@ -36,26 +36,36 @@ We just to make the following three changes to make a 3D box model,
                         #};
     }
 
-The mesh is shown in :numref:`fig:3Dbox:mesh`.
+.. only:: html
 
-.. tabs::
+    The mesh and bottom boundary condition of temperature are shown in the following static figure and interactive vtk scene.
 
-    .. tab:: Static
+    .. tabs::
 
-        .. figure:: /_figures/3Dbox_mesh_gmsh.png
-            :align: center
-            :name: fig:3Dbox:mesh
+        .. tab:: Static
 
-            The screenshot of mesh of 3D box model.
+            .. figure:: /_figures/3Dbox_mesh_gmsh.png
+                :align: center
 
-    .. tab:: Interactive
+                The screenshot of mesh of 3D box model.
 
-        Interactive is only available on online manual.
+        .. tab:: Interactive
 
-        .. raw:: html
-            
-            <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_mesh_bcT.vtkjs" width="100%" height="500px"></iframe>
+            Mesh and bottom boundary condition of temperature.
 
+            .. raw:: html
+                
+                <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_mesh_bcT.vtkjs" width="100%" height="500px"></iframe>
+
+.. only:: latex
+
+    The mesh is shown in :numref:`fig:3Dbox:mesh`.
+
+    .. figure:: /_figures/3Dbox_mesh_gmsh.png
+        :align: center
+        :name: fig:3Dbox:mesh
+
+        The screenshot of mesh of 3D box model.
 
 .. raw:: html
 
