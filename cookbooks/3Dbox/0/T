@@ -20,7 +20,11 @@ internalField   uniform 278.15;     //278.15 K = 5 C
 
 boundaryField
 {
-    sides
+    left
+    {
+        type            zeroGradient;
+    }
+    right
     {
         type            zeroGradient;
     }
@@ -32,8 +36,24 @@ boundaryField
     }
     bottom
     {
-        type            fixedValue;
-        value           uniform 873.15; 
+        type            codedFixedValue;
+        value           uniform 873.15; //placeholder
+        name            gaussShapeT;
+        code            #{
+                            scalarField x(this->patch().Cf().component(0)); 
+                            scalarField z(this->patch().Cf().component(2)); 
+                            double wGauss=200;
+                            double x0=1000;
+                            double z0=1000;
+                            double Tmin=573;
+                            double Tmax=873.15;
+                            scalarField T(Tmin+(Tmax-Tmin)*exp(-((x-x0)*(x-x0)+(z-z0)*(z-z0))/(2*wGauss*wGauss)));
+                            operator==(T);
+                        #};
+    }
+    frontAndBack
+    {
+        type            zeroGradient;
     }
 }
 

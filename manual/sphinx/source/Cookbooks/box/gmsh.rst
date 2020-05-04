@@ -14,13 +14,13 @@ The gmsh script :download:`box.geo <https://gitlab.com/gmdpapers/hydrothermalfoa
    :language: cpp
    :linenos:
    :lines: 1-38
-   :emphasize-lines: 23-24
+   :emphasize-lines: 7, 28, 23-24
    :caption: Gmsh geometry script of the :ref:`cookbook_gmsh` model.
    :name: lst:gmsh:box.geo
 
 .. tip::
 
-    The Gmsh_ can generate regular mesh as well, see highlighted lines in :numref:`lst:gmsh:box.geo`.
+    The Gmsh_ can generate regular mesh as well, see lines 23-24 in :numref:`lst:gmsh:box.geo`.
 
 The model geometry, boundary conditions and mesh structure are shown in :numref:`fig:gmsh`.
 

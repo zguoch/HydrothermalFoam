@@ -174,6 +174,7 @@ Alternately, the mesh generation and save file can be done by a single line of c
 
    gmsh gmsh/mesh.geo -3 -o gmsh/mesh.msh -format msh22`.
 
+.. _sec:convertGmsh:
 
 Convert mesh 
 ^^^^^^^^^^^^^^^^^^^
@@ -227,6 +228,7 @@ But for 2D case, the user have to set :code:`empty` boundary pathches by modifyi
          startFace       10940;
       }
    )
+
 
 .. tip::
    We provide a python script (:download:`setEmptyPatch.py <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/benchmarks/HydrothermalFoam/2d/setEmptyPatch.py>`) to modify a boundary patch to :code:`empty` by patch name.

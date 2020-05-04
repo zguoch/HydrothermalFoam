@@ -42,7 +42,8 @@ release = ''
 extensions = ['sphinx.ext.mathjax', 
               'jinja','sphinxcontrib.bibtex',
               'sphinx.ext.graphviz',
-              'sphinx.ext.ifconfig'
+              'sphinx.ext.ifconfig',
+              'sphinx_tabs.tabs' #tab view extension
               ]
 graphviz_output_format='svg'
 source_encoding = 'utf-8-sig'

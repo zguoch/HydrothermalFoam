@@ -20,7 +20,11 @@ internalField   uniform 300e5; //300e5 Pa = 300 bar
 
 boundaryField
 {
-    sides
+    left
+    {
+        type            noFlux;
+    }
+    right
     {
         type            noFlux;
     }
@@ -30,6 +34,10 @@ boundaryField
         value           uniform 300e5;
     }
     bottom
+    {
+        type            noFlux;
+    }
+    frontAndBack
     {
         type            noFlux;
     }
