@@ -52,7 +52,9 @@ The mesh is shown in :numref:`fig:3Dbox:mesh`.
 
         Interactive is only available on online manual.
 
-        <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_mesh_bcT.vtkjs" width="100%" height="500px"></iframe>
+        .. raw:: html
+            
+            <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_mesh_bcT.vtkjs" width="100%" height="500px"></iframe>
 
 
 .. raw:: html
