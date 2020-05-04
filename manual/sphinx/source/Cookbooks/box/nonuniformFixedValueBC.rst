@@ -1,32 +1,32 @@
 .. include:: /include.rst_
 
-.. _cookbook_noUniformFixedBC:
+.. _cookbook_nonUniformFixedValueBC:
 
 Nonuniform fixed temperature BC
 ---------------------------------
 
-This exmple, based on :ref:`cookbook_helloworld`, presents how to set a nonuniform fixed boundary condition by using :code:`codedFixedValue` BC type (see :numref:`lst:noUniformFixedBC:T`)
+This exmple, based on :ref:`cookbook_helloworld`, presents how to set a nonuniform fixed boundary condition by using :code:`codedFixedValue` BC type (see :numref:`lst:nonUniformFixedValueBC:T`)
 
-.. literalinclude:: /../../../cookbooks/noUniformFixedBC/0/T
+.. literalinclude:: /../../../cookbooks/nonUniformFixedValueBC/0/T
    :language: bash
    :linenos:
    :lines: 37-51
    :emphasize-lines: 7, 13
    :caption: Example of nonuniform boundary condition: :code:`codedFixedValue`.
-   :name: lst:noUniformFixedBC:T
+   :name: lst:nonUniformFixedValueBC:T
 
-The model geometry and boundary conditions are shown in :numref:`fig:noUniformFixedBC`.
+The model geometry and boundary conditions are shown in :numref:`fig:nonUniformFixedValueBC`.
 
-.. figure:: /_figures/model_noUniformFixedBC.*
+.. figure:: /_figures/model_nonUniformFixedValueBC.*
    :align: center
-   :name: fig:noUniformFixedBC
+   :name: fig:nonUniformFixedValueBC
+ 
+   The geometry and boundary conditions of the :ref:`cookbook_nonUniformFixedValueBC` model.
 
-   The geometry and boundary conditions of the :ref:`cookbook_noUniformFixedBC` model.
+The temperature result is shown in :numref:`fig:nonUniformFixedValueBC:result_T`
 
-The temperature result is shown in :numref:`fig:noUniformFixedBC:result_T`
-
-.. figure:: /_figures/T_noUniformFixedBC.*
+.. figure:: /_figures/T_nonUniformFixedValueBC.*
    :align: center
-   :name: fig:noUniformFixedBC:result_T
+   :name: fig:nonUniformFixedValueBC:result_T
 
-   Temperature result of the :ref:`cookbook_noUniformFixedBC` model.
+   Temperature result of the :ref:`cookbook_nonUniformFixedValueBC` model.

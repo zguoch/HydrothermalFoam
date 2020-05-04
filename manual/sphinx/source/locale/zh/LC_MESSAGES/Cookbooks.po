@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-04-28 01:31+0200\n"
+"POT-Creation-Date: 2020-05-04 17:09+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -266,7 +266,7 @@ msgstr ""
 msgid ""
 "This exmple, based on :ref:`cookbook_helloworld`, presents how to set a "
 "nonuniform fixed boundary condition by using :code:`codedFixedValue` BC "
-"type (see :numref:`lst:noUniformFixedBC:T`)"
+"type (see :numref:`lst:nonUniformFixedValueBC:T`)"
 msgstr ""
 
 #: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:10
@@ -276,21 +276,23 @@ msgstr ""
 #: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:18
 msgid ""
 "The model geometry and boundary conditions are shown in "
-":numref:`fig:noUniformFixedBC`."
+":numref:`fig:nonUniformFixedValueBC`."
 msgstr ""
 
 #: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:24
 msgid ""
 "The geometry and boundary conditions of the "
-":ref:`cookbook_noUniformFixedBC` model."
+":ref:`cookbook_nonUniformFixedValueBC` model."
 msgstr ""
 
 #: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:26
-msgid "The temperature result is shown in :numref:`fig:noUniformFixedBC:result_T`"
+msgid ""
+"The temperature result is shown in "
+":numref:`fig:nonUniformFixedValueBC:result_T`"
 msgstr ""
 
 #: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:32
-msgid "Temperature result of the :ref:`cookbook_noUniformFixedBC` model."
+msgid "Temperature result of the :ref:`cookbook_nonUniformFixedValueBC` model."
 msgstr ""
 
 #: ../../source/Cookbooks/box/parallelComputing.rst:5
@@ -348,11 +350,11 @@ msgstr ""
 msgid "Cookbooks"
 msgstr ""
 
-#: ../../source/Cookbooks/index.rst:9
+#: ../../source/Cookbooks/index.rst:11
 msgid "**Connections between tutorial programs**"
 msgstr ""
 
-#: ../../source/Cookbooks/index.rst:11
+#: ../../source/Cookbooks/index.rst:13
 msgid ""
 "The following graph shows the connections between cookbook cases. Click "
 "on any of the boxes to go to one of the cases. If you hover your mouse "

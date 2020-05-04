@@ -229,7 +229,7 @@ But for 2D case, the user have to set :code:`empty` boundary pathches by modifyi
    )
 
 .. tip::
-   We provide a python script (:download:`setEmptyPatch.py <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/benchmarks/HydrothermalFoam/2d/Homogeneous/setEmptyPatch.py>`) to modify a boundary patch to :code:`empty` by patch name.
+   We provide a python script (:download:`setEmptyPatch.py <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/benchmarks/HydrothermalFoam/2d/setEmptyPatch.py>`) to modify a boundary patch to :code:`empty` by patch name.
    For example, set :code:`frontAndBack` patches to :code:`empty` by running the following command at case root directory.
 
    .. code-block:: bash 
@@ -276,7 +276,7 @@ A field data file basicly contains its
 **boundary field** value (boundary conditions, line 11-42).
 
 
-.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/Homogeneous/0/T
+.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/0/T
    :language: cpp
    :emphasize-lines: 5,6,9-11,21-25
    :linenos:
