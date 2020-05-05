@@ -1,6 +1,8 @@
-.. _sec:convection_3Dbox:
+
 
 .. include:: /include.rst_
+
+.. _sec:convection_3Dbox:
 
 3D box
 ----------
@@ -91,4 +93,12 @@ We just to make the following three changes to make a 3D box model,
                 
         <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_result.vtkjs" width="100%" height="500px"></iframe>
 
-            
+.. only:: latex
+
+    The isothermal surface of 300 |degC| , flow arrows and stream lines are shown below.
+
+    .. figure:: /_figures/3Dbox_result.png
+        :align: center
+        :name: fig:3Dbox:result
+
+        The isothermal surface of 300 |degC| = 573.15 K, flow arrows and stream lines of the 3D box simulation at 265 year. The unit of temperature in this figure is K.

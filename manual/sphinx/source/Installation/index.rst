@@ -10,11 +10,7 @@ Installation
 .. tip::
 
    We provide a 5-minutes quick start video (on Mac OS) can be accessed via link `https://youtu.be/6czcxC90gp0 <https://youtu.be/6czcxC90gp0>`_.
-   The following commands record shows steps to install |foam|, you can pause the player and copy the command directly.
-
-.. raw:: html 
-
-   <script id="asciicast-rqYhMLOpPCBtSefoj4uRg91yS" src="https://asciinema.org/a/rqYhMLOpPCBtSefoj4uRg91yS.js" async></script>
+   
 
 There are two ways to install |foam|. 
 The easiest way is intalling via Docker image, see section of `Docker image`_.

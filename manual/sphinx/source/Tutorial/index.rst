@@ -481,7 +481,7 @@ e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/mas
    In addition, the user have to setup the :download:`decomposeParDict <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/cookbooks/2d/pipe/system/decomposeParDict.orig>` dictionary file in :code:`system` directory (see :numref:`lst:decomposeParDict` for example).
    See `OpenFOAM user guide <https://cfd.direct/openfoam/user-guide/v6-running-applications-parallel/>`_ for more details about parallel computing.
 
-.. literalinclude:: /../../../cookbooks/2d/pipe/system/decomposeParDict.orig
+.. literalinclude:: /../../../cookbooks/3Dbox_par/system/decomposeParDict
    :language: bash
    :linenos:
    :lines: 8-
