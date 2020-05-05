@@ -33,3 +33,5 @@
 .. |anhydritefoam| replace:: HydrothermalSinglePhaseDarcyAnhydriteFoam
 
 .. |paper_hydrothermalfoam| replace:: the manuscript(Guo, Ruepke & Tao, 2020)
+
+.. |degC| replace:: :math:`^{\circ}\text{C}`

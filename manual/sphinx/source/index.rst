@@ -1,5 +1,7 @@
 .. HydrothermalFoam documentation front page
 
+.. include:: /include.rst_
+
 HydrothermalFoam Manual
 =======================================
 

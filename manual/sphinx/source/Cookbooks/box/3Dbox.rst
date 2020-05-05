@@ -1,5 +1,7 @@
 .. _sec:convection_3Dbox:
 
+.. include:: /include.rst_
+
 3D box
 ----------
 
@@ -80,7 +82,13 @@ We just to make the following three changes to make a 3D box model,
 
         The bottom boundary condition of temperature of the 3D box model.
 
-.. raw:: html
-
-    <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox.vtkjs" width="100%" height="500px"></iframe>
     
+.. only:: html
+
+    The isothermal surface of 300 |degC| , flow arrows and stream lines are shown below.
+
+    .. raw:: html
+                
+        <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_result.vtkjs" width="100%" height="500px"></iframe>
+
+            
