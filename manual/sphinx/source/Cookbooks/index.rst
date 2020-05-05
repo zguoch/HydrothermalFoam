@@ -24,4 +24,3 @@ Cookbooks
    box/index.rst
    pipe/index.rst
    singlePass/index.rst
-   detachmentFault/index.rst

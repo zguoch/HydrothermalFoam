@@ -165,7 +165,7 @@ imgmath_dvipng_args = ['-gamma', '1.5', '-bg', 'Transparent']
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
     (master_doc, 'HydrothermalFoam.tex', 'Hydrothermal\\textcolor{FOAM_green}{$\\nabla$}Foam Manual',
-     'Zhikui Guo, Lars Rüpke', 'manual'),
+     'Zhikui Guo, Lars Rüpke, Chunhui Tao', 'manual'),
 ]
 
 
