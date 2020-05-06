@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 0 0 1 0 0 0];
 
-internalField   uniform 278.15;
+internalField   uniform 278.15;     //278.15 K = 5 C
 
 boundaryField
 {
@@ -25,19 +25,13 @@ boundaryField
         type            inletOutlet;
         phi                     phi;
         inletValue      uniform 278.15;
-        value           $internalField;
     }
-    heatsource
+    bottom
     {
-        type fixedValue;
-        value   uniform 873.15;
+        type            fixedValue;
+        value           uniform 673.15; 
     }
-    bottom 
-    {
-        type fixedValue;
-        value   uniform 773.15;
-    }
-    wall
+    sidewalls
     {
         type            zeroGradient;
     }

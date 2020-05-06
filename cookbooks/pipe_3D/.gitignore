@@ -1,0 +1,17 @@
+*/
+0/permeability
+log.*
+pid*
+log*
+
+!0
+!constant
+constant/polyMesh
+!system
+system/decomposeParDict
+system/controlDict
+!*.sh
+!gmsh
+gmsh/mesh.msh
+.nfs*
+*tmp*

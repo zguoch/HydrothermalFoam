@@ -34,7 +34,7 @@ writeInterval 157680000;
 
 writeControl adjustableRunTime;
 
-purgeWrite 0;
+purgeWrite 20;
 
 writeFormat ascii;
 
@@ -57,6 +57,31 @@ libs
 
 functions
 {
+    probes
+    {
+        type        probes;
+        libs  ("libsampling.so");
+        enabled         true;
+        writeControl       timeStep;
+        writeInterval      1;
+
+        fields
+        (
+            T
+        );
+
+        probeLocations
+        (
+            (0 -350 5)
+            (0 -300 5)
+            (0 -250 5)
+            (0 -200 5)
+            (0 -150 5)
+            (0 -100 5)
+            (0 -50 5)
+        );
+    }
+
     calPlumeT
     {
         libs                ("libutilityFunctionObjects.so");

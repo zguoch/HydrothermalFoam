@@ -1,6 +1,6 @@
 lc = 20;
 z=0;
-zmax=10;
+zmax=1;
 xmin=-600;
 xmax=600;
 ymax=0;

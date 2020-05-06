@@ -57,7 +57,7 @@ scifig.polyplot(ax,xb,yb,edges2,linewidth=lw_boundary, color=colors_boundary[0],
 xb,yb,zb,edges2=foamToVTK.readPatchMesh(caseDir,'top',time,coord2km=False,depthPositive=True)
 scifig.polyplot(ax,xb,yb,edges2,linewidth=lw_boundary, color=colors_boundary[1],label='Top, p=300 bar\nT: inletOutlet', clip_on=False)
 xb,yb,zb,edges2=foamToVTK.readPatchMesh(caseDir,'bottom',time,coord2km=False,depthPositive=True)
-scifig.polyplot(ax,xb,yb,edges2,linewidth=lw_boundary, color=colors_boundary[2],label='Bottom, T=400 $^{\circ}$C\np: flux=0.0115 kg/m/s', clip_on=False)
+scifig.polyplot(ax,xb,yb,edges2,linewidth=lw_boundary, color=colors_boundary[2],label='Bottom, T=400 $^{\circ}$C\np: flux=1 g/m/s', clip_on=False)
 
 ax.legend(ncol=2)
 bbox=dict(boxstyle='round',facecolor='white',alpha=0.8, edgecolor='w')

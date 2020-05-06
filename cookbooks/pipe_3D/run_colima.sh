@@ -7,13 +7,14 @@ cd ${0%/*} || exit 1    # Run from this directory
 application=`getApplication`
 
 ./clean.sh
-# 
-system/controlDict.orig system/controlDict
-gmshToFoam gmsh/mesh.msh
-runApplication setFields
+# change core number and library extension name on colima
+./change_colima.sh
 
-# parallel run
-cp system/decomposeParDict.orig system/decomposeParDict
+gmshToFoam gmsh/mesh.msh
+
+runApplication setFields
 runApplication decomposePar
 runParallel $application
 runApplication reconstructPar
+
+# paraFoam 

@@ -13,32 +13,26 @@ FoamFile
     location    "system";
     object      setFieldsDict;
 }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
-
-
 defaultFieldValues
 (
-    volScalarFieldValue permeability 1e-16
+    volScalarFieldValue permeability 1e-15
 );
-
 regions
 (
     zoneToCell
     {
-        name "faultzone";
+        name "layer2A";
         fieldValues
         (
-            volScalarFieldValue permeability 1e-14
+            volScalarFieldValue permeability 4e-14
         );
     }
     zoneToCell
     {
-        name "pipezone";
+        name "layer2B";
         fieldValues
         (
-            volScalarFieldValue permeability 5e-14
+            volScalarFieldValue permeability 1e-15
         );
     }
 );
-
-// ************************************************************************* //

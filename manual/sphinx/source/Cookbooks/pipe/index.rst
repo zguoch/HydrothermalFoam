@@ -10,3 +10,4 @@ Pipe model
    :maxdepth: 1
 
    2D.rst
+   3D.rst

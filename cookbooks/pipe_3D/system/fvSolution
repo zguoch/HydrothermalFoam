@@ -33,7 +33,7 @@ solvers
     {
         solver          PBiCG;
         preconditioner  DILU;
-        tolerance       1e-12;
+        tolerance       1e-06;
         relTol          0;
     }
     "(T)Final"
