@@ -1,2 +1,14 @@
+.. include:: /include.rst_
+
+.. _sec_cookbook_pipe_2D:
+
 2D 
 ---------
+
+The pipe model, illustrated in :numref:`fig:pipe:mesh`, could mimic a simplified scenario of hydrothermal circulation in oceanic crust.
+
+.. figure:: /_figures/model_pipe.*
+    :align: center
+    :name: fig:pipe:mesh
+
+    Mesh and boundary condions of the pipe model.

@@ -54,6 +54,7 @@ function makeDotfigures()
 # makepythonfigures model_timeDependentPerm svg pdf 
 # makepythonfigures model_gmsh svg pdf 
 # makepythonfigures model_3Dbox jpg pdf 
+makepythonfigures model_pipe jpg pdf 
 
 # # graphviz figures
 # makeDotfigures map_cookbooks
