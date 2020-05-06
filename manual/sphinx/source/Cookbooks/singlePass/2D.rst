@@ -6,3 +6,43 @@ Two-dimensional single pass model
 -------------------------------------
 
 All the input files can be found in |singlepass| directory.
+
+One- and two-limb single-pass models are usually used to determine vent field characteristics 
+such as mass flow rate :math:`Q`, 
+bulk permeability in the discharge zone :math:`k_d`, 
+thickness of the conductive boundary layer at the base of the system :math:`d`, 
+magma replenishment rate, 
+and residence time in the discharge zone :cite:`Lowell2013`.
+
+One-limb classical single pass model 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A schematic of the classical single-pass model is shown in :numref:`fig:singlepass_Lowell`.
+
+.. figure:: /_figures/singlepass_Lowell.*
+    :align: center
+    :name: fig:singlepass_Lowell
+
+    Schematic of the classical single-pass model (reproduced from :cite:`Lowell2013`).
+
+Here we present the one-limb single pass mode simulation using |foam|, 
+the model geometry, mesh and boundary conditions are shown in :numref:`fig:singlepass:model`
+
+.. figure:: /_figures/model_singlepass.*
+    :align: center
+    :name: fig:singlepass:model
+
+    Model geometry, mesh and boundary conditions of the 2D single pass model.
+
+
+Two-limb single pass model 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+All the input files can be found in |singlepass_twolimb| directory.
+The model geometry, mesh and boundary conditions are shown in :numref:`fig:singlepass_twolimb:model`
+
+.. figure:: /_figures/model_singlepass_twolimb.*
+    :align: center
+    :name: fig:singlepass_twolimb:model
+
+    Model geometry, mesh and boundary conditions of the two-dimensional two-limb single pass model.

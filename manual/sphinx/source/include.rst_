@@ -44,6 +44,8 @@
 
 .. _cookbooks/singlepass: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass
 
+.. _cookbooks/singlepass_twolimb: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass_twolimb
+
 .. _cookbooks/singlepass_3D: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass_3D
 
 .. |helloworld| replace:: `cookbooks/helloworld`_
@@ -63,6 +65,8 @@
 .. |pipe_3D| replace:: `cookbooks/pipe_3D`_
 
 .. |singlepass| replace:: `cookbooks/singlepass`_
+
+.. |singlepass_twolimb| replace:: `cookbooks/singlepass_twolimb`_
 
 .. |singlepass_3D| replace:: `cookbooks/singlepass_3D`_
 

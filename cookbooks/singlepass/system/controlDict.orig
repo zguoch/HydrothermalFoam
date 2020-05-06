@@ -22,7 +22,7 @@ startTime 0;
 
 stopAt endTime;
 
-endTime 31536000000;
+endTime 4730400000;
 
 deltaT 864000;
 
@@ -30,7 +30,7 @@ adjustTimeStep yes;
 maxCo           0.9; 
 maxDeltaT       157680000; 
 
-writeInterval 157680000;
+writeInterval 15768000;
 
 writeControl adjustableRunTime;
 

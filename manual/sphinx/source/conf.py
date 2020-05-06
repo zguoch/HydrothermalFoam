@@ -132,7 +132,7 @@ html_css_files = ["style.css"]
 # Redefine supported_image_types for the HTML builder
 from sphinx.builders.html import StandaloneHTMLBuilder
 StandaloneHTMLBuilder.supported_image_types = [
-  'image/gif', 'image/jpeg', 'image/png', 'image/svg+xml'
+  'image/svg+xml', 'image/png', 'image/jpeg', 'image/gif'
 ]
 
 

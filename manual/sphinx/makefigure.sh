@@ -3,20 +3,15 @@ figpath=source/_figures
 
 function makelatexfigures()
 {
+    name=$1
     cd figures/latex
     # file tree of main program
-    xelatex filetree_main.tex
-    pdf2svg filetree_main.pdf filetree_main.svg
-    mv filetree_main.svg ../../$figpath
-    mv filetree_main.pdf ../../$figpath
-
-    
-    xelatex casetree_main.tex
-    pdf2svg casetree_main.pdf casetree_main.svg
-    mv casetree_main.svg ../../$figpath
-    mv casetree_main.pdf ../../$figpath
-
+    xelatex $name.tex
+    pdf2svg $name.pdf $name.svg
+    mv $name.svg ../../$figpath
+    mv $name.pdf ../../$figpath
     # mv out to the original path
+    rm *.log *.fls *.aux __latex*.tex *.fdb_latexmk
     cd ../../
 }
 function makepythonfigures()
@@ -44,7 +39,9 @@ function makeDotfigures()
 }
 
 # # latex figures
-# makelatexfigures
+# makelatexfigures filetree_main
+# makelatexfigures casetree_main
+# makelatexfigures singlepass_Lowell
 
 # # python figures
 # makepythonfigures Gaussian_hf_2d svg pdf 
@@ -54,7 +51,9 @@ function makeDotfigures()
 # makepythonfigures model_timeDependentPerm svg pdf 
 # makepythonfigures model_gmsh svg pdf 
 # makepythonfigures model_3Dbox jpg pdf 
-makepythonfigures model_pipe jpg pdf 
+# makepythonfigures model_pipe jpg pdf 
+# makepythonfigures model_singlepass jpg pdf 
+# makepythonfigures model_singlepass_twolimb jpg pdf 
 
 # # graphviz figures
 # makeDotfigures map_cookbooks

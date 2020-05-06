@@ -34,7 +34,4 @@ it can do.
    Models_Equations/index.rst
    Tutorial/index.rst
    Cookbooks/index.rst
-
-.. bibliography:: manual.bib
-    :cited: 
-    :style: apa 
+   refs.rst
