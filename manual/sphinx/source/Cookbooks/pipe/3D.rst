@@ -5,9 +5,12 @@
 Three-dimensional pipe
 ------------------------
 
+All the input files can be found in |pipe_3D| directory.
+
 .. only:: html
 
     The three-dimensional pipe model, illustrated below, is the result of a two-dimensional model(see :numref:`sec_cookbook_pipe_2D`) rotating around the central axis.
+    Of course one can extrude mesh of :ref:`sec_cookbook_pipe_2D` model to get a three-dimensional pipe model(see below).
 
     .. tabs::
 
@@ -25,16 +28,37 @@ Three-dimensional pipe
             .. raw:: html
                 
                 <iframe src="../../_static/vtk_js/index.html?fileURL=pipe_3D_mesh.vtkjs" width="100%" height="500px"></iframe>
+        .. tab:: Mesh2
+
+            .. figure:: /_figures/pipe_3D_mesh2_gmsh.png
+                :align: center
+
+                Mesh and boundary condions of the 3D pipe model.
+
+        .. tab:: Interactive
+
+            Mesh and boundary condions of the 3D pipe model.
+
+            .. raw:: html
+                
+                <iframe src="../../_static/vtk_js/index.html?fileURL=pipe_3D_mesh2.vtkjs" width="100%" height="500px"></iframe>
 
 .. only:: latex
 
     The three-dimensional pipe model, illustrated in :numref:`fig:pipe_3D:mesh`, is the result of a two-dimensional model(see :numref:`sec_cookbook_pipe_2D`) rotating around the central axis.
+    Of course one can extrude mesh of :ref:`sec_cookbook_pipe_2D` model to get a three-dimensional pipe model(see :numref:`fig:pipe_3D:mesh2`).
 
     .. figure:: /_figures/pipe_3D_mesh_gmsh.png
         :align: center
         :name: fig:pipe_3D:mesh
 
-        Mesh and boundary condions of the 3D pipe model.
+        Mesh of the 3D pipe model.
+
+    .. figure:: /_figures/pipe_3D_mesh2_gmsh.png
+        :align: center
+        :name: fig:pipe_3D:mesh2
+
+        Alternative mesh of the 3D pipe model.
 
 .. note::
 

@@ -5,6 +5,8 @@
 Gmsh 
 -------
 
+All the input files can be found in |gmsh| directory.
+
 This example is based on :ref:`cookbook_helloworld`, 
 the only difference is the mesh generation.
 We use Gmsh_ to generate an unstructured triangular mesh.

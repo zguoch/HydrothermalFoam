@@ -5,6 +5,8 @@
 Two-dimensional pipe
 ------------------------
 
+All the input files can be found in |pipe| directory.
+
 .. only:: html
 
     The pipe model, illustrated below, could mimic a simplified scenario of hydrothermal circulation in oceanic crust.

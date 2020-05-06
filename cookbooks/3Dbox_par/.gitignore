@@ -8,6 +8,6 @@ log*
 !system
 !*.sh
 !gmsh
-gmsh/box.msh
+gmsh/*.msh
 *.mp4
 animation.py

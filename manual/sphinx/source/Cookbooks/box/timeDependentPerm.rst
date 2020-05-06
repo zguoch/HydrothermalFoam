@@ -7,6 +7,8 @@
 Time-dependent permeability
 -------------------------------
 
+All the input files can be found in |timeDependentPerm| directory.
+
 The change of permeability over time, e.g. due to mineral precipitation,
 is an important process real hydrothermal systems.
 This exmple, based on :ref:`cookbook_helloworld`, 

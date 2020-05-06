@@ -1,0 +1,8 @@
+.. include:: /include.rst_
+
+.. _sec_cookbook_singlepass_2D:
+
+Two-dimensional single pass model
+-------------------------------------
+
+All the input files can be found in |singlepass| directory.

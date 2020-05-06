@@ -26,6 +26,47 @@
 
 .. _benchmarks: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/benchmarks
 
+.. _cookbooks/helloworld: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/helloworld
+
+.. _cookbooks/nonUniformFixedValueBC: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/nonUniformFixedValueBC
+
+.. _cookbooks/timeDependentPerm: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/timeDependentPerm
+
+.. _cookbooks/gmsh: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/gmsh
+
+.. _cookbooks/3Dbox: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/3Dbox
+
+.. _cookbooks/3Dbox_par: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/3Dbox_par
+
+.. _cookbooks/pipe: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/pipe
+
+.. _cookbooks/pipe_3D: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/pipe_3D
+
+.. _cookbooks/singlepass: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass
+
+.. _cookbooks/singlepass_3D: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass_3D
+
+.. |helloworld| replace:: `cookbooks/helloworld`_
+
+.. |nonUniformFixedValueBC| replace:: `cookbooks/nonUniformFixedValueBC`_
+
+.. |timeDependentPerm| replace:: `cookbooks/timeDependentPerm`_
+
+.. |gmsh| replace:: `cookbooks/gmsh`_
+
+.. |3Dbox| replace:: `cookbooks/3Dbox`_
+
+.. |3Dbox_par| replace:: `cookbooks/3Dbox_par`_
+
+.. |pipe| replace:: `cookbooks/pipe`_
+
+.. |pipe_3D| replace:: `cookbooks/pipe_3D`_
+
+.. |singlepass| replace:: `cookbooks/singlepass`_
+
+.. |singlepass_3D| replace:: `cookbooks/singlepass_3D`_
+
+
 .. |foam| replace:: HydrothermalFoam_
 
 .. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam
@@ -35,3 +76,6 @@
 .. |paper_hydrothermalfoam| replace:: the manuscript(Guo, Ruepke & Tao, 2020)
 
 .. |degC| replace:: :math:`^{\circ}\text{C}`
+
+
+

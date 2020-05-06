@@ -10,3 +10,4 @@ log*
 !*.sh
 !gmsh/*.geo
 .nfs*
+gmsh/*.msh

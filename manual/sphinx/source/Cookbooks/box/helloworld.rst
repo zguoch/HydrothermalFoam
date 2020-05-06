@@ -7,6 +7,8 @@
 Hello World: 2D box
 ----------------------
 
+All the input files can be found in |helloworld| directory.
+
 This is the firs simplest example to show the basic steps to run a case.
 The geometry and boundary conditions are shown in figure :numref:`fig:geometry_2Dbox`.
 The following steps present how to setup a case from scratch, 

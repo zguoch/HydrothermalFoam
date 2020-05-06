@@ -1,0 +1,8 @@
+.. include:: /include.rst_
+
+.. _sec_cookbook_singlepass_3D:
+
+Three-dimensional single pass model
+--------------------------------------
+
+All the input files can be found in |singlepass_3D| directory.

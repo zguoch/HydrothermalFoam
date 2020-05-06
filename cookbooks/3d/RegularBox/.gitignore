@@ -8,3 +8,4 @@ log*
 !system
 !*.sh
 !gmsh
+gmsh/*.msh

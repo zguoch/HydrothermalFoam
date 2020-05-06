@@ -6,6 +6,8 @@
 Parallel computing
 ----------------------
 
+All the input files can be found in |3Dbox_par| directory.
+
 Parallel computing is one of features of OpenFOAM, and the |foam| fully inherits this feature.
 There are two steps to run a case in Parallel,
 

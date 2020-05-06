@@ -12,6 +12,6 @@ system/decomposeParDict
 system/controlDict
 !*.sh
 !gmsh
-gmsh/mesh.msh
+gmsh/*.msh
 .nfs*
 *tmp*

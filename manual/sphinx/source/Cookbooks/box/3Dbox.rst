@@ -7,6 +7,8 @@
 3D box
 ----------
 
+All the input files can be found in |3Dbox| directory.
+
 This example is based on models in :numref:`cookbook_nonUniformFixedValueBC` and :numref:`cookbook_gmsh`.
 We just to make the following three changes to make a 3D box model,
 
