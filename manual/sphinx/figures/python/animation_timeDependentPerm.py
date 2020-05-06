@@ -42,8 +42,8 @@ datapath=postProcessDataPath+str(times[-1])
 filename=datapath+'/'
 name_fmt=lambda  name : name + '_zNormal.vtk'
 # read data
-x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
-x,y,z,triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 # plot
 figsize=scifig.figsize_cm(18,x=triangles.x,y=triangles.y,w_offset_cm=2.1)
 figsize=(figsize[0],figsize[1]*2)
@@ -79,11 +79,11 @@ for coll in CSf.collections:
 datapath=postProcessDataPath+str(times[-1])
 filename=datapath+'/'
 # temperature
-x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 pcolor_T=[ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
 text=[ax_field.text(0.02,0.98,str('%.1f years' % (times[-1]/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
 # permbility
-x,y,z,triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 pcolor_perm=[ax_perm.tripcolor(triangles,perm/np.min(perm),shading='gouraud',cmap='rainbow',vmin=vmin_perm,vmax=vmax_perm)]
 text_perm=[ax_perm.text(0.02,0.98,str('%.1f years' % (times[-1]/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_perm.transAxes)]
 # progressbar
@@ -97,7 +97,7 @@ def update(i):
     # temperature
     pcolor_T[0].remove()
     text[0].remove()
-    x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+    triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
     # p[0]=ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)
     pcolor_T[0]=ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
     text[0]=ax_field.text(0.02,0.98,str('%.1f years' % (time/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)
@@ -105,7 +105,7 @@ def update(i):
     # permeability
     pcolor_perm[0].remove()
     text_perm[0].remove()
-    x,y,z,triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+    triangles,perm=pc.Read_VTK_POLYDATA(datapath,'permeability',name_fmt=name_fmt,coord2km=True,depthPositive=True)
     pcolor_perm[0]=ax_perm.tripcolor(triangles,perm/np.min(perm),shading='gouraud',cmap=cmap_perm,vmin=vmin_perm,vmax=vmax_perm)
     text_perm[0]=ax_perm.text(0.02,0.98,str('%.1f years\n%.2f $\\times $10$^{\mathregular{-14}}$ m$^{\mathregular{2}}$' % (time/86400/365, np.max(perm/np.min(perm)))),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_perm.transAxes)
     

@@ -45,6 +45,7 @@ extensions = ['sphinx.ext.mathjax',
               'sphinx.ext.ifconfig',
               'sphinx_tabs.tabs' #tab view extension
               ]
+sphinx_tabs_nowarn=True
 graphviz_output_format='svg'
 source_encoding = 'utf-8-sig'
 source_suffix = '.rst'

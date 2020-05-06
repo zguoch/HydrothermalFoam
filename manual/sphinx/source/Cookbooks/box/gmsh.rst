@@ -30,10 +30,24 @@ The model geometry, boundary conditions and mesh structure are shown in :numref:
 
    The geometry, boundary conditions and mesh structure of the :ref:`cookbook_gmsh` model.
 
-The temperature result is shown in :numref:`fig:gmsh:result_T`
+.. only:: html
 
-.. figure:: /_figures/T_gmsh.*
-   :align: center
-   :name: fig:gmsh:result_T
+   The temperature evolution is shown below.
 
-   Temperature result of the :ref:`cookbook_gmsh` model.
+   .. raw:: html
+
+      <video width=100% autoplay loop>
+         <source src="../../_static/video/results_gmsh.mp4" type="video/mp4">
+         Your browser does not support HTML video.
+      </video>
+
+
+.. only:: latex
+
+   The temperature result is shown in :numref:`fig:gmsh:result_T`
+
+   .. figure:: /_figures/T_gmsh.*
+      :align: center
+      :name: fig:gmsh:result_T
+
+      Temperature result of the :ref:`cookbook_gmsh` model.

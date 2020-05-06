@@ -150,13 +150,30 @@ The we just run the following simple command (:numref:`lst:helloworld:run`) to r
 Step 6: display results
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-We can use :code:`paraFoam` or ParaView (just like step 3) to display results which saved in time directories.
-The time directories name is dependent on key entries :code:`writeInterval`, :code:`purgeWrite` and :code:`timePrecision`.
-The temperature is shown in figure :numref:`fig:helloworld:result_T`.
+.. only:: html 
+
+   We can use :code:`paraFoam` or ParaView (just like step 3) to display results which saved in time directories.
+   The time directories name is dependent on key entries :code:`writeInterval`, :code:`purgeWrite` and :code:`timePrecision`.
+   The temperature evolution is shown below.
 
 
-.. figure:: /_figures/T_helloworld.*
-   :align: center
-   :name: fig:helloworld:result_T
+   .. raw:: html
 
-   Temperature result of the **hello world** model.
+      <video width=100% autoplay loop>
+         <source src="../../_static/video/results_helloworld.mp4" type="video/mp4">
+         Your browser does not support HTML video.
+      </video>
+
+.. only:: latex
+
+   We can use :code:`paraFoam` or ParaView (just like step 3) to display results which saved in time directories.
+   The time directories name is dependent on key entries :code:`writeInterval`, :code:`purgeWrite` and :code:`timePrecision`.
+   The temperature is shown in figure :numref:`fig:helloworld:result_T`.
+
+
+   .. figure:: /_figures/T_helloworld.*
+      :align: center
+      :name: fig:helloworld:result_T
+
+      Temperature result of the **hello world** model.
+

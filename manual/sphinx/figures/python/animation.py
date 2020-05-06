@@ -23,7 +23,7 @@ scifig.usePaperStyle(mpl,fontsize=12)
 cmap='Spectral_r'
 levels=60
 # data path
-model='gmsh'
+model='pipe'
 caseDir='../../../../cookbooks/'+model
 postProcessDataPath=caseDir+'/postProcessing/surfaces/'
 
@@ -41,7 +41,7 @@ datapath=postProcessDataPath+str(times[-1])
 filename=datapath+'/'
 name_fmt=lambda  name : name + '_zNormal.vtk'
 # read data
-x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 # plot
 ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(None,triangles, T,figwidth=18)
 fig=plt.gcf()
@@ -59,7 +59,7 @@ for coll in CSf.collections:
         ax_field.collections.remove(coll) 
 datapath=postProcessDataPath+str(times[-1])
 filename=datapath+'/'
-x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 # p=[ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)]
 p=[ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
 text=[ax_field.text(0.02,0.98,str('%.1f years' % (times[-1]/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
@@ -72,7 +72,7 @@ def update(i):
     text[0].remove()
     datapath=postProcessDataPath+str(time)
     filename=datapath+'/'
-    x,y,z,triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+    triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
     # p[0]=ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)
     p[0]=ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
     text[0]=ax_field.text(0.02,0.98,str('%.1f years' % (time/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)

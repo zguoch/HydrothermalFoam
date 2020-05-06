@@ -31,10 +31,23 @@ the permeability in shallow region (depth < 2.4 km) will be increase after 500 y
 
    The geometry, BCs and permeability of the :ref:`cookbook_timeDependentPerm` model.
 
-The temperature and permeability results are shown in :numref:`fig:timeDependentPerm:result_T`.
+.. only:: html
 
-.. figure:: /_figures/T_timeDependentPerm.*
-   :align: center
-   :name: fig:timeDependentPerm:result_T
+   The temperature evolution is shown below.
 
-   Temperature and permeability result of the :ref:`cookbook_timeDependentPerm` model.
+   .. raw:: html
+
+      <video width=100% autoplay loop>
+         <source src="../../_static/video/results_timeDependentPerm.mp4" type="video/mp4">
+         Your browser does not support HTML video.
+      </video>
+
+.. only:: latex 
+
+   The temperature and permeability results are shown in :numref:`fig:timeDependentPerm:result_T`.
+
+   .. figure:: /_figures/T_timeDependentPerm.*
+      :align: center
+      :name: fig:timeDependentPerm:result_T
+
+      Temperature and permeability result of the :ref:`cookbook_timeDependentPerm` model.

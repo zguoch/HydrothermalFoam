@@ -23,10 +23,24 @@ The model geometry and boundary conditions are shown in :numref:`fig:nonUniformF
  
    The geometry and boundary conditions of the :ref:`cookbook_nonUniformFixedValueBC` model.
 
-The temperature result is shown in :numref:`fig:nonUniformFixedValueBC:result_T`
+.. only:: html
 
-.. figure:: /_figures/T_nonUniformFixedValueBC.*
-   :align: center
-   :name: fig:nonUniformFixedValueBC:result_T
+   The temperature evolution is shown below.
 
-   Temperature result of the :ref:`cookbook_nonUniformFixedValueBC` model.
+   .. raw:: html
+
+      <video width=100% autoplay loop>
+         <source src="../../_static/video/results_nonuniformFixedValueBC.mp4" type="video/mp4">
+         Your browser does not support HTML video.
+      </video>
+
+
+.. only:: latex 
+
+   The temperature result is shown in :numref:`fig:nonUniformFixedValueBC:result_T`
+
+   .. figure:: /_figures/T_nonUniformFixedValueBC.*
+      :align: center
+      :name: fig:nonUniformFixedValueBC:result_T
+
+      Temperature result of the :ref:`cookbook_nonUniformFixedValueBC` model.
