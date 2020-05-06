@@ -2,3 +2,4 @@ build*/
 __latex*.tex
 *.mo
 __pycache__
+parafoam_js
