@@ -17,7 +17,6 @@ pages:
   - pip install sphinx==1.6.7
   - pip install sphinxcontrib-bibtex
   - pip install sphinx-intl
-  - pip install sphinx-tabs
   - sphinx-intl build # generate translation .mo files
   - sphinx-build -b html manual/sphinx/source public/manual/en
   - sphinx-build -b html manual/sphinx/source public/manual/zh -Dlanguage=zh
