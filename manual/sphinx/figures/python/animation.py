@@ -23,7 +23,7 @@ scifig.usePaperStyle(mpl,fontsize=12)
 cmap='Spectral_r'
 levels=60
 # data path
-model='pipe'
+model='singlepass'
 caseDir='../../../../cookbooks/'+model
 postProcessDataPath=caseDir+'/postProcessing/surfaces/'
 
@@ -42,6 +42,8 @@ filename=datapath+'/'
 name_fmt=lambda  name : name + '_zNormal.vtk'
 # read data
 triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+triangles,U=pc.Read_VTK_POLYDATA(datapath,'U',name_fmt=name_fmt,coord2km=True,depthPositive=True)
+U_norm = np.sqrt(U[:,0]**2 + U[:,1]**2)
 # plot
 ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(None,triangles, T,figwidth=18)
 fig=plt.gcf()
@@ -62,7 +64,14 @@ filename=datapath+'/'
 triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 # p=[ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)]
 p=[ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
-text=[ax_field.text(0.02,0.98,str('%.1f years' % (times[-1]/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
+# quiver=[ax_field.quiver(triangles.x,triangles.y, U[:,0]/U_norm, U[:,1]/U_norm, units='xy', scale=20, headwidth=0.1, headlength=0.1)]
+x_text=0.02
+y_text=0.98
+color_text='w'
+if('singlepass' in model):
+    x_text=0.45
+    color_text='k'
+text=[ax_field.text(x_text,y_text,str('%.1f years' % (times[-1]/86400/365)),color=color_text,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
 # progressbar
 pb = ProgressBar(total=len(times),prefix=C_BLUE+'Progress: '+C_DEFAULT, suffix=' Completed'+C_DEFAULT, decimals=3, length=50, fill=C_GREEN+'#', zfill=C_DEFAULT+'-')
 
@@ -75,7 +84,7 @@ def update(i):
     triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,depthPositive=True)
     # p[0]=ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)
     p[0]=ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
-    text[0]=ax_field.text(0.02,0.98,str('%.1f years' % (time/86400/365)),color='w',fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)
+    text[0]=ax_field.text(x_text,y_text,str('%.1f years' % (time/86400/365)),color=color_text,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)
     if(time==times[-1]):
         plt.savefig('T_'+model+'.pdf')
     pb.print_progress_bar(i+1)
@@ -109,6 +118,6 @@ ani = FuncAnimation(fig, update, len(times),blit=False, interval=interval*1e3,re
 if(issave==True):
     ani.save(fname_movie+'.'+fmt_movie, dpi=dpi_out, writer=writer)
 else:
-    # plt.savefig('result.pdf')
-    plt.show()
+    plt.savefig('T_'+model+'.pdf')
+    # plt.show()
 

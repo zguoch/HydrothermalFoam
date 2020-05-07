@@ -53,7 +53,9 @@ function makeDotfigures()
 # makepythonfigures model_3Dbox jpg pdf 
 # makepythonfigures model_pipe jpg pdf 
 # makepythonfigures model_singlepass jpg pdf 
+# makepythonfigures model_singlepass2 jpg pdf 
 # makepythonfigures model_singlepass_twolimb jpg pdf 
+# makepythonfigures singlepass_Lowell2014 jpg pdf 
 
 # # graphviz figures
 # makeDotfigures map_cookbooks
