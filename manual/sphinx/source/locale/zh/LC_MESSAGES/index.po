@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-04 17:09+0200\n"
+"POT-Creation-Date: 2020-05-08 10:40+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,17 +18,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.7.0\n"
 
-#: ../../source/index.rst:25
+#: ../../source/index.rst:27
 msgid "Contents"
 msgstr ""
 
-#: ../../source/index.rst:4
+#: ../../source/index.rst:6
 msgid "HydrothermalFoam Manual"
 msgstr ""
 
-#: ../../source/index.rst:6
+#: ../../source/index.rst:8
 msgid ""
-"Welcome to the HydrothermalFoam Manual! Here you will find resources for "
-"using HydrothermalFoam and examples of what it can do."
+"Welcome to the |foam| Manual! Here you will find resources for using "
+"HydrothermalFoam and examples of what it can do."
 msgstr ""
-
+"欢迎访问 |foam| 的使用手册! 其中展示了一些关于使用 |foam| 的教程、例子和其他相关资源。"

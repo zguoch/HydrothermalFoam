@@ -5,7 +5,7 @@
 HydrothermalFoam Manual
 =======================================
 
-Welcome to the HydrothermalFoam Manual! Here you will find resources for using HydrothermalFoam and examples of what
+Welcome to the |foam| Manual! Here you will find resources for using HydrothermalFoam and examples of what
 it can do.
 
 .. ifconfig:: language=='zh'

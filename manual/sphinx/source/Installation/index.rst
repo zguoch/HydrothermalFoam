@@ -13,7 +13,7 @@ Installation
    
 
 There are two ways to install |foam|. 
-The easiest way is intalling via Docker image, see section of `Docker image`_.
+The easiest way is intalling via Docker image, see :numref:`sec:install_docker`.
 Another way is building from source code if user has experience of OpenFOAM installation, see section of `Build from source`_.
 
 

@@ -22,12 +22,12 @@ startTime 0;
 
 stopAt endTime;
 
-endTime 4730400000;
+endTime 7884000000;
 
 deltaT 864000;
 
 adjustTimeStep yes;
-maxCo           0.9; 
+maxCo           0.8; 
 maxDeltaT       157680000; 
 
 writeInterval 15768000;

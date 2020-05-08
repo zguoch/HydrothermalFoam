@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-04 17:09+0200\n"
+"POT-Creation-Date: 2020-05-08 10:40+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,8 +18,103 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.7.0\n"
 
-#: ../../source/Cookbooks/box/3Dbox.rst:4
+#: ../../source/Cookbooks/box/3Dbox.rst:8
 msgid "3D box"
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:10
+msgid "All the input files can be found in |3Dbox| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:12
+msgid ""
+"This example is based on models in "
+":numref:`cookbook_nonUniformFixedValueBC` and :numref:`cookbook_gmsh`. We"
+" just to make the following three changes to make a 3D box model,"
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:15
+msgid ""
+"For mesh generation, we just need to change :code:`zmax=xmax;` and change"
+" the extrude layers to a number greater than 1, e.g. 40, see line 7 and "
+"line 28 in :numref:`lst:gmsh:box.geo`."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:17
+msgid ""
+"For boundary conditions, we just need to change :code:`type` of "
+":code:`frontAndBack` boundary to be consistent with the :code:`left` and "
+":code:`right` boundary, rather than :code:`empty`. And then change "
+":code:`bottom` boundary condition of :code:`T` similar to example "
+":numref:`cookbook_nonUniformFixedValueBC`, see :numref:`lst:3Dbox:BC_T`."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:19
+msgid ""
+"Unlike 2D model(e.g. ), we don't need to set :code:`frontAndBack` to "
+"empty patch in :code:`polyMesh/boundary` file. See "
+":numref:`sec:convertGmsh` for empty boundary of 2D model."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:21
+msgid "Bottom boundary condition of :code:`T` of the 3D box model."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:47
+msgid ""
+"The mesh and bottom boundary condition of temperature are shown in the "
+"following static figure and interactive vtk scene."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:51
+#: ../../source/Cookbooks/box/parallelComputing.rst:44
+#: ../../source/Cookbooks/pipe/2D.rst:16 ../../source/Cookbooks/pipe/3D.rst:17
+msgid "Mesh"
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:56
+#: ../../source/Cookbooks/box/3Dbox.rst:81
+msgid "The screenshot of mesh of 3D box model."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:58
+msgid "BC"
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:63
+#: ../../source/Cookbooks/box/3Dbox.rst:87
+msgid "The bottom boundary condition of temperature of the 3D box model."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:65
+#: ../../source/Cookbooks/box/parallelComputing.rst:51
+#: ../../source/Cookbooks/pipe/2D.rst:23 ../../source/Cookbooks/pipe/3D.rst:24
+#: ../../source/Cookbooks/pipe/3D.rst:38
+msgid "Interactive"
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:67
+msgid "Mesh and bottom boundary condition of temperature."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:75
+msgid ""
+"The mesh is shown in :numref:`fig:3Dbox:mesh` and the bottom boundary "
+"condition of temperature is shown in :numref:`fig:3Dbox:bcT`."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:92
+#: ../../source/Cookbooks/box/3Dbox.rst:100
+msgid ""
+"The isothermal surface of 300 |degC| , flow arrows and stream lines are "
+"shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/box/3Dbox.rst:106
+msgid ""
+"The isothermal surface of 300 |degC| = 573.15 K, flow arrows and stream "
+"lines of the 3D box simulation at 265 year. The unit of temperature in "
+"this figure is K."
 msgstr ""
 
 #: ../../source/Cookbooks/box/gmsh.rst:6
@@ -27,6 +122,10 @@ msgid "Gmsh"
 msgstr ""
 
 #: ../../source/Cookbooks/box/gmsh.rst:8
+msgid "All the input files can be found in |gmsh| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/box/gmsh.rst:10
 msgid ""
 "This example is based on :ref:`cookbook_helloworld`, the only difference "
 "is the mesh generation. We use Gmsh_ to generate an unstructured "
@@ -35,33 +134,39 @@ msgid ""
 " is shown in :numref:`lst:gmsh:box.geo`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/gmsh.rst:13
+#: ../../source/Cookbooks/box/gmsh.rst:15
 msgid "Gmsh geometry script of the :ref:`cookbook_gmsh` model."
 msgstr ""
 
-#: ../../source/Cookbooks/box/gmsh.rst:23
+#: ../../source/Cookbooks/box/gmsh.rst:25
 msgid ""
-"The Gmsh_ can generate regular mesh as well, see highlighted lines in "
+"The Gmsh_ can generate regular mesh as well, see lines 23-24 in "
 ":numref:`lst:gmsh:box.geo`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/gmsh.rst:25
+#: ../../source/Cookbooks/box/gmsh.rst:27
 msgid ""
 "The model geometry, boundary conditions and mesh structure are shown in "
 ":numref:`fig:gmsh`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/gmsh.rst:31
+#: ../../source/Cookbooks/box/gmsh.rst:33
 msgid ""
 "The geometry, boundary conditions and mesh structure of the "
 ":ref:`cookbook_gmsh` model."
 msgstr ""
 
-#: ../../source/Cookbooks/box/gmsh.rst:33
+#: ../../source/Cookbooks/box/gmsh.rst:37
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:30
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:38
+msgid "The temperature evolution is shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/box/gmsh.rst:49
 msgid "The temperature result is shown in :numref:`fig:gmsh:result_T`"
 msgstr ""
 
-#: ../../source/Cookbooks/box/gmsh.rst:39
+#: ../../source/Cookbooks/box/gmsh.rst:55
 msgid "Temperature result of the :ref:`cookbook_gmsh` model."
 msgstr ""
 
@@ -70,6 +175,10 @@ msgid "Hello World: 2D box"
 msgstr ""
 
 #: ../../source/Cookbooks/box/helloworld.rst:10
+msgid "All the input files can be found in |helloworld| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/box/helloworld.rst:12
 msgid ""
 "This is the firs simplest example to show the basic steps to run a case. "
 "The geometry and boundary conditions are shown in figure "
@@ -79,26 +188,26 @@ msgid ""
 " case."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:19
+#: ../../source/Cookbooks/box/helloworld.rst:21
 msgid "The geometry and boundary conditions of the 2D box model."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:22
+#: ../../source/Cookbooks/box/helloworld.rst:24
 msgid "Step 1: create :code:`controlDict` file"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:24
+#: ../../source/Cookbooks/box/helloworld.rst:26
 msgid ""
 "First thing we have to do is create a case directory, e.g. named "
 ":code:`helloworld`, and sub-directory :code:`system` (see "
 ":numref:`lst:createCaseDir`)."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:26
+#: ../../source/Cookbooks/box/helloworld.rst:28
 msgid "Create case directory."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:35
+#: ../../source/Cookbooks/box/helloworld.rst:37
 msgid ""
 "The :code:`controlDict` file is the first and most important file, which "
 "is located at :code:`system` directory. Create :code:`controlDict` file "
@@ -106,21 +215,21 @@ msgid ""
 ":numref:`lst:helloworld:controlDict`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:38
+#: ../../source/Cookbooks/box/helloworld.rst:40
 msgid ":code:`controlDict`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:47
+#: ../../source/Cookbooks/box/helloworld.rst:49
 msgid ""
 "The key entry :code:`application` has to be set to "
 ":code:`HydrothermalSinglePhaseDarcyFoam` which is the solver name."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:50
+#: ../../source/Cookbooks/box/helloworld.rst:52
 msgid "Step 2: mesh generation"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:52
+#: ../../source/Cookbooks/box/helloworld.rst:54
 msgid ""
 "In this step we create dictionary :code:`blockMeshDict` (just copy "
 ":numref:`lst:blockMeshDict`) in :code:`system` to setup geometry of the "
@@ -130,22 +239,22 @@ msgid ""
 ":code:`polyMesh` directory."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:59
+#: ../../source/Cookbooks/box/helloworld.rst:61
 msgid ""
 "After step 2, the mesh is basically generated and we can display using "
 ":code:`paraFoam` utility default or using ParaView for Docker user. The "
 "mesh result is shown in :numref:`fig:helloworld:mesh_PV`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:66
+#: ../../source/Cookbooks/box/helloworld.rst:68
 msgid "The screenshot of 2D box mesh in ParaView."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:69
+#: ../../source/Cookbooks/box/helloworld.rst:71
 msgid "Step 3: field data in :code:`0` folder"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:71
+#: ../../source/Cookbooks/box/helloworld.rst:73
 msgid ""
 "In this step, we need to create I/O data files of field :code:`p`, "
 ":code:`T` and :code:`permeability` in :code:`0` time directory. This "
@@ -154,19 +263,19 @@ msgid ""
 "respectively."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:74
+#: ../../source/Cookbooks/box/helloworld.rst:76
 msgid "Data field :code:`p`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:81
+#: ../../source/Cookbooks/box/helloworld.rst:83
 msgid "Data field :code:`T`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:88
+#: ../../source/Cookbooks/box/helloworld.rst:90
 msgid "Data field :code:`permeability`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:97
+#: ../../source/Cookbooks/box/helloworld.rst:99
 msgid ""
 "Now we can display the initial filed of :code:`p`, :code:`T` and "
 ":code:`permeability` using ParaView. Screenshot of field :code:`T` is "
@@ -175,15 +284,15 @@ msgid ""
 "Time` (see red rectangle in the figure)"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:105
+#: ../../source/Cookbooks/box/helloworld.rst:107
 msgid "The screenshot of field :code:`T` in ParaView."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:109
+#: ../../source/Cookbooks/box/helloworld.rst:111
 msgid "Step 4: constant property files"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:111
+#: ../../source/Cookbooks/box/helloworld.rst:113
 msgid ""
 "In this step we need to copy three constant files :code:`g` (shown in "
 ":numref:`lst:helloworld:g`), :code:`thermophysicalProperties` "
@@ -191,21 +300,21 @@ msgid ""
 "(:numref:`lst:transportProperties`) into the :code:`constant` directory."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:117
+#: ../../source/Cookbooks/box/helloworld.rst:119
 msgid "Constant property file :code:`g`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:126
+#: ../../source/Cookbooks/box/helloworld.rst:128
 msgid ""
 "The user can change some propertie values in :code:`transportProperties`,"
 " e.g. :code:`porosity`, accroding to a specific modeling problem."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:130
+#: ../../source/Cookbooks/box/helloworld.rst:132
 msgid "Step 4: setup numerical schemes and solution control"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:132
+#: ../../source/Cookbooks/box/helloworld.rst:134
 msgid ""
 "In this step we will create numerical schemes and solution control "
 "dictionary file :code:`fvSchemes` and :code:`fvSolution` in "
@@ -214,26 +323,34 @@ msgid ""
 ":numref:`sec:system`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:137
+#: ../../source/Cookbooks/box/helloworld.rst:139
 msgid "Step 5: run the case"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:139
+#: ../../source/Cookbooks/box/helloworld.rst:141
 msgid ""
 "Now the simple case setup or pre-processing has been completed. The we "
 "just run the following simple command (:numref:`lst:helloworld:run`) to "
 "run the case."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:142
+#: ../../source/Cookbooks/box/helloworld.rst:144
 msgid "Command of running the 2D box case."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:151
+#: ../../source/Cookbooks/box/helloworld.rst:153
 msgid "Step 6: display results"
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:153
+#: ../../source/Cookbooks/box/helloworld.rst:157
+msgid ""
+"We can use :code:`paraFoam` or ParaView (just like step 3) to display "
+"results which saved in time directories. The time directories name is "
+"dependent on key entries :code:`writeInterval`, :code:`purgeWrite` and "
+":code:`timePrecision`. The temperature evolution is shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/box/helloworld.rst:171
 msgid ""
 "We can use :code:`paraFoam` or ParaView (just like step 3) to display "
 "results which saved in time directories. The time directories name is "
@@ -242,7 +359,7 @@ msgid ""
 ":numref:`fig:helloworld:result_T`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/helloworld.rst:162
+#: ../../source/Cookbooks/box/helloworld.rst:180
 msgid "Temperature result of the **hello world** model."
 msgstr ""
 
@@ -263,40 +380,111 @@ msgid "Nonuniform fixed temperature BC"
 msgstr ""
 
 #: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:8
+msgid "All the input files can be found in |nonUniformFixedValueBC| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:10
 msgid ""
 "This exmple, based on :ref:`cookbook_helloworld`, presents how to set a "
 "nonuniform fixed boundary condition by using :code:`codedFixedValue` BC "
 "type (see :numref:`lst:nonUniformFixedValueBC:T`)"
 msgstr ""
 
-#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:10
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:12
 msgid "Example of nonuniform boundary condition: :code:`codedFixedValue`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:18
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:20
 msgid ""
 "The model geometry and boundary conditions are shown in "
 ":numref:`fig:nonUniformFixedValueBC`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:24
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:26
 msgid ""
 "The geometry and boundary conditions of the "
 ":ref:`cookbook_nonUniformFixedValueBC` model."
 msgstr ""
 
-#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:26
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:42
 msgid ""
 "The temperature result is shown in "
 ":numref:`fig:nonUniformFixedValueBC:result_T`"
 msgstr ""
 
-#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:32
+#: ../../source/Cookbooks/box/nonuniformFixedValueBC.rst:48
 msgid "Temperature result of the :ref:`cookbook_nonUniformFixedValueBC` model."
 msgstr ""
 
-#: ../../source/Cookbooks/box/parallelComputing.rst:5
+#: ../../source/Cookbooks/box/parallelComputing.rst:7
 msgid "Parallel computing"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:9
+msgid "All the input files can be found in |3Dbox_par| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:11
+msgid ""
+"Parallel computing is one of features of OpenFOAM, and the |foam| fully "
+"inherits this feature. There are two steps to run a case in Parallel,"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:14
+msgid ""
+"Add :code:`decomposeParDict` dictionary file into :code:`system` "
+"directory (see :numref:`lst:decomposeParDict`)."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:16
+msgid "Decomposition of mesh and initial field data."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:18
+msgid ""
+"Replace :code:`runApplication $application` with :code:`runParallel "
+"$application`"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:20
+msgid "Reconstructing mesh and data."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:22
+msgid ""
+"The last three steps can be assembled in :code:`run.sh` which is "
+"highlighed in :numref:`lst:3Dbox_par:run`"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:24
+msgid "Command set of running a case in parallel."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:32
+msgid ""
+"The mesh will be decomposed into multiple connected regions, the "
+"decomposed region number is defined in :code:`decomposeParDict` file. The"
+" mesh of this example, which is based on 3D box model in  "
+":numref:`sec:convection_3Dbox`, is decomposed into 4 regions by using "
+":code:`decomposePar` command in step 2."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:40
+msgid ""
+"The decomposed mesh of the 3D box model is shown in the following static "
+"figure and interactive vtk scene."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:49
+#: ../../source/Cookbooks/box/parallelComputing.rst:53
+#: ../../source/Cookbooks/box/parallelComputing.rst:67
+msgid "The decomposed mesh of the 3D box."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:61
+msgid ""
+"The decomposed mesh of the 3D box model is shown in "
+":numref:`fig:3Dbox_par:mesh`."
 msgstr ""
 
 #: ../../source/Cookbooks/box/timeDependentPerm.rst:8
@@ -304,6 +492,10 @@ msgid "Time-dependent permeability"
 msgstr ""
 
 #: ../../source/Cookbooks/box/timeDependentPerm.rst:10
+msgid "All the input files can be found in |timeDependentPerm| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:12
 msgid ""
 "The change of permeability over time, e.g. due to mineral precipitation, "
 "is an important process real hydrothermal systems. This exmple, based on "
@@ -313,37 +505,33 @@ msgid ""
 ":numref:`lst:timeDependentPerm:controlDict`)."
 msgstr ""
 
-#: ../../source/Cookbooks/box/timeDependentPerm.rst:17
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:19
 msgid "Change permeability at run time: :code:`controlDict`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/timeDependentPerm.rst:25
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:27
 msgid ""
 "The model geometry and boundary conditions are shown in "
 ":numref:`fig:timeDependentPerm`, the permeability in shallow region "
 "(depth < 2.4 km) will be increase after 500 years (the inset curve)."
 msgstr ""
 
-#: ../../source/Cookbooks/box/timeDependentPerm.rst:32
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:34
 msgid ""
 "The geometry, BCs and permeability of the "
 ":ref:`cookbook_timeDependentPerm` model."
 msgstr ""
 
-#: ../../source/Cookbooks/box/timeDependentPerm.rst:34
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:49
 msgid ""
 "The temperature and permeability results are shown in "
 ":numref:`fig:timeDependentPerm:result_T`."
 msgstr ""
 
-#: ../../source/Cookbooks/box/timeDependentPerm.rst:40
+#: ../../source/Cookbooks/box/timeDependentPerm.rst:55
 msgid ""
 "Temperature and permeability result of the "
 ":ref:`cookbook_timeDependentPerm` model."
-msgstr ""
-
-#: ../../source/Cookbooks/detachmentFault/index.rst:4
-msgid "Three-dimensional detachment fault"
 msgstr ""
 
 #: ../../source/Cookbooks/index.rst:5
@@ -363,23 +551,314 @@ msgid ""
 "cookbook case."
 msgstr ""
 
-#: ../../source/Cookbooks/pipe/2D.rst:2
-msgid "2D"
+#: ../../source/Cookbooks/pipe/2D.rst:6
+msgid "Two-dimensional pipe"
 msgstr ""
 
-#: ../../source/Cookbooks/pipe/3D_1.rst:2
-msgid "Three-dimensional case 1"
+#: ../../source/Cookbooks/pipe/2D.rst:8
+msgid "All the input files can be found in |pipe| directory."
 msgstr ""
 
-#: ../../source/Cookbooks/pipe/3D_2.rst:3
-msgid "Three-dimensional case 2"
+#: ../../source/Cookbooks/pipe/2D.rst:12
+msgid ""
+"The pipe model, illustrated below, could mimic a simplified scenario of "
+"hydrothermal circulation in oceanic crust."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:21 ../../source/Cookbooks/pipe/2D.rst:25
+#: ../../source/Cookbooks/pipe/2D.rst:39
+msgid "Mesh and boundary condions of the pipe model."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:33
+msgid ""
+"The pipe model, illustrated in :numref:`fig:pipe:mesh`, could mimic a "
+"simplified scenario of hydrothermal circulation in oceanic crust."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:41
+msgid "There are five highlights in the pipe model."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:43
+msgid ""
+"To simulate a focused upflow zone in the deeper crust (e.g. layer 2B) "
+"where permeability is sufficiently low (:math:`k=10^{-15}\\ m^2`) to "
+"allow for high-temperature fluid flow, a "
+":code:`hydrothermalMassFluxPressure` (:math:`\\phi=1\\ g/m^2/s`) boundary"
+" condition for puressure and :code:`fixedValue` (:math:`T_{bot} = 400\\ "
+"^{\\circ}\\text{C}`) boundary condition for temperature are applied on "
+"the pipe bottom."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:45
+msgid ""
+"Hybrid mesh, triangular mesh and regular mesh, is generated by gmsh_ . "
+"The mesh in the central zone is regular."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:47
+msgid "Different resolution of mesh is set by gmsh_ ."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:49
+msgid ""
+"Permeability field is specified with different value for layer 2A and "
+"layer 2B by :code:`zoneToCell` keyword in :code:`setFieldDict` file."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:51
+msgid ""
+"To simulate hydrothermal flow discharge out of seafloor, a "
+":code:`inletOutlet` boundary condition of temperature is applied on the "
+"pipe top."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:56
+msgid ""
+"The temperature evolution and streamlines of the "
+":ref:`sec_cookbook_pipe_2D` model are shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:60
+#: ../../source/Cookbooks/singlePass/index.rst:52
+#: ../../source/Cookbooks/singlePass/index.rst:106
+msgid "Temperature evolution"
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:69
+#: ../../source/Cookbooks/singlePass/index.rst:61
+#: ../../source/Cookbooks/singlePass/index.rst:115
+msgid "Streamlines and velocity arrows"
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:71
+#: ../../source/Cookbooks/singlePass/index.rst:63
+#: ../../source/Cookbooks/singlePass/index.rst:117
+msgid "This is a interactive vtk scense."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:79
+msgid "The temperature result is shown in :numref:`fig:pipe:result_T`."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/2D.rst:85
+msgid "Temperature result of the :ref:`sec_cookbook_pipe_2D` model."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:6
+msgid "Three-dimensional pipe"
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:8
+msgid "All the input files can be found in |pipe_3D| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:12
+msgid ""
+"The three-dimensional pipe model, illustrated below, is the result of a "
+"two-dimensional model(see :numref:`sec_cookbook_pipe_2D`) rotating around"
+" the central axis. Of course one can extrude mesh of "
+":ref:`sec_cookbook_pipe_2D` model to get a three-dimensional pipe "
+"model(see below)."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:22 ../../source/Cookbooks/pipe/3D.rst:26
+#: ../../source/Cookbooks/pipe/3D.rst:36 ../../source/Cookbooks/pipe/3D.rst:40
+msgid "Mesh and boundary condions of the 3D pipe model."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:31
+msgid "Mesh2"
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:48
+msgid ""
+"The three-dimensional pipe model, illustrated in "
+":numref:`fig:pipe_3D:mesh`, is the result of a two-dimensional model(see "
+":numref:`sec_cookbook_pipe_2D`) rotating around the central axis. Of "
+"course one can extrude mesh of :ref:`sec_cookbook_pipe_2D` model to get a"
+" three-dimensional pipe model(see :numref:`fig:pipe_3D:mesh2`)."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:55
+msgid "Mesh of the 3D pipe model."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:61
+msgid "Alternative mesh of the 3D pipe model."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:65
+msgid ""
+"The boundary conditions setup is similar to the "
+":ref:`sec_cookbook_pipe_2D` model. One can also run this example in "
+"parallel, see :numref:`sec:convection_3Dbox_par`. The result is shown "
+"below."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:71
+msgid ""
+"The isothermal surface (red) of 200 |degC| , flow arrows and stream lines"
+" of the 3D pipe simulation at 80 year are shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:79
+msgid ""
+"The isothermal surface of 200 |degC| , flow arrows and stream lines are "
+"shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/pipe/3D.rst:85
+msgid ""
+"The isothermal surface (red) of 200 |degC| = 473.15 K, flow arrows and "
+"stream lines of the 3D pipe simulation at 80 year. The unit of "
+"temperature in this figure is K."
 msgstr ""
 
 #: ../../source/Cookbooks/pipe/index.rst:7
 msgid "Pipe model"
 msgstr ""
 
-#: ../../source/Cookbooks/singlePass/index.rst:4
+#: ../../source/Cookbooks/singlePass/index.rst:7
 msgid "Single pass model"
 msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:12
+msgid "Two-dimensional single pass model"
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:14
+msgid "All the input files can be found in |singlepass| directory."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:16
+msgid ""
+"One- and two-limb single-pass models are usually used to determine vent "
+"field characteristics such as mass flow rate :math:`Q`, bulk permeability"
+" in the discharge zone :math:`k_d`, thickness of the conductive boundary "
+"layer at the base of the system :math:`d`, magma replenishment rate, and "
+"residence time in the discharge zone :cite:`lowell2013`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:24
+msgid "One-limb classical single pass model"
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:26
+msgid ""
+"A schematic of the one- and two-limb single-pass model are shown in "
+":numref:`fig:singlepass_Lowell`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:32
+msgid ""
+"Schematic of the one-limb (A) and two-limb (B) single-pass model "
+"(reproduced from :cite:`lowell2013`)."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:34
+msgid ""
+"Here we present the one-limb single pass mode simulation using |foam|, "
+"the model geometry, mesh and boundary conditions are shown in "
+":numref:`fig:singlepass:model`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:42
+msgid "Model geometry, mesh and boundary conditions of the 2D single pass model."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:47
+msgid ""
+"The model setup is similar to :cite:`lowell2007`. The temperature "
+"evolution and streamlines of the :ref:`sec_cookbook_singlepass_2D` are "
+"shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:71
+msgid ""
+"The model setup is similar to :cite:`lowell2007`. The temperature "
+"evolution and streamlines of the :ref:`sec_cookbook_singlepass_2D` are in"
+" :numref:`fig:singlepass:result_T`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:78
+#: ../../source/Cookbooks/singlePass/index.rst:131
+msgid "Temperature result of the :ref:`sec_cookbook_singlepass_2D`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:80
+msgid ""
+"If we consider the recharge zone on the right side in single pass model "
+"shown in :numref:`fig:singlepass:model`, the hydrothermal circulation "
+"pattern would be different, a schematic of the full single pass model is "
+"shown in"
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:88
+msgid ""
+"Schematic of the full single-pass model (reproduced from "
+":cite:`lowell2014`)."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:90
+msgid ""
+"Here we present the full single pass mode simulation using |foam|, the "
+"model geometry, mesh and boundary conditions are shown in "
+":numref:`fig:singlepass2:model`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:98
+msgid ""
+"Model geometry, mesh and boundary conditions of the improved 2D single "
+"pass model."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:102
+msgid ""
+"The temperature evolution and streamlines of the full "
+":ref:`sec_cookbook_singlepass_2D` are shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:125
+msgid ""
+"The temperature evolution and streamlines of the full "
+":ref:`sec_cookbook_singlepass_2D` are in "
+":numref:`fig:singlepass:result_T`."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:134
+msgid "Two-limb single pass model"
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:136
+msgid ""
+"All the input files can be found in |singlepass_twolimb| directory. The "
+"model geometry, mesh and boundary conditions are shown in "
+":numref:`fig:singlepass_twolimb:model`"
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:143
+msgid ""
+"Model geometry, mesh and boundary conditions of the two-dimensional two-"
+"limb single pass model."
+msgstr ""
+
+#~ msgid ""
+#~ "The Gmsh_ can generate regular mesh "
+#~ "as well, see highlighted lines in "
+#~ ":numref:`lst:gmsh:box.geo`."
+#~ msgstr ""
+
+#~ msgid "Three-dimensional detachment fault"
+#~ msgstr ""
+
+#~ msgid "2D"
+#~ msgstr ""
+
+#~ msgid "Three-dimensional case 1"
+#~ msgstr ""
+
+#~ msgid "Three-dimensional case 2"
+#~ msgstr ""
 

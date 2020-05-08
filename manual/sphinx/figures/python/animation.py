@@ -23,7 +23,7 @@ scifig.usePaperStyle(mpl,fontsize=12)
 cmap='Spectral_r'
 levels=60
 # data path
-model='singlepass2'
+model='singlepass_twolimb'
 caseDir='../../../../cookbooks/'+model
 postProcessDataPath=caseDir+'/postProcessing/surfaces/'
 
@@ -45,7 +45,7 @@ triangles,T=pc.Read_VTK_POLYDATA(datapath,'T',name_fmt=name_fmt,coord2km=True,de
 triangles,U=pc.Read_VTK_POLYDATA(datapath,'U',name_fmt=name_fmt,coord2km=True,depthPositive=True)
 U_norm = np.sqrt(U[:,0]**2 + U[:,1]**2)
 # plot
-ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(None,triangles, T,figwidth=24, w_offset_cm=0)
+ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(None,triangles, T,figwidth=24)
 fig=plt.gcf()
 ax_field.xaxis.set_major_locator(MultipleLocator(0.5))
 ax_field.xaxis.set_minor_locator(MultipleLocator(0.1))
@@ -72,6 +72,9 @@ if('singlepass' == model):
     x_text=0.45
     color_text='k'
 elif('singlepass2' == model):
+    x_text=0.25
+    color_text='k'
+elif('singlepass_twolimb' == model):
     x_text=0.25
     color_text='k'
 text=[ax_field.text(x_text,y_text,str('%.1f years' % (times[-1]/86400/365)),color=color_text,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]

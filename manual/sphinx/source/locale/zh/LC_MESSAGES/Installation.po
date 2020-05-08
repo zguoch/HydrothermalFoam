@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-04 17:09+0200\n"
+"POT-Creation-Date: 2020-05-08 15:52+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,27 +20,33 @@ msgstr ""
 
 #: ../../source/Installation/index.rst:6
 msgid "Installation"
-msgstr ""
+msgstr "安装"
 
 #: ../../source/Installation/index.rst:12
 msgid ""
 "We provide a 5-minutes quick start video (on Mac OS) can be accessed via "
 "link `https://youtu.be/6czcxC90gp0 <https://youtu.be/6czcxC90gp0>`_."
 msgstr ""
+"我们提供了一个在Mac OS系统下如何开始使用 |foam| 的视频教程， 链接为： `https://youtu.be/6czcxC90gp0 "
+"<https://youtu.be/6czcxC90gp0>`_."
 
-#: ../../source/Installation/index.rst:14
+#: ../../source/Installation/index.rst:15
 msgid ""
 "There are two ways to install |foam|. The easiest way is intalling via "
-"Docker image, see section of `Docker image`_. Another way is building "
+"Docker image, see :numref:`sec:install_docker`. Another way is building "
 "from source code if user has experience of OpenFOAM installation, see "
 "section of `Build from source`_."
 msgstr ""
-
-#: ../../source/Installation/index.rst:22
-msgid "Docker image"
-msgstr ""
+"有两种方式安装 |foam|. 最快捷最容易的方式是通过 Docker 镜像, "
+"见 :numref:`sec:install_docker` ；另一种方式是通过编译源码进行安装 "
+"对于有使用OpenFOAM经验的用户推荐这种方式, 见  `Build from "
+"source`_."
 
 #: ../../source/Installation/index.rst:23
+msgid "Docker image"
+msgstr "Docker镜像"
+
+#: ../../source/Installation/index.rst:24
 msgid ""
 "In order to quick start to use |foam| for non-Ubuntu users, we provided a"
 " pre-compiled docker image which can be found on `Docker Hub "
@@ -50,20 +56,31 @@ msgid ""
 "pretty simple to install |foam| via Docker, all the steps are summarized "
 "below,"
 msgstr ""
+"为了让非Ubuntu用户快速入门使用 |foam| , 我们提供了一个"
+" 预编译的docker镜像，可以在 `Docker Hub "
+"<https://hub.docker.com/repository/docker/zguo/hydrothermalfoam>`_ "
+"仓库中下载, 其名字为 `zguo/hydrothermalfoam "
+"<https://hub.docker.com/repository/docker/zguo/hydrothermalfoam>`_ 。 通过"
+"Docker安装 |foam| 非常容易, 所有的步骤总结"
+"如下,"
 
-#: ../../source/Installation/index.rst:28
+#: ../../source/Installation/index.rst:29
 msgid ""
 "**Install** `Docker desktop <https://www.docker.com/products/docker-"
 "desktop>`_ and keep it running."
 msgstr ""
+"**安装** `Docker桌面应用程序 <https://www.docker.com/products/docker-"
+"desktop>`_ 并保持其为运行状态."
 
-#: ../../source/Installation/index.rst:30
+#: ../../source/Installation/index.rst:31
 msgid ""
 "**Pull** the docker image of |foam| by running command of :code:`docker "
 "pull zguo/hydrothermalfoam`."
 msgstr ""
+"**拉取** |foam| 的Docker镜像，可使用命令： :code:`docker "
+"pull zguo/hydrothermalfoam`."
 
-#: ../../source/Installation/index.rst:32
+#: ../../source/Installation/index.rst:33
 msgid ""
 "**Install a container** from the docker image by running shell script "
 "which can be fond in source code directory of `docker "
@@ -72,32 +89,37 @@ msgid ""
 ":code:`directorynamedHydrothermalFoam_runs` directory is a shared folder "
 "between the container and host machine."
 msgstr ""
+"用上一步拉取的镜像 **安装一个容器** ，可以运行一段shell脚本来完成。"
+"shell脚本文件可以在源代码的 `docker "
+"<https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/docker>`_ "
+"路径中找到(也可之间参考 :numref:`lst_docker_mac` 和 :numref:`lst_docker_win`). 其中 "
+":code:`directorynamedHydrothermalFoam_runs` 目录是容器和主机之间的共享目录。"
 
-#: ../../source/Installation/index.rst:34
+#: ../../source/Installation/index.rst:35
 msgid ""
 "Script for Mac OS (`installMacHydrothermalFoam.sh "
 "<https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/docker/installMacHydrothermalFoam.sh>`_)"
 msgstr ""
 
-#: ../../source/Installation/index.rst:42
+#: ../../source/Installation/index.rst:43
 msgid ""
 "Script for Windows (`installWindowsHydrothermalFoam.ps1 "
 "<https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/docker/installWindowsHydrothermalFoam.ps1>`_)"
 msgstr ""
 
-#: ../../source/Installation/index.rst:50
+#: ../../source/Installation/index.rst:51
 msgid ""
 "**Start the container** by running command of :code:`docker start "
 "hydrothermalfoam`."
 msgstr ""
 
-#: ../../source/Installation/index.rst:52
+#: ../../source/Installation/index.rst:53
 msgid ""
 "**Attach the container** by running command of :code:`docker attach "
 "hydrothermalfoam`."
 msgstr ""
 
-#: ../../source/Installation/index.rst:54
+#: ../../source/Installation/index.rst:55
 msgid ""
 "The user now in a Ubuntu linux environment with precompiled "
 "HydrothermalFoam tools which located at directory of "
@@ -108,15 +130,15 @@ msgid ""
 "processing software."
 msgstr ""
 
-#: ../../source/Installation/index.rst:61
+#: ../../source/Installation/index.rst:62
 msgid "Build from source"
 msgstr ""
 
-#: ../../source/Installation/index.rst:64
+#: ../../source/Installation/index.rst:65
 msgid "Install OpenFOAM"
 msgstr ""
 
-#: ../../source/Installation/index.rst:66
+#: ../../source/Installation/index.rst:67
 msgid ""
 "The |foam| v1.0 is developed based on OpenFOAM-7, which can be installed "
 "according to the installation instructions "
@@ -127,11 +149,11 @@ msgid ""
 "<https://openfoam.org/download/windows-10/>`_ platform, respectively."
 msgstr ""
 
-#: ../../source/Installation/index.rst:72
+#: ../../source/Installation/index.rst:73
 msgid "Build HydrothermalFoam"
 msgstr ""
 
-#: ../../source/Installation/index.rst:74
+#: ../../source/Installation/index.rst:75
 msgid ""
 "Once OpenFOAM is built successfully, the source code of |foam| be "
 "downloaded from `Zenodo <https://doi.org/10.5281/zenodo.3755648>`_ or "
@@ -142,11 +164,11 @@ msgid ""
 "three steps below,"
 msgstr ""
 
-#: ../../source/Installation/index.rst:85
+#: ../../source/Installation/index.rst:86
 msgid "Structure and components of the |foam| toolbox."
 msgstr ""
 
-#: ../../source/Installation/index.rst:89
+#: ../../source/Installation/index.rst:90
 msgid ""
 "The following steps are only proper for Mac OS and Linux systems, we do "
 "not yet build HydrothermalFoam on Windows system directly. If users using"
@@ -154,7 +176,7 @@ msgid ""
 "sub-system."
 msgstr ""
 
-#: ../../source/Installation/index.rst:94
+#: ../../source/Installation/index.rst:95
 msgid ""
 "**Build freesteam-2.1 library**. The freesteam project is constructed by "
 "scons_, which is a open source software constructiontool dependent on "
@@ -166,7 +188,7 @@ msgid ""
 "freesteam-2.1_ project for more details."
 msgstr ""
 
-#: ../../source/Installation/index.rst:96
+#: ../../source/Installation/index.rst:97
 msgid ""
 "**Build libraries of customized boundary conditions and thermo-physical "
 "model**. Change directory to libraries and type command of "
@@ -175,14 +197,14 @@ msgid ""
 "libHydrothermalBoundaryConditions.so`."
 msgstr ""
 
-#: ../../source/Installation/index.rst:98
+#: ../../source/Installation/index.rst:99
 msgid ""
 "**Build solver of HydrothermalSinglePhaseDarcyFoam**. Change directory to"
 " HydrothermalSinglePhaseDarcyFoam and type command of :code:`wmake` to "
 "compile the solver named :code:`HydrothermalSinglePhaseDarcyFoam`."
 msgstr ""
 
-#: ../../source/Installation/index.rst:102
+#: ../../source/Installation/index.rst:103
 msgid ""
 "All the library files and executable application (solver) file will be "
 "generated in directories defined by OpenFOAM’s path variables of "
@@ -191,4 +213,3 @@ msgid ""
 ":code:`.dylib`, please make a symbolic links. For example, see following "
 "command for :code:`libHydroThermoPhysicalModels.dylib`"
 msgstr ""
-
