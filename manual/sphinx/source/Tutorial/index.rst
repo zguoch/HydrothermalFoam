@@ -416,7 +416,7 @@ The user can set a specific value for a field(e.g. :code:`permeability`) in a sp
 which reads dictionary file :code:`setFieldsDict` in :code:`system` directory.
 An example of :code:`setFieldsDict` is shown in :numref:`lst:setFieldsDict` (see :numref:`sec:cookbooks_pipe`).
 
-.. literalinclude:: /../../../cookbooks/3d/pipe/system/setFieldsDict
+.. literalinclude:: /../../../cookbooks/pipe_3D/system/setFieldsDict
    :language: cpp
    :linenos:
    :lines: 8-
@@ -459,7 +459,7 @@ All the pre-processing steps can be assembled into a bash file,
 e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/cookbooks/2d/pipe/run.sh>` shown in :numref:`lst:run.sh`. 
 
 
-.. literalinclude:: /../../../cookbooks/2d/pipe/run.sh
+.. literalinclude:: /../../../cookbooks/pipe/run.sh
    :language: bash
    :linenos:
    :lines: 1-
@@ -467,7 +467,7 @@ e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/mas
    :caption: Example of command set(:code:`run.sh`) to run a case.
    :name: lst:run.sh
 
-.. literalinclude:: /../../../cookbooks/2d/pipe/clean.sh
+.. literalinclude:: /../../../cookbooks/pipe/clean.sh
    :language: bash
    :linenos:
    :lines: 1-
