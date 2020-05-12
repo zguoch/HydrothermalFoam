@@ -38,7 +38,7 @@ mass continuity (Eqn. :eq:`eq:conti`) and energy conservation (Eqn. :eq:`eq:temp
 where the pressure equation :eq:`eq:pressure` is derived from continuity equation :eq:`eq:conti` and Darcy's law :eq:`eq:darcy` (see :cite:`hasenclever2014hybrid`).
 
 .. note::
-    see |paper_hydrothermalfoam| for details of symbols and mathmatic model description.
+    see |paper_hydrothermalfoam| for details of symbols and mathematical model description.
 
 .. _sec:boundaryConditions:
 
@@ -202,7 +202,7 @@ The following customized boundary conditions of pressure :code:`p` are designed 
 Zero mass flux BC: :code:`noFlux`
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This boundary condition is always applied on impermeable insulting boundary, e.g. side wall.
+This boundary condition is always applied on impermeable insulating boundary, e.g. side wall.
 See :numref:`lst:BC_noFlux` for example and options.
 
 .. code-block:: cpp

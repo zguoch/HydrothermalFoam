@@ -9,7 +9,7 @@ Installation
 
 .. tip::
 
-   We provide a 5-minutes quick start video (on Mac OS) can be accessed via link `https://youtu.be/6czcxC90gp0 <https://youtu.be/6czcxC90gp0>`_.
+   We provide a 5-minutes quick start video (on Mac OS) that can be accessed here `https://youtu.be/6czcxC90gp0 <https://youtu.be/6czcxC90gp0>`_.
    
 
 There are two ways to install |foam|. 

@@ -112,7 +112,7 @@ An gmsh geometry script file of a 3D box is shown in :numref:`lst:3Dbox_geo`
 The geometry script file can be opened and visualized by gmsh GUI, see :numref:`fig:box_geo_gmsh_gui`. 
 Gmsh supports three-dimensional interactive operation and there are mouse tooltips of 
 number and other informations for each point, line, surface and volume.
-Therefor the user can easily get the number of each boundary pathches and volume (cell region).
+Therefor the user can easily get the number of each boundary patch and volume (cell region).
 
 .. figure:: /_figures/box_geo_gmsh_gui.png
    :align: center
@@ -405,7 +405,7 @@ used to update the explicit non-orthogonal correction of Laplacian term (see Ope
 
 .. warning::
    The entries and values shown in :numref:`lst:fvSolution` are the recommended options, 
-   it is unnecessary to modify it unless the user understands source code of the solver and OpenFOAM and then wants to test other available parameters of :code:`fvSolution`.
+   it is unnecessary to modify them unless the user understands the source code of the solver and OpenFOAM and then wants to test other available parameters of :code:`fvSolution`.
 
 .. _sec:setFields:
 
@@ -513,8 +513,8 @@ or run command of :code:`paraFoam -case <caseDir>` in any other directory.
 .. tip::
 
    The new version (e.g. 5.5.0) of ParaView_ has OpenFOAM case reader which will read a file with extension of :code:`.foam` in the root directory of a case.
-   Therefor, if the user install OpenFOAM or HydrothermalFoam tool via Docker (see :numref:`sec:install_docker` and `video <https://youtu.be/6czcxC90gp0>`_), 
+   Therefore, if the user install OpenFOAM or HydrothermalFoam tool via Docker (see :numref:`sec:install_docker` and `video <https://youtu.be/6czcxC90gp0>`_), 
    the results can be visualized in host through the shared folder.
    The results will saved in the shared folder when running a case in the container, 
-   and then create a empty file, e.g. :code:`results.foam`, in the shared folder.
+   and then create a empty file with extension of :code:`.foam`, e.g. :code:`results.foam`, in the shared folder.
    The user can open file :code:`results.foam` in the shared folder in host by ParaView to display the results.
