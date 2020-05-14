@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-08 10:40+0200\n"
+"POT-Creation-Date: 2020-05-14 14:46+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -363,6 +363,14 @@ msgstr ""
 msgid "Temperature result of the **hello world** model."
 msgstr ""
 
+#: ../../source/Cookbooks/box/helloworld.rst:186
+msgid ""
+"If users want to run a case for a long time, there is an excellent tool "
+"named tmux_ , which is a terminal multiplexer. It lets you switch easily "
+"between several programs in one terminal, detach them (they keep running "
+"in the background) and reattach them to a different terminal."
+msgstr ""
+
 #: ../../source/Cookbooks/box/index.rst:6
 msgid "Convection in a box"
 msgstr ""
@@ -623,18 +631,21 @@ msgstr ""
 #: ../../source/Cookbooks/pipe/2D.rst:60
 #: ../../source/Cookbooks/singlePass/index.rst:52
 #: ../../source/Cookbooks/singlePass/index.rst:106
+#: ../../source/Cookbooks/singlePass/index.rst:151
 msgid "Temperature evolution"
 msgstr ""
 
 #: ../../source/Cookbooks/pipe/2D.rst:69
 #: ../../source/Cookbooks/singlePass/index.rst:61
 #: ../../source/Cookbooks/singlePass/index.rst:115
+#: ../../source/Cookbooks/singlePass/index.rst:160
 msgid "Streamlines and velocity arrows"
 msgstr ""
 
 #: ../../source/Cookbooks/pipe/2D.rst:71
 #: ../../source/Cookbooks/singlePass/index.rst:63
 #: ../../source/Cookbooks/singlePass/index.rst:117
+#: ../../source/Cookbooks/singlePass/index.rst:162
 msgid "This is a interactive vtk scense."
 msgstr ""
 
@@ -784,6 +795,7 @@ msgstr ""
 
 #: ../../source/Cookbooks/singlePass/index.rst:78
 #: ../../source/Cookbooks/singlePass/index.rst:131
+#: ../../source/Cookbooks/singlePass/index.rst:176
 msgid "Temperature result of the :ref:`sec_cookbook_singlepass_2D`."
 msgstr ""
 
@@ -842,6 +854,18 @@ msgstr ""
 msgid ""
 "Model geometry, mesh and boundary conditions of the two-dimensional two-"
 "limb single pass model."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:147
+msgid ""
+"The temperature evolution and streamlines of the two-limb single pass "
+"model are shown below."
+msgstr ""
+
+#: ../../source/Cookbooks/singlePass/index.rst:170
+msgid ""
+"The temperature evolution and streamlines of the two-limb single pass "
+"model are in :numref:`fig:singlepass_twolimb:result_T`."
 msgstr ""
 
 #~ msgid ""

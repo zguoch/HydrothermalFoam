@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-04 17:09+0200\n"
+"POT-Creation-Date: 2020-05-14 14:46+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -197,7 +197,7 @@ msgid ""
 ":numref:`fig:box_geo_gmsh_gui`. Gmsh supports three-dimensional "
 "interactive operation and there are mouse tooltips of number and other "
 "informations for each point, line, surface and volume. Therefor the user "
-"can easily get the number of each boundary pathches and volume (cell "
+"can easily get the number of each boundary patch and volume (cell "
 "region)."
 msgstr ""
 
@@ -266,11 +266,11 @@ msgstr ""
 msgid "Meshing and saving command of gmsh."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:179
+#: ../../source/Tutorial/index.rst:180
 msgid "Convert mesh"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:181
+#: ../../source/Tutorial/index.rst:182
 msgid ""
 "If the mesh file is generated successfully, the user can convert the mesh"
 " to OpenFOAM format by running command of :code:`gmshToFoam mymesh.msh` "
@@ -283,11 +283,11 @@ msgid ""
 "file directly."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:188
+#: ../../source/Tutorial/index.rst:189
 msgid ":code:`polyMesh/boundary` converted by :code:`gmshToFoam`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:232
+#: ../../source/Tutorial/index.rst:234
 msgid ""
 "We provide a python script (:download:`setEmptyPatch.py "
 "<https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/master/benchmarks/HydrothermalFoam/2d/setEmptyPatch.py>`)"
@@ -296,11 +296,11 @@ msgid ""
 "following command at case root directory."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:242
+#: ../../source/Tutorial/index.rst:244
 msgid "Case setup"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:244
+#: ../../source/Tutorial/index.rst:246
 msgid ""
 "A model case of |foam| basically consists of **time directory** (e.g. "
 ":code:`0` for initial state), **constant** and **system** directory (see "
@@ -310,15 +310,15 @@ msgid ""
 ":code:`snappyHexMesh`,..., see :numref:`sec:meshing`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:257
+#: ../../source/Tutorial/index.rst:259
 msgid "Directory structure of a case of |foam|."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:262
+#: ../../source/Tutorial/index.rst:264
 msgid "Initial state"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:264
+#: ../../source/Tutorial/index.rst:266
 msgid ""
 "The field data files of initial state are commonly stored in :code:`0` "
 "time directory. Of course it can be another time directory, e.g. "
@@ -335,24 +335,24 @@ msgid ""
 "10) and **boundary field** value (boundary conditions, line 11-42)."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:279
+#: ../../source/Tutorial/index.rst:281
 msgid "Example field data of temperature."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:287
+#: ../../source/Tutorial/index.rst:289
 msgid ""
 "**Variable type** (:code:`class`) and **object name** (:code:`object`). "
 "The See |paper_hydrothermalfoam| for variable type and object name index."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:289
+#: ../../source/Tutorial/index.rst:291
 msgid ""
 "**Internal field** (:code:`internalField`) can be set as uniform (just "
 "like line 10 in :numref:`lst:case_T`) or non-uniform (see "
 ":numref:`sec:setFields`)."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:291
+#: ../../source/Tutorial/index.rst:293
 msgid ""
 "**Boundary conditions** (:code:`boundaryField`). The boundary patch name,"
 " e.g. :code:`bottom`, is defined in mesh file of "
@@ -361,17 +361,17 @@ msgid ""
 " can be found in :numref:`sec:boundaryConditions`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:294
+#: ../../source/Tutorial/index.rst:296
 msgid ""
 "To avoid making mistakes, user should copy the field data files form any "
 "case in cookbooks_ or benchmarks_ and then make some changes."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:299
+#: ../../source/Tutorial/index.rst:301
 msgid "Constant"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:301
+#: ../../source/Tutorial/index.rst:303
 msgid ""
 "For |foam|, the constant directory always contains three files named "
 ":code:`g`, :code:`thermophysicalProperties`, :code:`transportProperties` "
@@ -379,38 +379,38 @@ msgid ""
 ":numref:`fig:case_structure_main`)."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:303
+#: ../../source/Tutorial/index.rst:305
 msgid ""
 "**g** contains gravitational acceleration constant. It is same for "
 "basically all cases of OpenFOAM-based solvers. Therefor, please just copy"
 " this file from any existed case to a new case."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:305
+#: ../../source/Tutorial/index.rst:307
 msgid ""
 "**thermophysicalProperties** contains thermophysical model. It is the "
 "same for all cases of HydrothermalSinglePhaseDarcyFoam solver, see "
 ":numref:`sec:thermophysicalProperties`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:307
+#: ../../source/Tutorial/index.rst:309
 msgid ""
 "**transportProperties** contains constant parameters about transport, see"
 " :numref:`sec:transportProperties`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:309
+#: ../../source/Tutorial/index.rst:311
 msgid ""
 "**polyMesh** directory contains necessary mesh files which are "
 "automatically generated by meshing utility, e.g. :code:`blockMesh`, "
 ":code:`gmshToFoam` (see :numref:`sec:meshing`)."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:314
+#: ../../source/Tutorial/index.rst:316
 msgid "System"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:316
+#: ../../source/Tutorial/index.rst:318
 msgid ""
 "As shown in :numref:`fig:case_structure_main`, the **system** directory "
 "contains three compulsive directory files of **controlDict**, "
@@ -419,11 +419,11 @@ msgid ""
 ":code:`blockMesh`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:322
+#: ../../source/Tutorial/index.rst:324
 msgid "Time and data input/output control"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:324
+#: ../../source/Tutorial/index.rst:326
 msgid ""
 "The **controlDict** dictionary sets time and data input/output control, "
 "the commonly used entries for *HydrothermalSinglePhaseDarcyFoam* solver "
@@ -434,24 +434,24 @@ msgid ""
 ":numref:`lst:controlDict`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:329
+#: ../../source/Tutorial/index.rst:331
 msgid ""
 "**application** specifies solver name, which should be "
 "`HydrothermalSinglePhaseDarcyFoam`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:331
+#: ../../source/Tutorial/index.rst:333
 msgid ""
 "**libs** contains some shared libraries using in the case. These three "
 "libraries listed in **lines 46-48** must be inlcuded in **libs** sub-"
 "dictionary for customized thermophysical model and boundary conditions."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:333
+#: ../../source/Tutorial/index.rst:335
 msgid "Example entries from a :code:`controlDict` dictionary."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:342
+#: ../../source/Tutorial/index.rst:344
 msgid ""
 "There are three options (:code:`firstTime, startTime, latestTime`) "
 "available for the :code:`startFrom` keyword entry. :code:`startTime` "
@@ -459,11 +459,11 @@ msgid ""
 "startTime;`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:346
+#: ../../source/Tutorial/index.rst:348
 msgid "Numerical schemes"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:348
+#: ../../source/Tutorial/index.rst:350
 msgid ""
 "The :code:`fvSchemes` dictionary in the :code:`system` directory sets the"
 " numerical schemes for terms, such as derivatives in equations, that are "
@@ -474,7 +474,7 @@ msgid ""
 "available scheme options of each terms."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:353
+#: ../../source/Tutorial/index.rst:355
 msgid ""
 "As shown in :numref:`lst:fvSchemes`, user have to specify numerical "
 "scheme for transient (lines 11-14), gradient of pressure :code:`p` (line "
@@ -488,11 +488,11 @@ msgid ""
 " for more detail implementation of each terms."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:362
+#: ../../source/Tutorial/index.rst:364
 msgid "Example entries from a :code:`fvSchemes` dictionary."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:371
+#: ../../source/Tutorial/index.rst:373
 msgid ""
 "The basic numerical schemes of :code:`HydrothermalSinglePhaseDarcyFoam` "
 "solver are shown in :numref:`lst:fvSchemes`, user can other available "
@@ -501,11 +501,11 @@ msgid ""
 ":code:`Gauss vanLeer` for :code:`div(phi,T)`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:376
+#: ../../source/Tutorial/index.rst:378
 msgid "Solution and algorithm control"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:378
+#: ../../source/Tutorial/index.rst:380
 msgid ""
 "The equation solvers, tolerances and algorithms are controlled from the "
 ":code:`fvSolution` dictionary in the :code:`system` directory. An example"
@@ -516,7 +516,7 @@ msgid ""
 "details of each entry."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:384
+#: ../../source/Tutorial/index.rst:386
 msgid ""
 "As shown in :numref:`lst:fvSolution`, user have to specify linear "
 "equations :code:`solver`, :code:`preconditioner`, :code:`tolerance` and "
@@ -536,23 +536,23 @@ msgid ""
 ":code:`nNonOrthogonalCorrectors` is typically set to 0 or 1."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:396
+#: ../../source/Tutorial/index.rst:398
 msgid "Example entries from a :code:`fvSolution` dictionary."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:405
+#: ../../source/Tutorial/index.rst:407
 msgid ""
 "The entries and values shown in :numref:`lst:fvSolution` are the "
-"recommended options, it is unnecessary to modify it unless the user "
-"understands source code of the solver and OpenFOAM and then wants to test"
-" other available parameters of :code:`fvSolution`."
-msgstr ""
-
-#: ../../source/Tutorial/index.rst:411
-msgid "Set fields"
+"recommended options, it is unnecessary to modify them unless the user "
+"understands the source code of the solver and OpenFOAM and then wants to "
+"test other available parameters of :code:`fvSolution`."
 msgstr ""
 
 #: ../../source/Tutorial/index.rst:413
+msgid "Set fields"
+msgstr ""
+
+#: ../../source/Tutorial/index.rst:415
 msgid ""
 "The user can set a specific value for a field(e.g. :code:`permeability`) "
 "in a specific cell region using utility :code:`setFields`, which reads "
@@ -561,11 +561,11 @@ msgid ""
 "(see :numref:`sec:cookbooks_pipe`)."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:417
+#: ../../source/Tutorial/index.rst:419
 msgid "Example of :code:`setFieldsDict` file."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:424
+#: ../../source/Tutorial/index.rst:426
 msgid ""
 "The option (e.g. :code:`layer2A` in line 17) of key entry :code:`name` in"
 " :code:`zoneToCell` sub-dictionary in :numref:`lst:setFieldsDict` is "
@@ -576,15 +576,15 @@ msgid ""
 ":numref:`lst:setFieldsDict_boxToCell`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:428
+#: ../../source/Tutorial/index.rst:430
 msgid "Example of :code:`boxToCell` in :code:`setFieldsDict` file."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:448
+#: ../../source/Tutorial/index.rst:450
 msgid "Run Case"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:450
+#: ../../source/Tutorial/index.rst:452
 msgid ""
 "The user can run a case just by running command of "
 ":code:`HydrothermalSinglePhaseDarcyFoam` in the root directory of a case."
@@ -597,15 +597,15 @@ msgid ""
 " shown in :numref:`lst:run.sh`."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:460
+#: ../../source/Tutorial/index.rst:462
 msgid "Example of command set(:code:`run.sh`) to run a case."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:468
+#: ../../source/Tutorial/index.rst:470
 msgid "Example of command set(:code:`clean.sh`) to clean a case."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:477
+#: ../../source/Tutorial/index.rst:479
 msgid ""
 "If the user want to run a case in parallel, just need to comment line 20 "
 "in :numref:`lst:run.sh` and uncomment lines 23-25 in "
@@ -618,11 +618,11 @@ msgid ""
 "parallel/>`_ for more details about parallel computing."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:482
+#: ../../source/Tutorial/index.rst:484
 msgid "Example of :code:`decomposeParDict` dictionary file."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:491
+#: ../../source/Tutorial/index.rst:493
 msgid ""
 "It is of course possible to set up input files for cases completely from "
 "scratch. However, in practice, it is often simpler to go through the list"
@@ -634,11 +634,11 @@ msgid ""
 " changing initial field distribution – affects what you get."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:504
+#: ../../source/Tutorial/index.rst:506
 msgid "Post-processing and visualization"
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:506
+#: ../../source/Tutorial/index.rst:508
 msgid ""
 "The commonly used post-processing tool is ParaView_. There is a built-in "
 "utility :code:`paraFoam`, which is based on ParaView, can read and render"
@@ -647,17 +647,62 @@ msgid ""
 ":code:`paraFoam -case <caseDir>` in any other directory."
 msgstr ""
 
-#: ../../source/Tutorial/index.rst:513
+#: ../../source/Tutorial/index.rst:515
 msgid ""
 "The new version (e.g. 5.5.0) of ParaView_ has OpenFOAM case reader which "
 "will read a file with extension of :code:`.foam` in the root directory of"
-" a case. Therefor, if the user install OpenFOAM or HydrothermalFoam tool "
-"via Docker (see :numref:`sec:install_docker` and `video "
+" a case. Therefore, if the user install OpenFOAM or HydrothermalFoam tool"
+" via Docker (see :numref:`sec:install_docker` and `video "
 "<https://youtu.be/6czcxC90gp0>`_), the results can be visualized in host "
 "through the shared folder. The results will saved in the shared folder "
-"when running a case in the container, and then create a empty file, e.g. "
-":code:`results.foam`, in the shared folder. The user can open file "
-":code:`results.foam` in the shared folder in host by ParaView to display "
-"the results."
+"when running a case in the container, and then create a empty file with "
+"extension of :code:`.foam`, e.g. :code:`results.foam`, in the shared "
+"folder. The user can open file :code:`results.foam` in the shared folder "
+"in host by ParaView to display the results."
 msgstr ""
+
+#~ msgid ""
+#~ "The geometry script file can be "
+#~ "opened and visualized by gmsh GUI, "
+#~ "see :numref:`fig:box_geo_gmsh_gui`. Gmsh supports"
+#~ " three-dimensional interactive operation "
+#~ "and there are mouse tooltips of "
+#~ "number and other informations for each"
+#~ " point, line, surface and volume. "
+#~ "Therefor the user can easily get "
+#~ "the number of each boundary pathches "
+#~ "and volume (cell region)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The entries and values shown in "
+#~ ":numref:`lst:fvSolution` are the recommended "
+#~ "options, it is unnecessary to modify "
+#~ "it unless the user understands source"
+#~ " code of the solver and OpenFOAM "
+#~ "and then wants to test other "
+#~ "available parameters of :code:`fvSolution`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The new version (e.g. 5.5.0) of "
+#~ "ParaView_ has OpenFOAM case reader which"
+#~ " will read a file with extension "
+#~ "of :code:`.foam` in the root directory"
+#~ " of a case. Therefor, if the "
+#~ "user install OpenFOAM or HydrothermalFoam "
+#~ "tool via Docker (see "
+#~ ":numref:`sec:install_docker` and `video "
+#~ "<https://youtu.be/6czcxC90gp0>`_), the results can"
+#~ " be visualized in host through the"
+#~ " shared folder. The results will "
+#~ "saved in the shared folder when "
+#~ "running a case in the container, "
+#~ "and then create a empty file, e.g."
+#~ " :code:`results.foam`, in the shared "
+#~ "folder. The user can open file "
+#~ ":code:`results.foam` in the shared folder "
+#~ "in host by ParaView to display the"
+#~ " results."
+#~ msgstr ""
 

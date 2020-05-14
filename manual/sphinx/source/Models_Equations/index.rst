@@ -403,7 +403,7 @@ All the transport properties are stored in :code:`constant/transportProperties` 
    :name: lst:transportProperties
 
 .. note::
-    The head (line 1-8 in :numref:`lst:transportProperties`) of the transportProperties file always keep the same, users just need to modify the transport properties (line 10-12 in :numref:`lst:transportProperties`) for a specific hydrothermal system.
+    The head (line 1-8 in :numref:`lst:transportProperties`) of the transportProperties file always keep the same, users just need to modify the transport properties (line 10-13 in :numref:`lst:transportProperties`) for a specific hydrothermal system.
 
 .. _sec:thermophysicalProperties:
 

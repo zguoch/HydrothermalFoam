@@ -20,11 +20,11 @@ msgstr ""
 
 #: ../../source/index.rst:27
 msgid "Contents"
-msgstr ""
+msgstr "目录"
 
 #: ../../source/index.rst:6
 msgid "HydrothermalFoam Manual"
-msgstr ""
+msgstr "HydrothermalFoam使用手册"
 
 #: ../../source/index.rst:8
 msgid ""

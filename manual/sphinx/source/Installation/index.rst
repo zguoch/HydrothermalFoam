@@ -30,7 +30,7 @@ It's pretty simple to install |foam| via Docker, all the steps are summarized be
 
 2. **Pull** the docker image of |foam| by running command of :code:`docker pull zguo/hydrothermalfoam`.
 
-3. **Install a container** from the docker image by running shell script which can be fond in source code directory of `docker <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/docker>`_ (see also :numref:`lst_docker_mac` and :numref:`lst_docker_win`). The :code:`directorynamedHydrothermalFoam_runs` directory is a shared folder between the container and host machine. 
+3. **Install a container** from the docker image by running shell script which can be fond in source code directory of `docker <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/docker>`_ (see also :numref:`lst_docker_mac` and :numref:`lst_docker_win`). The :code:`HydrothermalFoam_runs` directory is a shared folder between the container and host machine. 
 
 .. literalinclude:: /../../../docker/installMacHydrothermalFoam.sh
    :language: bash
