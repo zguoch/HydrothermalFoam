@@ -79,7 +79,7 @@ the model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
 
 If we consider the recharge zone on the right side in single pass model shown in :numref:`fig:singlepass:model`,
 the hydrothermal circulation pattern would be different, 
-a schematic of the full single pass model is shown in 
+a schematic of the full single pass model is shown in :numref:`fig:singlepass_Lowell2014:model`.
 
 .. figure:: /_figures/singlepass_Lowell2014.*
     :align: center

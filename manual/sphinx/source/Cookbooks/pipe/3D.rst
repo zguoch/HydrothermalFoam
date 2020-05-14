@@ -76,7 +76,7 @@ All the input files can be found in |pipe_3D| directory.
 
 .. only:: latex
 
-    The isothermal surface of 200 |degC| , flow arrows and stream lines are shown below.
+    The isothermal surface of 200 |degC| , flow arrows and stream lines are shown in :numref:`fig:pipe_3D:result`.
 
     .. figure:: /_figures/pipe_3D_results.png
         :align: center

@@ -16,7 +16,7 @@ We just to make the following three changes to make a 3D box model,
 
 #. For boundary conditions, we just need to change :code:`type` of :code:`frontAndBack` boundary to be consistent with the :code:`left` and :code:`right` boundary, rather than :code:`empty`. And then change :code:`bottom` boundary condition of :code:`T` similar to example :numref:`cookbook_nonUniformFixedValueBC`, see :numref:`lst:3Dbox:BC_T`.
 
-#. Unlike 2D model(e.g. ), we don't need to set :code:`frontAndBack` to empty patch in :code:`polyMesh/boundary` file. See :numref:`sec:convertGmsh` for empty boundary of 2D model.
+#. Unlike 2D model, we don't need to set :code:`frontAndBack` to empty patch in :code:`polyMesh/boundary` file. See :numref:`sec:convertGmsh` for empty boundary of 2D model.
 
 .. code-block:: bash
     :linenos:

@@ -128,14 +128,14 @@ into the :code:`constant` directory.
     The user can change some propertie values in :code:`transportProperties`, 
     e.g. :code:`porosity`, accroding to a specific modeling problem.
 
-Step 4: setup numerical schemes and solution control
+Step 5: setup numerical schemes and solution control
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In this step we will create numerical schemes and solution control dictionary file 
 :code:`fvSchemes` and :code:`fvSolution` in :code:`system` directory.
 These two files can be found in :numref:`lst:fvSchemes` and :numref:`lst:fvSolution` in :numref:`sec:system`.
 
-Step 5: run the case
+Step 6: run the case
 ^^^^^^^^^^^^^^^^^^^^^^
 
 Now the simple case setup or pre-processing has been completed. 
@@ -149,7 +149,7 @@ The we just run the following simple command (:numref:`lst:helloworld:run`) to r
     blockMesh # mesh generation
     HydrothermalSinglePhaseDarcyFoam # execute the solver application
 
-Step 6: display results
+Step 7: display results
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. only:: html 
