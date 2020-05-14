@@ -183,7 +183,7 @@ Step 6: display results
 
 .. tip::
 
-   If users want to run a case for a lone time, there is an excellent tool named tmux_ ,
+   If users want to run a case for a long time, there is an excellent tool named tmux_ ,
    which is a terminal multiplexer. 
    It lets you switch easily between several programs in one terminal, 
    detach them (they keep running in the background) and reattach them to a different terminal.
