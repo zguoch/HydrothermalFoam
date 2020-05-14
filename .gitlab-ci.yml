@@ -5,6 +5,7 @@ before_script:
 - apk add doxygen
 ## Uncomment the following line if you use graphviz dot graphs
 - apk add graphviz
+- gitlab-runner restart
 
 pages:
   script:
