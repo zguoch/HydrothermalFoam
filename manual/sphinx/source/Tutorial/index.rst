@@ -19,7 +19,7 @@ Mesh generation
 The are several ways to generat mesh, including OpenFOAM's built-in :code:`blockMesh` application for generating meshes of simple geometries, 
 :code:`snappyHexMesh` application for meshing complex geometries and 
 applications that convert meshes from well known formats into the OpenFOAM format, e.g. :code:`fluentMeshToFoam`, :code:`gmshToFoam`.
-see OpenFOAM user guide-`mesh generation and conversion <https://cfd.direct/openfoam/user-guide/v7-mesh/>` for details.
+see OpenFOAM user guide-`mesh generation and conversion <https://cfd.direct/openfoam/user-guide/v7-mesh/>`_ for details.
 
 This section we simply present how to use :code:`blockMesh` and :code:`gmshToFoam` for generating mesh and defining boundary patches.
 
@@ -127,7 +127,7 @@ e.g. :code:`frontAndBack`.
 These boundary patches name will be used to specify boundary conditions in field data file(see :numref:`sec:boundaryConditions`).
 In addition, the user can also specify specific name for each :code:`Volume` (gmsh keyword).
 This volume name will be used to set field distribution, e.g. permeability (see :numref:`sec:setFields`).
-The specification of boundary pathch name and cell region name can be done by :code:`Physical` keyword, see 
+The specification of boundary pathch name and cell region name can be done by :code:`Physical` keyword, see :numref:`lst:3Dbox_geo_boundary`.
 
 .. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
    :language: cpp
@@ -286,7 +286,7 @@ A field data file basicly contains its
    :caption: Example field data of temperature.
    :name: lst:case_T
 
-- **Variable type** (:code:`class`) and **object name** (:code:`object`). The See |paper_hydrothermalfoam| for variable type and object name index.
+- **Variable type** (:code:`class`) and **object name** (:code:`object`). See |paper_hydrothermalfoam| for variable type and object name index.
 
 - **Internal field** (:code:`internalField`) can be set as uniform (just like line 10 in :numref:`lst:case_T`) or non-uniform (see :numref:`sec:setFields`).
 
@@ -358,7 +358,7 @@ gradient of pressure :code:`p` (line 19) and temperature :code:`T` (line 20),
 laplacian terms (line 33-34), surface interpolation (lines 37-40), surface gradient (lines 42-45).
 In addition, the :code:`fluxRequired` sub-dictionary have to be specified for reconstructing Darcy velocity from flux after solving pressure. 
 See **Model development** section in |paper_hydrothermalfoam| 
-or `source code the solver <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/solvers/HydrothermalSinglePhaseDarcyFoam>`_ 
+or `source code of the solver <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/solvers/HydrothermalSinglePhaseDarcyFoam>`_ 
 for more detail implementation of each terms.
 
 .. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/fvSchemes
@@ -371,7 +371,7 @@ for more detail implementation of each terms.
 
 .. tip::
    The basic numerical schemes of :code:`HydrothermalSinglePhaseDarcyFoam` solver are shown in :numref:`lst:fvSchemes`, 
-   user can other available schemes of each term (see OpenFOAM-`fvSchemes <https://cfd.direct/openfoam/user-guide/v7-fvSchemes/>`_), 
+   user can use other available schemes of each term (see OpenFOAM-`fvSchemes <https://cfd.direct/openfoam/user-guide/v7-fvSchemes/>`_), 
    e.g. :code:`Gauss vanLeer` for :code:`div(phi,T)`.
 
 Solution and algorithm control
