@@ -150,7 +150,7 @@ latex_elements = {
 \setmainfont{Arial}
     ''',
 }
-latex_logo='_static/logo.pdf'
+# latex_logo='_static/logo.pdf'
 # 设置公式和图片编号依赖于章节
 numfig = True 
 math_numfig = True
@@ -165,7 +165,7 @@ imgmath_dvipng_args = ['-gamma', '1.5', '-bg', 'Transparent']
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, 'HydrothermalFoam.tex', 'Hydrothermal\\textcolor{FOAM_green}{$\\nabla$}Foam Manual',
+    (master_doc, 'HydrothermalFoam.tex', 'HydrothermalFoam Manual',
      'Zhikui Guo, Lars Rüpke, Chunhui Tao', 'manual'),
 ]
 
