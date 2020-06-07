@@ -3,7 +3,15 @@
 
 <body>
     <script type="text/javascript">
-        window.open("en/index.html", "_self");
+        currentLang = (navigator.language || navigator.browserLanguage).toLowerCase()
+        alert(currentLang);
+        if(currentLang.indexOf('zh')>-1)
+        {
+            window.open("zh/index.html", "_self");
+        }else
+        {
+            window.open("en/index.html", "_self");
+        }
     </script>
 </body>
 
