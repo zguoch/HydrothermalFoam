@@ -21,8 +21,7 @@ pages:
   - sphinx-build -b html manual/sphinx/source public/manual/en
   - sphinx-build -b html manual/sphinx/source public/manual/zh -Dlanguage=zh
   - cp manual/sphinx/index.html public/manual # the default entrance
-  - sed 's/en\/index.html/manual\/en\/index.html/g' manual/sphinx/index.html >public/index.html # main entrance
-  - sed 's/zh\/index.html/manual\/zh\/index.html/g' public/index.html >public/index.html # main entrance
+  - sed 's/en\/index.html/manual\/en\/index.html/g' manual/sphinx/index.html | sed 's/zh\/index.html/manual\/zh\/index.html/g' >public/index.html # main entrance
   # - sphinx-build -b html manual/sphinx/source public/manual
   artifacts:
     paths:
