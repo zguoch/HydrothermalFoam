@@ -75,23 +75,23 @@
   <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="breadcrumb navigation">
     {% if next %}
     <a href="{{ next.link|e }}" class="btn btn-neutral float-right" title="{{ next.title|striptags|e }}" accesskey="n">
-      <select id="selector_lang" onchange="lang_select(this)">
-        <option value='en'>English</option>
-        <option value='zh'>简体中文</option>
-      </select>
       {{ _('Next') }} <span class="fa fa-arrow-circle-right"></span></a>
+    <select id="selector_lang" class="float-right" onchange="lang_select(this)">
+      <option value='en'>English</option>
+      <option value='zh'>简体中文</option>
+    </select>
     {% endif %}
     {% if prev %}
     <a href="{{ prev.link|e }}" class="btn btn-neutral float-left" title="{{ prev.title|striptags|e }}"
       accesskey="p"><span class="fa fa-arrow-circle-left"></span> {{ _('Previous') }}
+    </a>
       {% if next %}
       {% else %}
-      <select id="selector_lang" onchange="lang_select(this)">
-        <option value='en'>English</option>
-        <option value='zh'>简体中文</option>
-      </select>
+        <select id="selector_lang" class="float-left" onchange="lang_select(this)">
+          <option value='en'>English</option>
+          <option value='zh'>简体中文</option>
+        </select>
       {% endif %}
-    </a>
     {% endif %}
   </div>
   {% endif %}
