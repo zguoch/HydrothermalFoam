@@ -81,7 +81,7 @@ class HydrothermalHeatFlux
     word krName_;   //Thermal conductivity: default is "kr"
     scalarField q_; //heat flux [W/m^2]
     // --------- Special heat flux boundary condition --------------
-    word shape; //Gaussian
+    word shape_; //Gaussian
     // 1. Gaussian shape
     /**
      * @brief Gaussian shape heat flux
@@ -89,7 +89,7 @@ class HydrothermalHeatFlux
      * \f[ q=q_{min} + (q_{max} - q_{min})e^{\frac{(x-x_0)^2 + (y-y_0)^2}{2c^2}} \f]
      * 
      */
-    scalar qmax,qmin,x0,z0,c;
+    scalar qmax_,qmin_,x0_,z0_,c_;
 public:
 
     //- Runtime type information

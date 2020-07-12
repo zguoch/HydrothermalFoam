@@ -39,12 +39,12 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     fixedGradientFvPatchScalarField(p, iF),
     krName_("kr"),
     q_(p.size(), 0.0),
-    shape("fixed"),
-    qmax(0),
-    qmin(0),
-    x0(0),
-    z0(0),
-    c(1)
+    shape_("fixed"),
+    qmax_(0),
+    qmin_(0),
+    x0_(0),
+    z0_(0),
+    c_(1)
 {}
 
 Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
@@ -58,13 +58,37 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     fixedGradientFvPatchScalarField(ptf, p, iF, mapper),
     krName_(ptf.krName_),
     q_(ptf.q_), //why q_(ptf.q_, mapper) is used in turbulentHeatFluxTemperatureFvPatchScalarField.C ?
-    shape(ptf.shape),
-    qmax(ptf.qmax),
-    qmin(ptf.qmin),
-    x0(ptf.x0),
-    z0(ptf.z0),
-    c(ptf.c)
-{}
+    shape_(ptf.shape_),
+    qmax_(ptf.qmax_),
+    qmin_(ptf.qmin_),
+    x0_(ptf.x0_),
+    z0_(ptf.z0_),
+    c_(ptf.c_)
+{
+    patchType() = ptf.patchType();
+
+    // Map gradient. Set unmapped values and overwrite with mapped ptf
+    gradient() = 0.0;
+    mapper(gradient(), ptf.gradient());
+
+    // Evaluate the value field from the gradient if the internal field is valid
+    if (notNull(iF) && iF.size())
+    {
+        scalarField::operator=
+        (
+            // patchInternalField() + gradient()/patch().deltaCoeffs()
+            // ***HGW Hack to avoid the construction of mesh.deltaCoeffs
+            // which fails for AMI patches for some mapping operations
+            patchInternalField() + gradient()*(patch().nf() & patch().delta())
+        );
+    }
+    else
+    {
+        // Enforce mapping of values so we have a valid starting value. This
+        // constructor is used when reconstructing fields
+        mapper(*this, ptf);
+    }
+}
 
 Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
 (
@@ -76,15 +100,26 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     fixedGradientFvPatchScalarField(p, iF),
     krName_(dict.lookupOrDefault<word>("kr", "kr")),
     q_("q", dict, p.size()),
-    shape(dict.lookupOrDefault<word>("shape", "fixed")),
-    qmax(dict.lookupOrDefault<scalar>("qmax", 0)),
-    qmin(dict.lookupOrDefault<scalar>("qmin", 0)),
-    x0(dict.lookupOrDefault<scalar>("x0", 0)),
-    z0(dict.lookupOrDefault<scalar>("z0", 0)),
-    c(dict.lookupOrDefault<scalar>("c", 1))
+    shape_(dict.lookupOrDefault<word>("shape", "fixed")),
+    qmax_(dict.lookupOrDefault<scalar>("qmax", 0)),
+    qmin_(dict.lookupOrDefault<scalar>("qmin", 0)),
+    x0_(dict.lookupOrDefault<scalar>("x0", 0)),
+    z0_(dict.lookupOrDefault<scalar>("z0_", 0)),
+    c_(dict.lookupOrDefault<scalar>("c", 1))
 {
-    fvPatchField<scalar>::operator=(patchInternalField());
-    gradient() = 0.0;
+    if (dict.found("value") && dict.found("gradient"))
+    {
+        fvPatchField<scalar>::operator=
+        (
+            scalarField("value", dict, p.size())
+        );
+        gradient() = scalarField("gradient", dict, p.size());
+    }
+    else
+    {
+        fvPatchField<scalar>::operator=(patchInternalField());
+        gradient() = 0.0;
+    }
 }
 
 Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
@@ -95,12 +130,12 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     fixedGradientFvPatchScalarField(ptf),
     krName_(ptf.krName_),
     q_(ptf.q_),
-    shape(ptf.shape),
-    qmax(ptf.qmax),
-    qmin(ptf.qmin),
-    x0(ptf.x0),
-    z0(ptf.z0),
-    c(ptf.c)
+    shape_(ptf.shape_),
+    qmax_(ptf.qmax_),
+    qmin_(ptf.qmin_),
+    x0_(ptf.x0_),
+    z0_(ptf.z0_),
+    c_(ptf.c_)
 {}
 
 Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
@@ -112,12 +147,12 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     fixedGradientFvPatchScalarField(ptf, iF),
     krName_(ptf.krName_),
     q_(ptf.q_),
-    shape(ptf.shape),
-    qmax(ptf.qmax),
-    qmin(ptf.qmin),
-    x0(ptf.x0),
-    z0(ptf.z0),
-    c(ptf.c)
+    shape_(ptf.shape_),
+    qmax_(ptf.qmax_),
+    qmin_(ptf.qmin_),
+    x0_(ptf.x0_),
+    z0_(ptf.z0_),
+    c_(ptf.c_)
 {}
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
@@ -129,20 +164,20 @@ void Foam::HydrothermalHeatFlux::updateCoeffs()
         return;
     }
 
-    const IOdictionary& transportProperties = db().lookupObject<IOdictionary>("transportProperties");
+    const IOdictionary& thermophysicalProperties = db().lookupObject<IOdictionary>("thermophysicalProperties");
     // const scalar kr(readScalar(transportProperties.lookup("kr")));
-    dimensionedScalar kr(transportProperties.lookup(krName_));
+    dimensionedScalar kr(thermophysicalProperties.subDict("mixture").subDict("porousMedia").lookup(krName_));
     gradient() = q_/kr.value();
     // 1. gaussian shape
-    if(shape=="gaussian2d")
+    if(shape_=="gaussian2d")
     {
         scalarField x(this->patch().Cf().component(0)); 
-        gradient()=(qmin + (qmax-qmin)*exp(-((x-x0)*(x-x0))/(2*c*c)))/kr.value(); 
-    }else if(shape=="gaussian3d")
+        gradient()=(qmin_ + (qmax_-qmin_)*exp(-((x-x0_)*(x-x0_))/(2*c_*c_)))/kr.value(); 
+    }else if(shape_=="gaussian3d")
     {
         scalarField x(this->patch().Cf().component(0)); 
         scalarField y(this->patch().Cf().component(2)); 
-        gradient()=(qmin + (qmax-qmin)*exp(-((x-x0)*(x-x0) + (y-z0)*(y-z0))/(2*c*c)))/kr.value(); 
+        gradient()=(qmin_ + (qmax_-qmin_)*exp(-((x-x0_)*(x-x0_) + (y-z0_)*(y-z0_))/(2*c_*c_)))/kr.value(); 
     }
     fixedGradientFvPatchScalarField::updateCoeffs();
 }
@@ -151,8 +186,23 @@ void Foam::HydrothermalHeatFlux::write(Ostream& os) const
 {
     fixedGradientFvPatchScalarField::write(os);
     writeEntry(os, "q", q_);
-    writeEntryIfDifferent<word>(os, "kr","kr",krName_);
     writeEntry(os, "value", *this);
+    writeEntryIfDifferent<word>(os, "kr","kr",krName_);
+    writeEntry(os, "shape", shape_);
+    if(shape_=="gaussian2d")
+    {
+        writeEntry(os, "x0", x0_);
+        writeEntry(os, "c", c_);
+        writeEntry(os, "qmin", qmin_);
+        writeEntry(os, "qmax", qmax_);
+    }else if(shape_=="gaussian3d")
+    {
+        writeEntry(os, "x0", x0_);
+        writeEntry(os, "z0", z0_);
+        writeEntry(os, "c", c_);
+        writeEntry(os, "qmin", qmin_);
+        writeEntry(os, "qmax", qmax_);
+    }
 }
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //

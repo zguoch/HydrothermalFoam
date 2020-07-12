@@ -5,7 +5,7 @@
     \\  /    A nd           | Copyright (C) 2011-2016 OpenFOAM Foundation
      \\/     M anipulation  |
 -------------------------------------------------------------------------------*/
-
+ 
 /**
  * @file HydrothermalSinglePhaseDarcyFoam.C
  * @brief The main program of HydrothermalSinglePhaseDarcyFoam solver.
@@ -41,13 +41,18 @@ int main(int argc, char *argv[])
     #include "createFields.H"
     #include "createTimeControls.H"
     #include "initContinuityErrs.H"
-
     // initialize pressure: correct initial hydrostatic pressure is very important!!!
     Info<<"Initialize hydrostatic pressure"<<endl;
     #include "initpEqn.H"
     #include "updateProps.H"
     #include "initpEqn.H"
+    #include "updateProps.H"
     Info<<"Initialize hydrostatic pressure end"<<endl;
+
+    // Get some constant values
+    const scalar endTime( readScalar(runTime.controlDict().lookup("endTime")));
+    const scalar sec_year = 86400*365;
+
     while (runTime.run())
     {
         #include "readTimeControls.H"
@@ -55,19 +60,16 @@ int main(int argc, char *argv[])
         #include "setDeltaT.H"
 
         runTime++;
-
-        Info<< "Time = " << runTime.timeName() << nl << endl;
         
-        #include "EEqn.H"
         #include "pEqn.H"
-        
+        #include "EEqn.H"
         #include "updateProps.H"
+        
         // ---------------------------------------
 
         runTime.write();
-        Info<< "ExecutionTime = " << runTime.elapsedCpuTime() << " s"
-            << "  ClockTime = " << runTime.elapsedClockTime() << " s"
-            << nl << endl;
+        
+        #include "reportTotalExecutionTime.H"
     }
 
     Info<< "End\n" << endl;

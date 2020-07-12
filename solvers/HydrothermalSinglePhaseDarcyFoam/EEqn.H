@@ -42,4 +42,3 @@ if (thermo.he().name()=="T")
             << "Please use keyword of temperture for energy entry in thermophysicalProperties."
             << abort(FatalError);
 }
-
