@@ -113,9 +113,9 @@ html_context = {
             "https://gitlab.com/gmdpapers/hydrothermalfoam",
         ),
         (
-            '<img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3755648.svg" alt="DOI">',
-            'https://doi.org/10.5281/zenodo.3755648'
-        ),
+            '<img src="https://img.shields.io/badge/Article-Geoscientific%20Model%20Development-orange.svg" alt="Article">',
+            'https://doi.org/10.5194/gmd-2020-140'
+        )
     ],
 }
 

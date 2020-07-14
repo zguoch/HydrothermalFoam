@@ -1,9 +1,5 @@
-*.os
-*.pyc
-*.log
-.sconsign.dblite
-libfreesteam.*
-examples/freesteam_test
-.sconf_temp/
-freesteam-config
-libfreesteam.dylib
+build
+lib
+bin
+*.o
+example/waterEOS

@@ -12,3 +12,5 @@ LIB_LIBS = \
     -lthermophysicalProperties \
     -lmeshTools \
     -lfluidThermophysicalModels \
+    -L$(FOAM_USER_LIBBIN) \
+    -lfreesteam \

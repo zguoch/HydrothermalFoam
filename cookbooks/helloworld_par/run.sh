@@ -9,7 +9,6 @@ application=`getApplication`
 . clean.sh
 
 runApplication blockMesh
-runApplication $application
 
 runApplication decomposePar
 runParallel $application

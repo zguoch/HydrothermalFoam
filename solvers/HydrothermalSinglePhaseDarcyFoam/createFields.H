@@ -3,12 +3,11 @@ hydroThermo& thermo = pThermo();
 // new defined thermophysical model: htHydroThermo, supporting temperature and enthalpy for energy equation
 thermo.validate(args.executable(), "h","T"); 
 
-// --------------non const access variables------------------------------------------
-// pressure: only solved from pressure equation
+// pressure
 volScalarField& p=thermo.p();
-// Temperature field: solved from diffusion equation and updated in ThermalEquilibrium function
+
+// Temperature field
 volScalarField& T=thermo.T();
-// ----------------------------------------------------------------------------------
 
 // Darcy Velocity
 volVectorField U
@@ -39,39 +38,8 @@ volScalarField permeability
     mesh
 );
     
-// change log: rock properties are moved from transportProperties to porousMedia sub-dict of thermophysicalProperties
-dimensionedScalar rho_rock=thermo.rho_rock();
-dimensionedScalar cp_rock = thermo.cp_rock();
-dimensionedScalar porosity0 = thermo.porosity();
-dimensionedScalar kr = thermo.kr();
-
-volVectorField heatFlux
-(
-    IOobject
-    (
-        "heatFlux",
-        runTime.timeName(),
-        mesh,
-        IOobject::NO_READ,
-        IOobject::AUTO_WRITE
-    ),
-    -kr*fvc::grad(T)
-);
-
-// Porosity, one can specify uniform porosity in thermophysicalProperties, and also specify it like permeability
-volScalarField porosity
-(
-    IOobject
-    (
-        "porosity",
-        runTime.timeName(),
-        mesh,
-        IOobject::READ_IF_PRESENT,
-        IOobject::AUTO_WRITE
-    ),
-    mesh,
-    porosity0
-);
+// read rock properties
+#include <readTransportProperties.H>
 
 // Fluid density
 volScalarField rho
@@ -146,3 +114,5 @@ volScalarField betaT
 #include "readGravitationalAcceleration.H"
 
 #include "compressibleCreatePhi.H"
+
+
