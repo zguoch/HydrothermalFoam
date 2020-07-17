@@ -1,34 +1,3 @@
-➜  ~ ls
-Adlm                     Movies                   PycharmProjects          lnInclude
-AnacondaProjects         Music                    Qt                       openfoam.dmg.sparseimage
-Applications             My Cloud                 Research                 opt
-Calibre Library          MyData                   Untitled.ipynb           opt.txt
-Desktop                  NTFS.sh                  Zotero                   sshfs_colima.sh
-Documents                OpenFOAM                 colima                   sshfs_fuego.sh
-Downloads                OpenFOAM.sparsebundle    eclipse                  startOpenFOAM.sh
-Dropbox                  OpenFOAMs.sparsebundle   eclipse-workspace        stdin.pdf
-HydrothermalFoam_runs    Pictures                 fuego                    tecplot
-Library                  Public                   lib                      zguo.pth
-➜  ~ docker stop openfoam
-➜  ~ /Users/zguo/MyData/Research/3-CodeProject/hydrothermalfoam/docker/installMacHydrothermalFoam.sh
-*********************************************************
-List of Container in docker environment:
-*********************************************************
-CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS                      PORTS               NAMES
-4f8dd8b3678c        zguo/hydrothermalfoam   "/bin/sh -c '/bin/sh…"   35 minutes ago      Exited (0) 17 minutes ago                       hydrothermalfoam
-****************************************
-
-Creating Docker OpenFOAM container hydrothermalfoam
-docker: Error response from daemon: Conflict. The container name "/hydrothermalfoam" is already in use by container "4f8dd8b3678cc7295cb440641fc0de33b714b58b5898b0ef1c2745f56ca03e91". You have to remove (or rename) that container to be able to reuse that name.
-See 'docker run --help'.
-Container hydrothermalfoam was created.
-*********************************************************
-Run the ./startMacOpenFoam  script to launch container
-*********************************************************
-➜  ~ /Users/zguo/MyData/Research/3-CodeProject/hydrothermalfoam/docker/startMacOpenFOAM.sh
-xhost:  unable to open display "127.0.0.1:0.0"
-hydrothermalfoam
-c%                                                                                                                        ➜  ~ clear
 /*--------------------------------*- C++ -*----------------------------------*\
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
