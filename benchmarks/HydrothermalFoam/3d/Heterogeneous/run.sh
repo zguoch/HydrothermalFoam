@@ -7,7 +7,7 @@ cd ${0%/*} || exit 1    # Run from this directory
 application=`getApplication`
 
 ./clean.sh
-# gmsh -3 mesh.geo
+gmsh gmsh/box.geo -3 -o gmsh/box.msh -format msh22
 gmshToFoam gmsh/box.msh
 runApplication setFields
 runApplication $application
