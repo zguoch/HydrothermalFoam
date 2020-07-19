@@ -85,8 +85,14 @@ class IAPWSEOS
 :
     public Specie
 {
-    // Private Data
-    SteamState steamState_;
+    
+    //- Porous media properties
+    dimensionedScalar rho_rock_; //rock density
+    dimensionedScalar cp_rock_; //rock specific heat
+    dimensionedScalar porosity_; //porosity
+    dimensionedScalar kr_; //thermal conductivity of rock
+    // value of rock properties
+    scalar rhoCp_r,m_porosity, porosityRhoCp_r, m_rho_rock, m_cp_rock;
 public:
 
     // Constructors
@@ -127,7 +133,11 @@ public:
               + word(Specie::typeName_()) + '>';
         }
 
-
+        //- Porous media properties
+        inline dimensionedScalar rho_rock() const;
+        inline dimensionedScalar cp_rock() const;
+        inline dimensionedScalar porosity() const;
+        inline dimensionedScalar kr() const;
         // Fundamental properties
 
             //- Is the equation of state is incompressible i.e. rho != f(p)
@@ -136,23 +146,56 @@ public:
             //- Is the equation of state is isochoric i.e. rho = const
             static const bool isochoric = false;
 
-            //- set state: freesteam_set_pT for water (freesteam)
-            inline label setState_pT(scalar p, scalar T);
+            // Private Data
+            inline SteamState get_State_ph(scalar p, scalar h) const;
+            inline SteamState get_State_pT(scalar p, scalar T) const;
 
-            //- Return density [kg/m^3]
+            //- Return temperature  calculated from p and h
+            inline scalar T_ph(scalar p, scalar h) const;
+            inline scalar T_ph(SteamState S) const;
+
+            //- Return bulk density [kg/m^3]
             inline scalar rho(scalar p, scalar T) const;
+            //- Return liquid density [kg/m^3]
+            inline scalar rho_l(scalar p, scalar T) const;
+            //- Return vapour density [kg/m^3]
+            inline scalar rho_v(scalar p, scalar T) const;
+
+            //- Return bulk density [kg/m^3]
+            inline scalar rho(SteamState S) const;
+            //- Return liquid density [kg/m^3]
+            inline scalar rho_l(SteamState S) const;
+            //- Return vapour density [kg/m^3]
+            inline scalar rho_v(SteamState S) const;
+
+            //- Return bulk specific enthalpy [J/kg]
+            inline scalar enthalpy(scalar p, scalar T) const;
+            //- Return liquid specific enthalpy [J/kg]
+            inline scalar enthalpy_l(scalar p, scalar T) const;
+            //- Return vapour specific enthalpy [J/kg]
+            inline scalar enthalpy_v(scalar p, scalar T) const;
+
+            //- Return bulk specific enthalpy [J/kg]
+            inline scalar enthalpy(SteamState S) const;
+            //- Return liquid specific enthalpy [J/kg]
+            inline scalar enthalpy_l(SteamState S) const;
+            //- Return vapour specific enthalpy [J/kg]
+            inline scalar enthalpy_v(SteamState S) const;
 
             // Return thermal expansivity [1/T==1/K], alphaP=(drho/dT/rho) constant p, see Eqn. 5 of Hasenclever et al.(2014)(doi:10.1038/nature13174)
             inline scalar alphaP(scalar p, scalar T) const;
+            inline scalar alphaP(SteamState S) const;
 
             // Return thermal compressibility [1/p==(ms^2)/kg], betaT=(drho/dP/rho) constant T, see Eqn. 5 of Hasenclever et al.(2014)(doi:10.1038/nature13174)
             inline scalar betaT(scalar p, scalar T) const;
+            inline scalar betaT(SteamState S) const;
 
             //- Return enthalpy departure [J/kg]
             inline scalar H(const scalar p, const scalar T) const;
 
             //- Return Cp departure [J/(kg K]
             inline scalar Cp(scalar p, scalar T) const;
+            inline scalar Cp(SteamState S) const;
 
             //- Return internal energy departure [J/kg]
             inline scalar E(const scalar p, const scalar T) const;
@@ -172,15 +215,57 @@ public:
             //- Return (Cp - Cv) [J/(kg K]
             inline scalar CpMCv(scalar p, scalar T) const;
 
-            // // Return dLnRho_dLnT: last term in energy equation in terms of temperautre (e.g. Eq. 6, Hasenclever(2014), https://doi.org/10.1038/nature13174)
-            // inline scalar dLnRhoBydLnT(scalar p, scalar T) const;
-
-            // Return thermal compressibility alpha=drho/dp/rho(e.g. Eq. 5, Hasenclever(2014), https://doi.org/10.1038/nature13174)
-            // inline scalar alphaV(scalar p, scalar T) const;
-
-            // // Return thermal expansivity beta=drho/dT/rho(e.g. Eq. 5, Hasenclever(2014), https://doi.org/10.1038/nature13174)
-            // inline scalar beta(scalar p, scalar T) const;
-
+            inline scalar Props_crit_p(
+                    const scalar psat, 
+                    scalar& T_c, 
+                    scalar& h_lc, 
+                    scalar& h_vc, 
+                    scalar& rho_lc, 
+                    scalar& rho_vc) const;
+            inline scalar Solve_T(
+                    scalar& h, 
+                    const scalar H_t,
+                    const scalar p, 
+                    const scalar T0,
+                    const scalar Mass_f,
+                    const scalar tol,
+                    const scalar iter_max,
+                    const scalar Ttest0) const;
+            inline scalar Solve_h(
+                    scalar& h, 
+                    const scalar H_t,
+                    const scalar p, 
+                    const scalar T0,
+                    const scalar Mass_f,
+                    const scalar tol,
+                    const scalar iter_max,
+                    const scalar Ttest0) const;
+            inline scalar Solve_T_bisection(
+                    scalar& h, 
+                    const scalar H_t,
+                    const scalar p, 
+                    const scalar tol,
+                    const scalar iter_max,
+                    scalar Tup,
+                    scalar Tdown) const;
+            inline scalar Solve_h_bisection(
+                    scalar& h, 
+                    const scalar H_t,
+                    const scalar p, 
+                    const scalar tol,
+                    const scalar iter_max,
+                    scalar hup,
+                    scalar hdown) const;
+            inline scalar H_pT(const scalar p, const scalar T, scalar& h_f, scalar& H_f) const; //give p and T, return H = H_r + H_f
+            inline scalar H_ph(const scalar p, const scalar h, scalar& T, scalar& H_f) const; //give p and h, return H = H_r + H_f
+            inline scalar ThermoEquilibrium(
+                    scalar& h, 
+                    scalar& S_l,
+                    const scalar p, 
+                    const scalar T0,
+                    const scalar Mass_f,
+                    const scalar tol=1e-8,
+                    const scalar iter_max=10) const;
         // IO
 
             //- Write to Ostream

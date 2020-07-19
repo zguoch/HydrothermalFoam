@@ -42,13 +42,15 @@ int main(int argc, char *argv[])
     #include "createTimeControls.H"
     #include "initContinuityErrs.H"
     // initialize pressure: correct initial hydrostatic pressure is very important!!!
-    Info<<"Initialize hydrostatic pressure"<<endl;
-    #include "initpEqn.H"
-    #include "updateProps.H"
-    #include "initpEqn.H"
-    #include "updateProps.H"
-    Info<<"Initialize hydrostatic pressure end"<<endl;
-
+    if(runTime.timeName()=="0")
+    {
+        Info<<"Initialize hydrostatic pressure"<<endl;
+        #include "initpEqn.H"
+        #include "updateProps.H"
+        #include "initpEqn.H"
+        // #include "updateProps.H"
+        Info<<"Initialize hydrostatic pressure end"<<endl;
+    }
     // Get some constant values
     const scalar endTime( readScalar(runTime.controlDict().lookup("endTime")));
     const scalar sec_year = 86400*365;
@@ -61,8 +63,8 @@ int main(int argc, char *argv[])
 
         runTime++;
         
-        #include "pEqn.H"
         #include "EEqn.H"
+        #include "pEqn.H"
         #include "updateProps.H"
         
         // ---------------------------------------

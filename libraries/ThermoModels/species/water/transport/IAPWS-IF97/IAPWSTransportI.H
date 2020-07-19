@@ -73,6 +73,7 @@ Foam::IAPWSTransport<Thermo>::New
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
 
+
 template<class Thermo>
 inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu
 (
@@ -80,11 +81,74 @@ inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu
     const scalar T
 ) const
 {
-    scalar T0=T, p0=p;
-    CheckSetLim_pT(p0, T0);
-    return mu_pT(p0,T0); 
+    return mu(freesteam_set_pT(p,T)); 
+}
+template<class Thermo>
+inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu
+(
+    SteamState S
+) const
+{
+    return freesteam_mu(S);
 }
 
+//TODO: 暂时用bulk mu代替，后面再解决两相区域的mu_v和mu_l如何分别计算
+template<class Thermo>
+inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu_l
+(
+    const scalar p,
+    const scalar T
+) const
+{
+    scalar T0=T, p0=p;
+    SteamState S=freesteam_set_pT(p,T);
+    return mu_l(S);
+}
+template<class Thermo>
+inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu_l
+(
+    SteamState S
+) const
+{
+    return freesteam_mu(S);
+
+    // int region=freesteam_region(S);
+    // if(region==4)
+    // {
+    //     double rhol=0;
+    //     if(S.R4.T < REGION1_TMAX){
+    //         double psat = freesteam_region4_psat_T(S.R4.T);
+    //         rhol = 1.0/freesteam_region1_v_pT(psat,S.R4.T);
+    //     }else{
+    //         rhol = freesteam_region4_rhof_T(S.R4.T); //get liquid density in two phase region
+    //     }
+    //     return freesteam_mu_rhoT(rhol, S.R4.T);
+    // }else
+    // {
+    //     return freesteam_mu(S);
+    // }
+}
+//TODO: 暂时用bulk mu代替，后面再解决
+template<class Thermo>
+inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu_v
+(
+    const scalar p,
+    const scalar T
+) const
+{
+    scalar T0=T, p0=p;
+    SteamState S=freesteam_set_pT(p,T);
+    return mu_v(S);
+}
+
+template<class Thermo>
+inline Foam::scalar Foam::IAPWSTransport<Thermo>::mu_v
+(
+    SteamState S
+) const
+{
+    return freesteam_mu(S);
+}
 
 template<class Thermo>
 inline Foam::scalar Foam::IAPWSTransport<Thermo>::kappa

@@ -37,7 +37,7 @@ SourceFiles
 
 #ifndef IAPWSTransport_H
 #define IAPWSTransport_H
-
+#include "IAPWS-IF97.H"
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 namespace Foam
@@ -80,6 +80,8 @@ class IAPWSTransport
 {
     // Private Data
 
+    //- Thermal expansion coefficient
+    scalar beta_;
     // Private Member Functions
 
         //- Construct from components
@@ -113,9 +115,16 @@ public:
         {
             return "IAPWS<" + Thermo::typeName() + '>';
         }
+        
 
         //- Dynamic viscosity [kg/m/s]
         inline scalar mu(const scalar p, const scalar T) const;
+        inline scalar mu_l(const scalar p, const scalar T) const;
+        inline scalar mu_v(const scalar p, const scalar T) const;
+
+        inline scalar mu(SteamState S) const;
+        inline scalar mu_l(SteamState S) const;
+        inline scalar mu_v(SteamState S) const;
 
         //- Thermal conductivity [W/m/K]
         inline scalar kappa(const scalar p, const scalar T) const;

@@ -39,6 +39,24 @@ namespace Foam
 Foam::hydroThermo::hydroThermo(const fvMesh& mesh, const word& phaseName)
 :
     fluidThermo(mesh, phaseName),
+    m_initialized_h_mass_(true),
+    rho_rock_(dimensionedScalar("thermo:rho_rock", dimDensity,0)),
+    cp_rock_(dimensionedScalar("thermo:cp_rock", dimensionSet(0, 2, -2, -1, 0, 0, 0),0)),
+    porosity_(dimensionedScalar("thermo:porosity", dimensionSet(0, 0, 0, 0, 0, 0, 0),0)),
+    kr_(dimensionedScalar("thermo:kr", dimensionSet(1, 1, -3, -1, 0, 0, 0),0)),
+    mass_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:mass"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimDensity
+    ),
     rho_
     (
         IOobject
@@ -51,6 +69,90 @@ Foam::hydroThermo::hydroThermo(const fvMesh& mesh, const word& phaseName)
         ),
         mesh,
         dimDensity
+    ),
+
+    rho_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:rho_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimDensity
+    ),
+
+    rho_v_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:rho_v"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimDensity
+    ),
+
+    enthalpy_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:enthalpy"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,2,-2,0,0,0,0)
+    ),
+
+    enthalpy_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:enthalpy_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,2,-2,0,0,0,0)
+    ),
+
+    enthalpy_v_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:enthalpy_v"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,2,-2,0,0,0,0)
+    ),
+
+    S_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:S_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,0,0,0,0,0,0)
     ),
 
     alphaP_
@@ -80,7 +182,6 @@ Foam::hydroThermo::hydroThermo(const fvMesh& mesh, const word& phaseName)
         mesh,
         dimensionSet(-1,1,2,0,0,0,0)
     ),
-
     psi_
     (
         IOobject
@@ -107,6 +208,34 @@ Foam::hydroThermo::hydroThermo(const fvMesh& mesh, const word& phaseName)
         ),
         mesh,
         dimensionSet(1, -1, -1, 0, 0)
+    ),
+
+    mu_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:mu_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(1, -1, -1, 0, 0)
+    ),
+
+    mu_v_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:mu_v"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(1, -1, -1, 0, 0)
     )
 {}
 
@@ -119,6 +248,24 @@ Foam::hydroThermo::hydroThermo
 )
 :
     fluidThermo(mesh, dict, phaseName),
+    m_initialized_h_mass_(true),
+    rho_rock_(dimensionedScalar("thermo:rho_rock", dimDensity,0)),
+    cp_rock_(dimensionedScalar("thermo:cp_rock", dimensionSet(0, 2, -2, -1, 0, 0, 0),0)),
+    porosity_(dimensionedScalar("thermo:porosity", dimensionSet(0, 0, 0, 0, 0, 0, 0),0)),
+    kr_(dimensionedScalar("thermo:kr", dimensionSet(1, 1, -3, -1, 0, 0, 0),0)),
+    mass_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:mass"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimDensity
+    ),
     rho_
     (
         IOobject
@@ -131,6 +278,90 @@ Foam::hydroThermo::hydroThermo
         ),
         mesh,
         dimDensity
+    ),
+
+    rho_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:rho_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimDensity
+    ),
+
+    rho_v_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:rho_v"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimDensity
+    ),
+
+    enthalpy_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:enthalpy"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,2,-2,0,0,0,0)
+    ),
+
+    enthalpy_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:enthalpy_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,2,-2,0,0,0,0)
+    ),
+
+    enthalpy_v_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:enthalpy_v"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,2,-2,0,0,0,0)
+    ),
+
+    S_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:S_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(0,0,0,0,0,0,0)
     ),
 
     alphaP_
@@ -187,6 +418,34 @@ Foam::hydroThermo::hydroThermo
         ),
         mesh,
         dimensionSet(1, -1, -1, 0, 0)
+    ),
+
+    mu_l_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:mu_l"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(1, -1, -1, 0, 0)
+    ),
+
+    mu_v_
+    (
+        IOobject
+        (
+            phasePropertyName("thermo:mu_v"),
+            mesh.time().timeName(),
+            mesh,
+            IOobject::NO_READ,
+            IOobject::NO_WRITE
+        ),
+        mesh,
+        dimensionSet(1, -1, -1, 0, 0)
     )
 {}
 
@@ -210,24 +469,109 @@ Foam::hydroThermo::~hydroThermo()
 
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::mass() const
+{
+    return mass_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::mass(const label patchi) const
+{
+    return mass_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::mass()
+{
+    return mass_;
+}
 
 Foam::tmp<Foam::volScalarField> Foam::hydroThermo::rho() const
 {
     return rho_;
 }
-
-
 Foam::tmp<Foam::scalarField> Foam::hydroThermo::rho(const label patchi) const
 {
     return rho_.boundaryField()[patchi];
 }
-
-
 Foam::volScalarField& Foam::hydroThermo::rho()
 {
     return rho_;
 }
 
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::rho_l() const
+{
+    return rho_l_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::rho_l(const label patchi) const
+{
+    return rho_l_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::rho_l()
+{
+    return rho_l_;
+}
+
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::rho_v() const
+{
+    return rho_v_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::rho_v(const label patchi) const
+{
+    return rho_v_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::rho_v()
+{
+    return rho_v_;
+}
+
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::enthalpy() const
+{
+    return enthalpy_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::enthalpy(const label patchi) const
+{
+    return enthalpy_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::enthalpy()
+{
+    return enthalpy_;
+}
+
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::enthalpy_l() const
+{
+    return enthalpy_l_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::enthalpy_l(const label patchi) const
+{
+    return enthalpy_l_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::enthalpy_l()
+{
+    return enthalpy_l_;
+}
+
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::enthalpy_v() const
+{
+    return enthalpy_v_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::enthalpy_v(const label patchi) const
+{
+    return enthalpy_v_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::enthalpy_v()
+{
+    return enthalpy_v_;
+}
+
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::S_l() const
+{
+    return S_l_;
+}
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::S_l(const label patchi) const
+{
+    return S_l_.boundaryField()[patchi];
+}
+Foam::volScalarField& Foam::hydroThermo::S_l()
+{
+    return S_l_;
+}
 
 void Foam::hydroThermo::correctRho(const Foam::volScalarField& deltaRho)
 {
@@ -285,5 +629,59 @@ Foam::tmp<Foam::scalarField> Foam::hydroThermo::mu(const label patchi) const
     return mu_.boundaryField()[patchi];
 }
 
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::mu_l() const
+{
+    return mu_l_;
+}
 
+
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::mu_l(const label patchi) const
+{
+    return mu_l_.boundaryField()[patchi];
+}
+
+Foam::tmp<Foam::volScalarField> Foam::hydroThermo::mu_v() const
+{
+    return mu_v_;
+}
+
+
+Foam::tmp<Foam::scalarField> Foam::hydroThermo::mu_v(const label patchi) const
+{
+    return mu_v_.boundaryField()[patchi];
+}
+
+Foam::dimensionedScalar Foam::hydroThermo::rho_rock() const
+{
+    return rho_rock_;
+}
+
+Foam::dimensionedScalar Foam::hydroThermo::cp_rock() const
+{
+    return cp_rock_;
+}
+
+Foam::dimensionedScalar Foam::hydroThermo::porosity() const
+{
+    return porosity_;
+}
+
+Foam::dimensionedScalar Foam::hydroThermo::kr() const
+{
+    return kr_;
+}
+
+// void Foam::hydroThermo::setInitialized_h_mass(bool flag)
+// {
+//     m_initialized_h_mass_ = flag;
+// }
+void Foam::hydroThermo::needInitialize()
+{
+    m_initialized_h_mass_ = false;
+}
+
+bool Foam::hydroThermo::getInitialized_h_mass()
+{
+    return m_initialized_h_mass_;
+}
 // ************************************************************************* //

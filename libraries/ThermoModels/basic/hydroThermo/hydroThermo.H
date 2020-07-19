@@ -55,10 +55,29 @@ class hydroThermo
 protected:
 
     // Protected data
+        // Flag: whether h and mass_ have been initialized
+        // they are initialzied in heHydroThermo.C->init(), but if the pressure is initialized as static solution
+        // the specific enthalpy and mass of fluid must be initialized again according to initial pressure and temperature,
+        // otherwise it will be failed in ThermalEquilibrium process
+        bool m_initialized_h_mass_;
+        //- Porous media properties
+        dimensionedScalar rho_rock_; //rock density
+        dimensionedScalar cp_rock_; //rock specific heat
+        dimensionedScalar porosity_; //porosity
+        dimensionedScalar kr_; //thermal conductivity of rock
 
         //- Density field [kg/m^3]
         //  Named 'hydroThermo' to avoid (potential) conflict with solver density
-        volScalarField rho_;
+        volScalarField mass_;    //advective mass [kg/m^3]
+        volScalarField rho_;    //bulk density [kg/m^3]
+        volScalarField rho_l_; //liquid density [kg/m^3]
+        volScalarField rho_v_; //vapour density [kg/m^3]
+
+        volScalarField enthalpy_;    //bulk specific enthalpy [J/kg]
+        volScalarField enthalpy_l_; //liquid specific enthalpy [J/kg]
+        volScalarField enthalpy_v_; //vapour specific enthalpy [J/kg]
+
+        volScalarField S_l_; //liquid saturation which is solved in ThermalEquilibrium function
 
         // Return thermal expansivity [1/T==1/K], alphaP=(drho/dT/rho) constant p, 
         // see Eqn. 5 of Hasenclever et al.(2014)(doi:10.1038/nature13174)
@@ -73,7 +92,8 @@ protected:
 
         //- Dynamic viscosity [kg/m/s]
         volScalarField mu_;
-
+        volScalarField mu_l_;
+        volScalarField mu_v_;
 
     // Protected Member Functions
 
@@ -131,15 +151,64 @@ public:
     // Member Functions
 
         // Fields derived from thermodynamic state variables
-
+            // init properties
+            // virtual tmp<volScalarField> init_properties() const;
+            
             //- Density [kg/m^3]
             virtual tmp<volScalarField> rho() const;
-
             //- Density for patch [kg/m^3]
             virtual tmp<scalarField> rho(const label patchi) const;
-
             //- Return non-const access to the local density field [kg/m^3]
             virtual volScalarField& rho();
+
+            //- Advective mass [kg/m^3]
+            virtual tmp<volScalarField> mass() const;
+            //- Density for patch [kg/m^3]
+            virtual tmp<scalarField> mass(const label patchi) const;
+            //- Return non-const access to the local density field [kg/m^3]
+            virtual volScalarField& mass();
+
+            //- Liquid density [kg/m^3]
+            virtual tmp<volScalarField> rho_l() const;
+            //- Liquid density for patch [kg/m^3]
+            virtual tmp<scalarField> rho_l(const label patchi) const;
+            //- Return non-const access to the local liquid density field [kg/m^3]
+            virtual volScalarField& rho_l();
+
+            //- Vapour density [kg/m^3]
+            virtual tmp<volScalarField> rho_v() const;
+            //- Vapour density for patch [kg/m^3]
+            virtual tmp<scalarField> rho_v(const label patchi) const;
+            //- Return non-const access to the local vapour density field [kg/m^3]
+            virtual volScalarField& rho_v();
+
+            //- Specific enthalpy [J/kg]
+            virtual tmp<volScalarField> enthalpy() const;
+            //- Specific enthalpy for patch [J/kg]
+            virtual tmp<scalarField> enthalpy(const label patchi) const;
+            //- Return non-const access to the local specific enthalpy field [J/kg]
+            virtual volScalarField& enthalpy();
+
+            //- Specific enthalpy [J/kg]
+            virtual tmp<volScalarField> enthalpy_l() const;
+            //- Specific enthalpy for patch [J/kg]
+            virtual tmp<scalarField> enthalpy_l(const label patchi) const;
+            //- Return non-const access to the local specific enthalpy field [J/kg]
+            virtual volScalarField& enthalpy_l();
+
+            //- Specific enthalpy [J/kg]
+            virtual tmp<volScalarField> S_l() const;
+            //- Specific enthalpy for patch [J/kg]
+            virtual tmp<scalarField> S_l(const label patchi) const;
+            //- Return non-const access to the local specific enthalpy field [J/kg]
+            virtual volScalarField& S_l();
+
+            //- Specific enthalpy [J/kg]
+            virtual tmp<volScalarField> enthalpy_v() const;
+            //- Specific enthalpy for patch [J/kg]
+            virtual tmp<scalarField> enthalpy_v(const label patchi) const;
+            //- Return non-const access to the local specific enthalpy field [J/kg]
+            virtual volScalarField& enthalpy_v();
 
             //- Add the given density correction to the density field.
             //  Used to update the density field following pressure solution
@@ -160,9 +229,21 @@ public:
 
             //- Dynamic viscosity of mixture [kg/m/s]
             virtual tmp<volScalarField> mu() const;
-
             //- Dynamic viscosity of mixture for patch [kg/m/s]
             virtual tmp<scalarField> mu(const label patchi) const;
+            virtual tmp<volScalarField> mu_l() const;
+            virtual tmp<scalarField> mu_l(const label patchi) const;
+            virtual tmp<volScalarField> mu_v() const;
+            virtual tmp<scalarField> mu_v(const label patchi) const;
+
+            //- Porous media properties
+            virtual dimensionedScalar rho_rock() const;
+            virtual dimensionedScalar cp_rock() const;
+            virtual dimensionedScalar porosity() const;
+            virtual dimensionedScalar kr() const;
+            // virtual void setInitialized_h_mass(bool flag);
+            virtual void needInitialize();
+            virtual bool getInitialized_h_mass();
 };
 
 

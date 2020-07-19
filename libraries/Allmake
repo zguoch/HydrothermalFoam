@@ -3,7 +3,7 @@ cd ${0%/*} || exit 1    # run from this directory
 set -x
 
 # cp freesteam library to $FOAM_USER_LIBBIN
-cp freesteam-2.1/lib* $FOAM_USER_LIBBIN
+cd freesteam-2.1 && scons INSTALL_PREFIX=$FOAM_USER_LIBBIN install && cp $FOAM_USER_LIBBIN/lib/libfreesteam.* $FOAM_USER_LIBBIN && cd ..
 
 # build customized boundary conditions 
 wmake BoundaryConditions

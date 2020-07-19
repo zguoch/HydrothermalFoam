@@ -9,12 +9,15 @@
 |   ├── hydroThermo
 |   |   ├── hydroThermo
 |   |   ├── htHydroThermo
+|   ├── heThermo
+|   |   ├── heHydroThermo.H
+|   |   ├── heHydroThermo.C
 |   ├── mixture
 |   |   ├── hydrothermalMixture.H
 |   |   ├── hydrothermalMixture.C
 |   └── energy
 |   |   ├── temperatureEnergy.H
-|   |   ├── temperatureEnergy.C
+|   |   ├── specificEnthalpy.H
 ├── EOSlib
 |   ├── freesteam
 ├── species
@@ -37,6 +40,9 @@ Because OpenFoam native thermo model doesn't have thermal expansivity and compre
 **Note that** `hydroThermo` is based on `rhoThermo`, `htHydroThermo` is based on `heRhoThermo`.
 
 **htHydrothermal.C** implements rho(), mu(), alphaP(), betaT() properties update functions.
+
+### heHydroThermo
+Modified from `$FOAM_SRC/thermophysicalModels/basic/heThermo/`, there is a `init()` function in `heHydroThermo.C`, I added a new line to initialize `rho_` which is necessary in `ThermoEquilibrium` function in `IAPWSEOS` class.
 
 ### mixture
 Because OpenFoam native mixture class, pureMixture, doesn't have right to modify member variables(e.g. SteamState S_, region_ind_) in `htHydrothermo.C`->`calculate()`. But this is important to optimize the properties calculation using `freesteam` or `EOS_H2ONaCl`.

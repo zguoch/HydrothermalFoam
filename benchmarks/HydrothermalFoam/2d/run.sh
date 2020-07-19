@@ -9,7 +9,7 @@ application=`getApplication`
 ./clean.sh
 gmsh gmsh/box.geo -3 -o gmsh/box.msh -format msh22
 gmshToFoam gmsh/box.msh
-python setEmptyPatch.py frontAndBack
-# runApplication setFields
+# 3. set empty patches
+changeDictionary
+
 runApplication $application
-# paraFoam

@@ -9,6 +9,4 @@ application=`getApplication`
 ./clean.sh
 gmsh gmsh/box.geo -3 -o gmsh/box.msh -format msh22
 gmshToFoam gmsh/box.msh
-# runApplication setFields
 runApplication $application
-# paraFoam

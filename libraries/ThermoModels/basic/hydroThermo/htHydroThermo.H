@@ -36,7 +36,7 @@ SourceFiles
 #define htHydroThermo_H
 
 #include "hydroThermo.H"
-#include "heThermo.H"
+#include "heHydroThermo.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -50,7 +50,7 @@ namespace Foam
 template<class BasicPsiThermo, class MixtureType>
 class htHydroThermo
 :
-    public heThermo<BasicPsiThermo, MixtureType>
+    public heHydroThermo<BasicPsiThermo, MixtureType>
 {
     // Private Member Functions
 

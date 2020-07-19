@@ -53,15 +53,20 @@ SourceFiles
 #define IAPWS97_PMIN 1e5 /* Pa */
 #define IAPWS97_PMAX 100e6 /* Pa */
 #define IAPWS97_TMIN 273.15 /* K */
-#define IAPWS97_TMAX 1073.15 /* K */
-
+#define IAPWS97_TMAX 1273.15 /* K */ //freesteam can work upto 1000 C
+// critical
 #define IAPWS97_TCRIT 647.096 /* K */
 #define IAPWS97_PCRIT 22.064e6 /* Pa */
 #define IAPWS97_RHOCRIT 322. /* kg/m³ */
-
+// triple
 #define IAPWS97_PTRIPLE 611.657 /* Pa */
 
 #define IAPWS97_R 461.526 /* J/kgK */
+
+#define REGION1_TMAX 623.15 /* K */
+// Ps_623 = _PSat_T(623.15)  # P Saturation at 623.15 K, boundary region 1-3
+#define Ps_623 = 16.5291642526
+
 
 //CL: 
 EXTERN double freesteam_p(SteamState S);
@@ -137,7 +142,10 @@ EXTERN double freesteam_region4_dpsatdT_T(double);
 namespace Foam
 {
     //check whether the p, T value out of the p, T range of freesteam library. Then set to bound value if out of range
-    void CheckSetLim_pT(scalar& p0, scalar& T0); 
+    bool CheckSetLim_pT(scalar& p0, scalar& T0, const scalar tol_T=5, const scalar tol_p=5e5); 
+    bool CheckLim_pT(const scalar p0, const scalar T0); 
+    bool CheckLim_p(const scalar p0); 
+    bool CheckLim_T(const scalar T0); 
     //CL: Functions to caluculate all fluid properties
     void calculateProperties_h
     (
@@ -248,7 +256,8 @@ namespace Foam
     scalar psiH_pT(scalar p,scalar T);
     scalar psiH_ph(scalar p,scalar h);
     scalar psiH(SteamState S);
-
+    // get critical pressure in two phase region
+    scalar region4_hsat_p(scalar p, scalar& h1, scalar& h2);
 }
 
 #endif //IAPWSIF97_C_

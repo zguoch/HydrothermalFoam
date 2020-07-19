@@ -9,4 +9,3 @@ application=`getApplication`
 ./clean.sh
 runApplication blockMesh
 runApplication $application
-# paraFoam

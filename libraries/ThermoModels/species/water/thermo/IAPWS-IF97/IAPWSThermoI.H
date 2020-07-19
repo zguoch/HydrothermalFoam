@@ -89,6 +89,7 @@ inline Foam::scalar Foam::IAPWSThermo<EquationOfState>::Cp
     const scalar T
 ) const
 {
+    // Info<<"IAPWSThermoI.H Cp"<<endl;
     return EquationOfState::Cp(p, T);
 }
 
@@ -99,6 +100,7 @@ inline Foam::scalar Foam::IAPWSThermo<EquationOfState>::Hs
     const scalar p, const scalar T
 ) const
 {
+    // Info<<"测试water的Hs函数"<<endl;
     return EquationOfState::H(p, T);
 }
 

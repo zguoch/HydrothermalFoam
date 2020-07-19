@@ -9230,7 +9230,7 @@
         <Domain name="bool" id="8049.DecomposePolyhedra.bool"/>
       </Property>
       <Property name="FileName" id="8049.FileName" number_of_elements="1">
-        <Element index="0" value="/Users/zguo/MyData/Research/3-CodeProject/hydrothermalfoam/cookbooks/3Dbox/3Dbox.foam"/>
+        <Element index="0" value="3Dbox.foam"/>
         <Domain name="files" id="8049.FileName.files"/>
       </Property>
       <Property name="LagrangianArrayInfo" id="8049.LagrangianArrayInfo"/>

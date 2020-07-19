@@ -9,3 +9,5 @@ and then the python script will extract T and P, and write to files named, e.g.,
 ```bash
 python extractT_p_2D.py dx10
 ```
+
+Note: you'd better use python 3

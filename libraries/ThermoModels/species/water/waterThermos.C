@@ -37,13 +37,14 @@ License
 #include "hydrothermalMixture.H" 
 
 // Head files for energy
-#include "sensibleEnthalpy.H"
+#include "specificEnthalpy.H"
 #include "temperatureEnergy.H"
 // --------------------------------------------------
 // Head files for equation of state
 #include "IAPWSEOS.H"
 
 // Head files for thermo
+// #include "thermo_hydrothermal.H"
 #include "thermo.H"
 #include "IAPWSThermo.H"
 
@@ -64,7 +65,7 @@ makeThermos
     htHydroThermo,
     hydrothermalMixture,
     IAPWSTransport,
-    sensibleEnthalpy,
+    specificEnthalpy,
     IAPWSThermo,
     IAPWSEOS,
     specie

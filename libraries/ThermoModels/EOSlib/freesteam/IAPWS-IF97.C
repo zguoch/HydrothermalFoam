@@ -30,27 +30,92 @@ License
 #include <iostream>
 #include <stdlib.h>
 
-void Foam::CheckSetLim_pT(scalar& p0, scalar& T0)
+bool Foam::CheckSetLim_pT(scalar& p0, scalar& T0, const scalar tol_T, const scalar tol_p)
 {
     if(p0>IAPWS97_PMAX)
     {
-        Info<<"Error: set out range pressure "<<p0<<" to IAPWS97_PMAX: "<<IAPWS97_PMAX<<endl;
-        p0=IAPWS97_PMAX;
+        // if(p0<(IAPWS97_PMAX+tol_p))
+        {
+            Info<<"Warning: set out range pressure "<<p0<<" to IAPWS97_PMAX: "<<IAPWS97_PMAX<<endl;
+            p0=IAPWS97_PMAX;
+        }
+        // else
+        // {
+        //     Info<<"\nError: pressure out of valid range:  "<<p0<<" ["<<IAPWS97_PMIN<<", "<<IAPWS97_PMAX<<"]"<<endl;
+        //     return false;
+        // }
     }else if(p0<IAPWS97_PMIN)
     {
-        Info<<"Error: set out range pressure "<<p0<<" to IAPWS97_PMIN: "<<IAPWS97_PMIN<<endl;
-        p0=IAPWS97_PMIN;
+        // if(p0>(IAPWS97_PMIN-tol_p))
+        {
+            Info<<"Warning: set out range pressure "<<p0<<" to IAPWS97_PMIN: "<<IAPWS97_PMIN<<endl;
+            p0=IAPWS97_PMIN;
+        }
+        // else
+        // {
+        //     Info<<"\nError: pressure out of valid range:  "<<p0<<" ["<<IAPWS97_PMIN<<", "<<IAPWS97_PMAX<<"]"<<endl;
+        //     return false;
+        // } 
     }
     if(T0>IAPWS97_TMAX)
     {
-        Info<<"Error: set out range temperature "<<T0<<" to IAPWS97_TMAX: "<<IAPWS97_TMAX<<endl;
-        T0=IAPWS97_TMAX;
+        // if(T0<(IAPWS97_TMAX+tol_T))
+        {
+            // Info<<"Warning: set out range temperature "<<T0<<" to IAPWS97_TMAX: "<<IAPWS97_TMAX<<endl;
+            T0=IAPWS97_TMAX;
+        }
+        // else
+        // {
+        //     Info<<"\nError: temperature out of valid range:  "<<T0<<" ["<<IAPWS97_TMIN<<", "<<IAPWS97_TMAX<<"]"<<endl;
+        //     return false;
+        // }
+        
     }else if(T0<IAPWS97_TMIN)
     {
-        Info<<"Error: set out range temperature "<<T0<<" to IAPWS97_TMIN: "<<IAPWS97_TMIN<<endl;
-        T0=IAPWS97_TMIN;
+        // if(T0>(IAPWS97_TMIN-tol_T))
+        {
+            Info<<"Warning: set out range temperature "<<T0<<" to IAPWS97_TMIN: "<<IAPWS97_TMIN<<endl;
+            T0=IAPWS97_TMIN;
+        }
+        // else
+        // {
+        //     Info<<"\nError: temperature out of valid range:  "<<T0<<" ["<<IAPWS97_TMIN<<", "<<IAPWS97_TMAX<<"]"<<endl;
+        //     return false;
+        // }
     }
+    return true;
 }
+bool Foam::CheckLim_p(const scalar p0)
+{
+    if(p0>IAPWS97_PMAX)
+    {
+        Info<<"\nError: pressure out of valid range:  "<<p0<<" ["<<IAPWS97_PMIN<<", "<<IAPWS97_PMAX<<"]"<<endl;
+        return false;
+    }else if(p0<IAPWS97_PMIN)
+    {
+        Info<<"\nError: pressure out of valid range:  "<<p0<<" ["<<IAPWS97_PMIN<<", "<<IAPWS97_PMAX<<"]"<<endl;
+        return false;
+    }
+    return true;
+}
+bool Foam::CheckLim_T(const scalar T0)
+{
+    if(T0>IAPWS97_TMAX)
+    {
+        Info<<"\nError: temperature out of valid range:  "<<T0<<" ["<<IAPWS97_TMIN<<", "<<IAPWS97_TMAX<<"]"<<endl;
+        return false;
+    }else if(T0<IAPWS97_TMIN)
+    {
+        Info<<"\nError: temperature out of valid range:  "<<T0<<" ["<<IAPWS97_TMIN<<", "<<IAPWS97_TMAX<<"]"<<endl;
+        return false;
+    }
+    return true;
+}
+bool Foam::CheckLim_pT(const scalar p0, const scalar T0)
+{
+    return Foam::CheckLim_p(p0) && Foam::CheckLim_T(T0);
+}
+
 //CL: calculated all (minimal) needed properties for a given pressure and enthalpy
 void Foam::calculateProperties_ph
 (
@@ -580,6 +645,15 @@ Foam::scalar Foam::tc_pT(scalar p, scalar T)
 {
     return freesteam_k(freesteam_set_pT(p,T));
 }
+
+Foam::scalar Foam::region4_hsat_p(scalar p, scalar& h1, scalar& h2)
+{
+    double T = freesteam_region4_Tsat_p(p);
+    h1=freesteam_region1_h_pT(p, T);
+    h2=freesteam_region2_h_pT(p,T);
+    return 0;
+}
+
 
 //CL: psiH=(drho/dp)_h=const
 Foam::scalar Foam::psiH_pT(scalar p,scalar T)

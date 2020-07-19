@@ -102,7 +102,10 @@ inline Foam::scalar Foam::hydrothermalConstThermo<EquationOfState>::Hs
     const scalar p, const scalar T
 ) const
 {
-    return Cp_*T + EquationOfState::H(p, T);
+    // Info<<"测试simple的Hs函数"<<endl;
+    // return Cp_*T + EquationOfState::H(p, T);
+    // Return specific enthalpy
+    return EquationOfState::H(p, T);
 }
 
 

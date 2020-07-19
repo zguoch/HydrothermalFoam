@@ -6,13 +6,13 @@ cd ${0%/*} || exit 1    # Run from this directory
 
 application=`getApplication`
 
-. clean.sh
+./clean.sh
 
 # generate mesh using gmsh
 gmsh gmsh/box.geo -3 -o gmsh/box.msh -format msh22
 # convert gmsh to OpenFOAM format
 gmshToFoam gmsh/box.msh
 # set empty patch for 2D case
-python setEmptyPatch.py frontAndBack
+changeDictionary
 # run solver
 runApplication $application

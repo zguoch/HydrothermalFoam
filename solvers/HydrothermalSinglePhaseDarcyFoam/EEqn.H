@@ -35,6 +35,7 @@ if (thermo.he().name()=="T")
     );
 
     TEqn.solve();
+    // T.correctBoundaryConditions();
 }else
 {
     FatalErrorInFunction

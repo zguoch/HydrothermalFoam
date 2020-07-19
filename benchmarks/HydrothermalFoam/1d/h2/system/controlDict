@@ -49,8 +49,7 @@ timePrecision 14;
 runTimeModifiable true;
 
 libs 
-( 
-    "libfreesteam.so" 
+(
     "libHydrothermalBoundaryConditions.so"
     "libHydroThermoPhysicalModels.so"
 );

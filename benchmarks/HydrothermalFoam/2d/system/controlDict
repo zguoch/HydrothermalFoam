@@ -50,61 +50,6 @@ runTimeModifiable true;
 
 libs 
 ( 
-    "libfreesteam.so" 
     "libHydrothermalBoundaryConditions.so"
     "libHydroThermoPhysicalModels.so"
 );
-
-functions
-{
-    probes
-    {
-        type        probes;
-        libs  ("libsampling.so");
-        enabled         true;
-        writeControl       timeStep;
-        writeInterval      1;
-
-        fields
-        (
-            T
-        );
-
-        probeLocations
-        (
-            (0 -2500 0)
-            (0 -2000 0)
-            (0 -500 0)
-            (-500 -1500 0)
-        );
-    }
-
-    cuttingPlane
-    {
-        type            surfaces;
-        libs            ("libsampling.so");
-
-        writeControl    writeTime;
-
-        surfaceFormat   vtk;
-        fields          ( p T );
-
-        interpolationScheme cellPoint;
-
-        surfaces
-        (
-            zNormal
-            {
-                type            cuttingPlane;
-                planeType       pointAndNormal;
-                pointAndNormalDict
-                {
-                    point   (0 0 0);
-                    normal  (0 0 1);
-                }
-                interpolate     true;
-            }
-        );
-    }
-
-}

@@ -35,8 +35,18 @@ Foam::IAPWSEOS<Specie>::IAPWSEOS
     const dictionary& dict
 )
 :
-    Specie(dict)
-{}
+    Specie(dict),
+    rho_rock_(dict.subDict("porousMedia").lookup("rho_rock")),
+    cp_rock_(dict.subDict("porousMedia").lookup("cp_rock")),
+    porosity_(dict.subDict("porousMedia").lookup("porosity")),
+    kr_(dict.subDict("porousMedia").lookup("kr"))
+{
+    rhoCp_r=rho_rock_.value() * cp_rock_.value();
+    m_porosity=porosity_.value();
+    porosityRhoCp_r=rhoCp_r * (1-m_porosity);
+    m_rho_rock=rho_rock_.value();
+    m_cp_rock=cp_rock_.value();
+}
 
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
@@ -48,7 +58,12 @@ void Foam::IAPWSEOS<Specie>::write(Ostream& os) const
     os  << token::BEGIN_BLOCK << incrIndent << nl;
 
     Specie::write(os);
-
+    dictionary dict("porousMedia");
+    dict.add("rho_rock", rho_rock_);
+    dict.add("cp_rock", cp_rock_);
+    dict.add("porosity", porosity_);
+    dict.add("kr", kr_);
+    
     os  << indent << "IAPWS-IF97 EOS";
 
     os  << decrIndent << token::END_BLOCK << nl;

@@ -12,7 +12,7 @@ gmsh gmsh/mesh.geo -3 -o gmsh/mesh.msh -format msh22
 # 5. convert gmsh to OpenFOAM format
 gmshToFoam gmsh/mesh.msh
 # 6. set empty pathces for 2D case
-python setEmptyPatch.py frontAndBack
+changeDictionary
 # 7. set fields
 runApplication setFields
 

@@ -36,7 +36,7 @@ SourceFiles
 
 #ifndef IAPWSThermo_H
 #define IAPWSThermo_H
-
+#include "IAPWS-IF97.H"
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 namespace Foam
@@ -97,6 +97,7 @@ class IAPWSThermo
 
 public:
 
+        typedef SteamState eosType;
     // Constructors
 
         //- Construct from dictionary

@@ -6,7 +6,7 @@ cd ${0%/*} || exit 1    # Run from this directory
 
 application=`getApplication`
 
-. clean.sh
+./clean.sh
 
 # generate mesh using gmsh
 gmsh gmsh/box.geo -3 -o gmsh/box.msh -format msh22

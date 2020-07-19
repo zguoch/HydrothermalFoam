@@ -6,7 +6,7 @@ cd ${0%/*} || exit 1    # Run from this directory
 
 application=`getApplication`
 
-. clean.sh
+./clean.sh
 
 runApplication blockMesh
 runApplication $application

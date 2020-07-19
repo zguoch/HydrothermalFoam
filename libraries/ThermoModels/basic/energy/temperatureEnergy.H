@@ -77,7 +77,11 @@ public:
                 const scalar T
             ) const
             {
-                return thermo.Cp(p, T);
+                FatalErrorInFunction
+                << "temperatureEnergy.H: Cpv function, not implemented" 
+                << abort(FatalError);
+                return 0;
+                // return thermo.Cp(p, T);
             }
 
             //- Cp/Cp []
@@ -99,6 +103,7 @@ public:
                 const scalar T
             ) const
             {
+                // Info<<"测试temperatureEnergy的HE函数"<<endl;
                 return thermo.Hs(p, T);
             }
 

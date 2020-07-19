@@ -24,45 +24,53 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "htHydroThermo.H"
-
+#include "IAPWS-IF97.H"
 // * * * * * * * * * * * * * Private Member Functions  * * * * * * * * * * * //
-
+//TODO: optimize EOS calculation, set freesteam or seawater state (p,T) in the calculate function directly
 template<class BasicPsiThermo, class MixtureType>
 void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
 {
-    const scalarField& hCells = this->he();
+    scalarField& hCells = this->he();
     const scalarField& pCells = this->p_;
+    // ==============porous media properties====================
+    const typename MixtureType::thermoType& mixture_tmp = 
+                    this->cellMixture(0);
+    this->rho_rock_=mixture_tmp.rho_rock();
+    this->cp_rock_=mixture_tmp.cp_rock();
+    this->porosity_=mixture_tmp.porosity();
+    this->kr_=mixture_tmp.kr();  //thermal conductivity of rock
+    // =========================================================
 
     scalarField& TCells = this->T_.primitiveFieldRef();
     // scalarField& psiCells = this->psi_.primitiveFieldRef();
+    const scalarField massCells = this->mass_;
     scalarField& rhoCells = this->rho_.primitiveFieldRef();
+    scalarField& rho_lCells = this->rho_l_.primitiveFieldRef();
+    scalarField& rho_vCells = this->rho_v_.primitiveFieldRef();
+    scalarField& enthalpyCells = this->enthalpy_.primitiveFieldRef();
+    scalarField& enthalpy_lCells = this->enthalpy_l_.primitiveFieldRef();
+    scalarField& enthalpy_vCells = this->enthalpy_v_.primitiveFieldRef();
+    scalarField& S_lCells = this->S_l_.primitiveFieldRef();
     scalarField& alphaPCells = this->alphaP_.primitiveFieldRef();
     scalarField& betaTCells = this->betaT_.primitiveFieldRef();
     scalarField& muCells = this->mu_.primitiveFieldRef();
-    // scalarField& alphaCells = this->alpha_.primitiveFieldRef();
+    scalarField& mu_lCells = this->mu_l_.primitiveFieldRef();
+    scalarField& mu_vCells = this->mu_v_.primitiveFieldRef();
+
     if(this->he().name()=="T")//Energy equation in terms of temperature, don't need to calculate T here
     {
         forAll(TCells, celli)
         {
             const typename MixtureType::thermoType& mixture_ =
                 this->cellMixture(celli);
-            // auto& mixture_ = this->cellMixtureModifiable(celli);//using the new member function of the new defined mixture (hydrothermalMixture) class
 
-            // TCells[celli] = mixture_.THE
-            // (
-            //     hCells[celli],
-            //     pCells[celli],
-            //     TCells[celli]
-            // );
-
-            // mixture_.setState_pT(pCells[celli], TCells[celli]);//accroding to p and T, set state firstly
-            // psiCells[celli] = mixture_.psi(pCells[celli], TCells[celli]);
-            rhoCells[celli] = mixture_.rho(pCells[celli], TCells[celli]);
-            alphaPCells[celli] = mixture_.alphaP(pCells[celli], TCells[celli]);
-            betaTCells[celli] = mixture_.betaT(pCells[celli], TCells[celli]);
-
-            muCells[celli] = mixture_.mu(pCells[celli], TCells[celli]);
-            // alphaCells[celli] = mixture_.alphah(pCells[celli], TCells[celli]);
+            // In order to be compatible with saltwater EOS or others, here use auto type, it could be SteamState, swEOS, ...
+            // TODO: using typename later, because auto would not be too safe.
+            auto S = mixture_.get_State_pT(pCells[celli], TCells[celli]);
+            rhoCells[celli] = mixture_.rho(S);
+            alphaPCells[celli] = mixture_.alphaP(S);
+            betaTCells[celli] = mixture_.betaT(S);
+            muCells[celli] = mixture_.mu(S);
         }
     }else
     {
@@ -70,35 +78,59 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
         {
             const typename MixtureType::thermoType& mixture_ =
                 this->cellMixture(celli);
-
-            TCells[celli] = mixture_.THE
+            TCells[celli] = mixture_.ThermoEquilibrium
             (
                 hCells[celli],
+                S_lCells[celli],
                 pCells[celli],
-                TCells[celli]
+                TCells[celli],
+                massCells[celli]
             );
+            // auto S = mixture_.get_State_pT(pCells[celli], TCells[celli]);
+            auto S = mixture_.get_State_ph(pCells[celli], hCells[celli]);
+            rhoCells[celli] = mixture_.rho(S);
+            rho_lCells[celli] = mixture_.rho_l(S);
+            rho_vCells[celli] = mixture_.rho_v(S);
+            enthalpyCells[celli] = mixture_.enthalpy(S);
+            enthalpy_lCells[celli] = mixture_.enthalpy_l(S);
+            enthalpy_vCells[celli] = mixture_.enthalpy_v(S);
+            alphaPCells[celli] = mixture_.alphaP(S);
+            betaTCells[celli] = mixture_.betaT(S);
 
-            // psiCells[celli] = mixture_.psi(pCells[celli], TCells[celli]);
-            rhoCells[celli] = mixture_.rho(pCells[celli], TCells[celli]);
-            alphaPCells[celli] = mixture_.alphaP(pCells[celli], TCells[celli]);
-            betaTCells[celli] = mixture_.betaT(pCells[celli], TCells[celli]);
-
-            muCells[celli] = mixture_.mu(pCells[celli], TCells[celli]);
-            // alphaCells[celli] = mixture_.alphah(pCells[celli], TCells[celli]);
+            muCells[celli] = mixture_.mu(S);
+            mu_lCells[celli] = mixture_.mu_l(S);
+            mu_vCells[celli] = mixture_.mu_v(S);
+            // Info<<"p: "<<pCells[celli]<<" T: "<<TCells[celli]<<" h: "<<hCells[celli]
+            //     <<"\n\tS_l: "<<S_lCells[celli]<<" rho_l: "<<rho_lCells[celli]<<" rho_v: "<<rho_vCells[celli]<<endl;
         }
     }
-    
     volScalarField::Boundary& pBf =
         this->p_.boundaryFieldRef();
 
     volScalarField::Boundary& TBf =
         this->T_.boundaryFieldRef();
 
-    // volScalarField::Boundary& psiBf =
-    //     this->psi_.boundaryFieldRef();
+    volScalarField::Boundary& massBf =
+        this->mass_.boundaryFieldRef();
 
     volScalarField::Boundary& rhoBf =
         this->rho_.boundaryFieldRef();
+
+    volScalarField::Boundary& rho_lBf =
+        this->rho_l_.boundaryFieldRef();
+    volScalarField::Boundary& rho_vBf =
+        this->rho_v_.boundaryFieldRef();
+
+    volScalarField::Boundary& enthalpyBf =
+        this->enthalpy_.boundaryFieldRef();
+
+    volScalarField::Boundary& enthalpy_lBf =
+        this->enthalpy_l_.boundaryFieldRef();
+    volScalarField::Boundary& enthalpy_vBf =
+        this->enthalpy_v_.boundaryFieldRef();
+
+    volScalarField::Boundary& S_lBf =
+        this->S_l_.boundaryFieldRef();
     
     volScalarField::Boundary& alphaPBf =
         this->alphaP_.boundaryFieldRef();
@@ -112,8 +144,11 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
     volScalarField::Boundary& muBf =
         this->mu_.boundaryFieldRef();
 
-    // volScalarField::Boundary& alphaBf =
-    //     this->alpha_.boundaryFieldRef();
+    volScalarField::Boundary& mu_lBf =
+        this->mu_l_.boundaryFieldRef();
+
+    volScalarField::Boundary& mu_vBf =
+        this->mu_v_.boundaryFieldRef();
 
     if(this->he().name()=="T")
     {
@@ -121,47 +156,19 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
         {
             fvPatchScalarField& pp = pBf[patchi];
             fvPatchScalarField& pT = TBf[patchi];
-            // fvPatchScalarField& ppsi = psiBf[patchi];
             fvPatchScalarField& prho = rhoBf[patchi];
             fvPatchScalarField& palphaP = alphaPBf[patchi];
             fvPatchScalarField& pbetaT = betaTBf[patchi];
-            fvPatchScalarField& phe = heBf[patchi];
             fvPatchScalarField& pmu = muBf[patchi];
-            // fvPatchScalarField& palpha = alphaBf[patchi];
-
-            if (pT.fixesValue())
+            forAll(pT, facei)
             {
-                forAll(pT, facei)
-                {
-                    const typename MixtureType::thermoType& mixture_ =
-                        this->patchFaceMixture(patchi, facei);
-
-                    phe[facei] = mixture_.HE(pp[facei], pT[facei]);
-
-                    // ppsi[facei] = mixture_.psi(pp[facei], pT[facei]);
-                    prho[facei] = mixture_.rho(pp[facei], pT[facei]);
-                    palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
-                    pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
-                    pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
-                    // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
-                }
-            }
-            else
-            {
-                forAll(pT, facei)
-                {
-                    const typename MixtureType::thermoType& mixture_ =
-                        this->patchFaceMixture(patchi, facei);
-
-                    // pT[facei] = mixture_.THE(phe[facei], pp[facei], pT[facei]);
-
-                    // ppsi[facei] = mixture_.psi(pp[facei], pT[facei]);
-                    prho[facei] = mixture_.rho(pp[facei], pT[facei]);
-                    palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
-                    pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
-                    pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
-                    // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
-                }
+                const typename MixtureType::thermoType& mixture_ =
+                    this->patchFaceMixture(patchi, facei);
+                auto S=mixture_.get_State_pT(pp[facei], pT[facei]);
+                prho[facei] = mixture_.rho(S);
+                palphaP[facei] = mixture_.alphaP(S);
+                pbetaT[facei] = mixture_.betaT(S);
+                pmu[facei] = mixture_.mu(S);
             }
         }
     }else
@@ -170,12 +177,20 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
         {
             fvPatchScalarField& pp = pBf[patchi];
             fvPatchScalarField& pT = TBf[patchi];
-            // fvPatchScalarField& ppsi = psiBf[patchi];
+            fvPatchScalarField& pmass = massBf[patchi];
             fvPatchScalarField& prho = rhoBf[patchi];
+            fvPatchScalarField& prho_l = rho_lBf[patchi];
+            fvPatchScalarField& prho_v = rho_vBf[patchi];
+            fvPatchScalarField& penthalpy = enthalpyBf[patchi];
+            fvPatchScalarField& penthalpy_l = enthalpy_lBf[patchi];
+            fvPatchScalarField& penthalpy_v = enthalpy_vBf[patchi];
+            fvPatchScalarField& pS_l = S_lBf[patchi];
             fvPatchScalarField& palphaP = alphaPBf[patchi];
             fvPatchScalarField& pbetaT = betaTBf[patchi];
             fvPatchScalarField& phe = heBf[patchi];
             fvPatchScalarField& pmu = muBf[patchi];
+            fvPatchScalarField& pmu_l = mu_lBf[patchi];
+            fvPatchScalarField& pmu_v = mu_vBf[patchi];
             // fvPatchScalarField& palpha = alphaBf[patchi];
 
             if (pT.fixesValue())
@@ -185,14 +200,35 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                     const typename MixtureType::thermoType& mixture_ =
                         this->patchFaceMixture(patchi, facei);
 
-                    phe[facei] = mixture_.HE(pp[facei], pT[facei]);
+                    // phe[facei] = mixture_.HE(pp[facei], pT[facei]); //TODO: don't need to update
 
-                    // ppsi[facei] = mixture_.psi(pp[facei], pT[facei]);
-                    prho[facei] = mixture_.rho(pp[facei], pT[facei]);
-                    palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
-                    pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
-                    pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
-                    // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
+                    // auto S=mixture_.get_State_pT(pp[facei], pT[facei]);
+                    auto S = mixture_.get_State_ph(pp[facei], phe[facei]);
+
+                    prho[facei] = mixture_.rho(S);
+                    prho_l[facei] = mixture_.rho_l(S);
+                    prho_v[facei] = mixture_.rho_v(S);
+                    penthalpy[facei] = mixture_.enthalpy(S);
+                    penthalpy_l[facei] = mixture_.enthalpy_l(S);
+                    penthalpy_v[facei] = mixture_.enthalpy_v(S);
+                    palphaP[facei] = mixture_.alphaP(S);
+                    pbetaT[facei] = mixture_.betaT(S);
+                    pmu[facei] = mixture_.mu(S);
+                    pmu_l[facei] = mixture_.mu_l(S);
+                    pmu_v[facei] = mixture_.mu_v(S);
+                    // liquid saturation
+                    if(S.region==4)
+                    {
+                        // pS_l[facei] = 1; //TODO: fixed later
+                        pS_l[facei] = prho_v[facei]*(penthalpy_v[facei] - penthalpy[facei])/( penthalpy[facei]*(prho_l[facei]-prho_v[facei]) - (penthalpy_l[facei]*prho_l[facei]-penthalpy_v[facei]*prho_v[facei]) );
+                    }else if(S.region==2)
+                    {
+                        pS_l[facei] = 0; //TODO: fixed later
+                    }
+                    else
+                    {
+                        pS_l[facei] = 1; //TODO: fixed later
+                    }
                 }
             }
             else
@@ -202,14 +238,43 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                     const typename MixtureType::thermoType& mixture_ =
                         this->patchFaceMixture(patchi, facei);
 
-                    pT[facei] = mixture_.THE(phe[facei], pp[facei], pT[facei]);
+                    // TODO: need to fix, call ThermalEquilibrium function
+                    // pT[facei] = mixture_.THE(phe[facei], pp[facei], pT[facei]);
+                    pT[facei] = mixture_.ThermoEquilibrium
+                    (
+                        phe[facei],
+                        pS_l[facei],
+                        pp[facei],
+                        pT[facei],
+                        pmass[facei]
+                    );
+                    auto S = mixture_.get_State_ph(pp[facei], phe[facei]);
+                    // auto S=mixture_.get_State_pT(pp[facei], pT[facei]);
 
-                    // ppsi[facei] = mixture_.psi(pp[facei], pT[facei]);
-                    prho[facei] = mixture_.rho(pp[facei], pT[facei]);
-                    palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
-                    pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
-                    pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
-                    // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
+                    prho[facei] = mixture_.rho(S);
+                    prho_l[facei] = mixture_.rho_l(S);
+                    prho_v[facei] = mixture_.rho_v(S);
+                    penthalpy[facei] = mixture_.enthalpy(S);
+                    penthalpy_l[facei] = mixture_.enthalpy_l(S);
+                    penthalpy_v[facei] = mixture_.enthalpy_v(S);
+                    palphaP[facei] = mixture_.alphaP(S);
+                    pbetaT[facei] = mixture_.betaT(S);
+                    pmu[facei] = mixture_.mu(S);
+                    pmu_l[facei] = mixture_.mu_l(S);
+                    pmu_v[facei] = mixture_.mu_v(S);
+                    // liquid saturation
+                    if(S.region==4)
+                    {
+                        // pS_l[facei] = 1; //TODO: fixed later
+                        pS_l[facei] = prho_v[facei]*(penthalpy_v[facei] - penthalpy[facei])/( penthalpy[facei]*(prho_l[facei]-prho_v[facei]) - (penthalpy_l[facei]*prho_l[facei]-penthalpy_v[facei]*prho_v[facei]) );
+                    }else if(S.region==2)
+                    {
+                        pS_l[facei] = 0; //TODO: fixed later
+                    }
+                    else
+                    {
+                        pS_l[facei] = 1; //TODO: fixed later
+                    }
                 }
             }
         }
@@ -226,7 +291,7 @@ Foam::htHydroThermo<BasicPsiThermo, MixtureType>::htHydroThermo
     const word& phaseName
 )
 :
-    heThermo<BasicPsiThermo, MixtureType>(mesh, phaseName)
+    heHydroThermo<BasicPsiThermo, MixtureType>(mesh, phaseName)
 {
     calculate();
 }
@@ -247,6 +312,27 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::correct()
     if (debug)
     {
         InfoInFunction << endl;
+    }
+    // check whether the h_ and mass_ need initialization before calling calculate() function
+    const bool initialized_h_mass = this->getInitialized_h_mass();
+    if(!initialized_h_mass)
+    {
+        const scalarField& pCells = this->p_;
+        const scalarField& TCells = this->T_.primitiveFieldRef();
+        scalarField& heCells = this->he();
+        scalarField& massCells = this->mass_.primitiveFieldRef();
+        // because the boundary conditions have been already initialized in heHydroThermo.C->init(),
+        // here only update internal values
+        forAll(pCells, celli)
+        {
+            const typename MixtureType::thermoType& mixture_ = this->cellMixture(celli);
+            auto S = mixture_.get_State_pT(pCells[celli], TCells[celli]);
+
+            heCells[celli] = mixture_.enthalpy(S);
+            massCells[celli] = mixture_.rho(S);
+        }
+        this->m_initialized_h_mass_ = true; //set flat to true after initializing
+        Info<<"The specific enthalpy and mass of fluid have been updated according to initial T and p"<<endl;
     }
 
     calculate();
