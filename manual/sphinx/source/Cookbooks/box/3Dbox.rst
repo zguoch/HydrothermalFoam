@@ -80,7 +80,7 @@ We just to make the following three changes to make a 3D box model,
 
         The screenshot of mesh of 3D box model.
     
-    .. figure:: /_figures/model_3Dbox.pdf
+    .. figure:: /_figures/model_3Dbox.jpg
         :align: center
         :name: fig:3Dbox:bcT
 

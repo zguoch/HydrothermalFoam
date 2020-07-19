@@ -19,7 +19,7 @@ This can be reached using :code:`function` sub-dictionary in :code:`controlDict`
 .. literalinclude:: /../../../cookbooks/timeDependentPerm/system/controlDict
    :language: bash
    :linenos:
-   :lines: 37-73
+   :lines: 37-
    :emphasize-lines: 14, 16, 26, 28
    :caption: Change permeability at run time: :code:`controlDict`.
    :name: lst:timeDependentPerm:controlDict

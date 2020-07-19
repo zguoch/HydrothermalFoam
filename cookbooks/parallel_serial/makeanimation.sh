@@ -1,0 +1,1 @@
+python animation_serial_par.py fixedGradient_T/2d --coord2km --model "Serial_Parallel_2DBox"  --textColor k --w_offset_cm 1.5 -a -s

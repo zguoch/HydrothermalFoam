@@ -382,28 +382,7 @@ In addition, there is also a :code:`codedMixed` BC available for dynamic compile
 Properties 
 ================
 
-The parameters in the governing equations can be classified as transport and thermophysical properties.
-
-.. _sec:transportProperties:
-
-Transport properties
---------------------------
-
-The transport properties in |foam| are :code:`porosity`, thermal conductivity :code:`kr` of rock, 
-specific heat capacity :code:`cp_rock` of rock, 
-density :code:`rho_rock` of rock.
-All the transport properties are stored in :code:`constant/transportProperties` file, see :numref:`lst:transportProperties` for example.
-
-.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/constant/transportProperties
-   :language: bash
-   :emphasize-lines: 10-
-   :linenos:
-   :lines: 8-
-   :caption: Example of transport properties.
-   :name: lst:transportProperties
-
-.. note::
-    The head (line 1-8 in :numref:`lst:transportProperties`) of the transportProperties file always keep the same, users just need to modify the transport properties (line 10-13 in :numref:`lst:transportProperties`) for a specific hydrothermal system.
+The parameters in the governing equations can be classified as properties of porous medium and fluid, respectively.
 
 .. _sec:thermophysicalProperties:
 
@@ -431,3 +410,25 @@ the usage of water :code:`htHydroThermo` is shown in :numref:`lst:thermophysical
 .. warning::
     The temperature and pressure limitation of :code:`htHydroThermo` are :math:`[273.15, 1073.15]\ K` and :math:`[10^5, 10^8]\ Pa`, respectively. 
     Please make sure the temperature and pressure field value are in the valid range. 
+
+
+.. _sec:transportProperties:
+
+Porous medium properties
+--------------------------
+
+The properties of porous media in |foam| are :code:`porosity`, thermal conductivity :code:`kr` of rock, 
+specific heat capacity :code:`cp_rock` of rock, 
+density :code:`rho_rock` of rock.
+All the porous media properties are stored in sub-dictionary named :code:`porousMedia` in :code:`constant/thermophysicalProperties` file, see :numref:`lst:transportProperties` for example.
+
+.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/constant/thermophysicalProperties
+   :language: bash
+   :emphasize-lines: 27-33
+   :linenos:
+   :lines: 8-
+   :caption: Example of transport properties.
+   :name: lst:transportProperties
+
+.. note::
+    This is the new changes in `v1.0.1 <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/f5419df319d6a9b7da5872841635e58f259a3394>`_ in contrast with `v1.0.0 <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/70d2d2ce51281e1fc09b4638b8ddbf1362ce2b32>`_ which is the first version submitted to Geoscientific Model Development.
