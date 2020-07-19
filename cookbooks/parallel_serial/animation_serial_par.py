@@ -66,7 +66,7 @@ def plot_animation(caseDir, indTime_PDF=-1, levels=60,coord2km=True, fieldName='
     name_fmt=lambda  name : name + '_zNormal.vtk'
     # read data
     triangles,T=pc.Read_VTK_POLYDATA(datapath,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
-    triangles,T_par=pc.Read_VTK_POLYDATA(datapath_par,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
+    triangles_par,T_par=pc.Read_VTK_POLYDATA(datapath_par,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
     # plot
     figsize=scifig.figsize_cm(figwidth,x=triangles.x,y=triangles.y,w_offset_cm=w_offset_cm)
     # fig=plt.figure(figsize=figsize)
@@ -76,7 +76,7 @@ def plot_animation(caseDir, indTime_PDF=-1, levels=60,coord2km=True, fieldName='
     fig,axs=plt.subplots(rows,cols,sharex=True,sharey=False,gridspec_kw={"width_ratios":[1],"height_ratios":[1,1]},
                             figsize=(figsize[0],figsize[1]*2))
     ax_field, ax_cb, CSf, cb,vmin,vmax=pc.plotField(axs[0],triangles, T,figwidth=figwidth, w_offset_cm=w_offset_cm)
-    ax_field_par, ax_cb_par, CSf_par, cb_par,vmin_par,vmax_par=pc.plotField(axs[1],triangles, T_par,figwidth=figwidth, w_offset_cm=w_offset_cm)
+    ax_field_par, ax_cb_par, CSf_par, cb_par,vmin_par,vmax_par=pc.plotField(axs[1],triangles_par, T_par,figwidth=figwidth, w_offset_cm=w_offset_cm)
     fig=plt.gcf()
     # ax_field.xaxis.set_major_locator(MultipleLocator(200))
     # ax_field.xaxis.set_minor_locator(MultipleLocator(20))
@@ -101,10 +101,10 @@ def plot_animation(caseDir, indTime_PDF=-1, levels=60,coord2km=True, fieldName='
     datapath_par=postProcessDataPath_par+str(times[indTime_PDF])
     # filename=datapath+'/'
     triangles,T=pc.Read_VTK_POLYDATA(datapath,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
-    triangles,T_par=pc.Read_VTK_POLYDATA(datapath_par,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
+    triangles_par,T_par=pc.Read_VTK_POLYDATA(datapath_par,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
     # p=[ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)]
     p=[ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
-    p_par=[ax_field_par.tripcolor(triangles,T_par,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
+    p_par=[ax_field_par.tripcolor(triangles_par,T_par,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)]
     text=[ax_field.text(0.02,0.98,str('%.1f years    %s' % (times[indTime_PDF]/86400/365, 'Serial computing')),color=color_label,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)]
     text_par=[ax_field_par.text(0.02,0.98,str('%.1f years    %s' % (times[indTime_PDF]/86400/365, 'Parallel computing')),color=color_label,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field_par.transAxes)]
     # progressbar
@@ -120,10 +120,10 @@ def plot_animation(caseDir, indTime_PDF=-1, levels=60,coord2km=True, fieldName='
         datapath_par=postProcessDataPath_par+str(time)
         # filename=datapath+'/'
         triangles,T=pc.Read_VTK_POLYDATA(datapath,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
-        triangles,T_par=pc.Read_VTK_POLYDATA(datapath_par,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
+        triangles_par,T_par=pc.Read_VTK_POLYDATA(datapath_par,fieldName,name_fmt=name_fmt,coord2km=coord2km,depthPositive=True)
         # p[0]=ax_field.tricontourf(triangles,T,levels=levels,cmap=cmap,vmin=vmin,vmax=vmax)
         p[0]=ax_field.tripcolor(triangles,T,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
-        p_par[0]=ax_field_par.tripcolor(triangles,T_par,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
+        p_par[0]=ax_field_par.tripcolor(triangles_par,T_par,shading='gouraud',cmap=cmap,vmin=vmin,vmax=vmax)
         text[0]=ax_field.text(0.02,0.98,str('%.1f years    %s' % (time/86400/365, 'Serial computing')),color=color_label,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field.transAxes)
         text_par[0]=ax_field_par.text(0.02,0.98,str('%.1f years    %s' % (time/86400/365, "Parallel computing")),color=color_label,fontsize=14,fontweight='bold',ha='left',va='top',transform=ax_field_par.transAxes)
         if(time==times[-1]):
