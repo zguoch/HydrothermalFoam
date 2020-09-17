@@ -1,3 +1,6 @@
+> This is only for the source code owner, users please ignore this readme file!
+
+
 # Docker容器的制作和发布
 
 ## 尝试在Mac上通过Docker使用OpenFOAM
@@ -94,3 +97,90 @@ docker commit openfoam hydrothermalfoam #生成镜像
 docker push zguo/hydrothermalfoam:1.0 #上传
 ```
 
+# Build
+
+**build solvers**
+1. `cd solvers`
+2. `./Allwmake`
+
+**build libraries**
+1. `cd libraries`
+2. `./Allmake`
+
+
+## Solvers
+
+* HydrothermalSinglePhaseDarcyFoam
+
+## libraries
+### BoundaryConditions
+* HydrothermalHeatFlux
+* HydrothermalMassFluxPressure
+* SubmarinePressure
+* noFlux
+
+### Thermophysical Models
+* water
+
+example of **thermophysicalProperties** file
+
+```c++
+thermoType
+{
+    type            htHydroThermo;
+    mixture         pureMixture;
+    transport       IAPWS;
+    thermo          IAPWS;
+    equationOfState IAPWS;
+    specie          specie;
+    energy          temperature;
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       18;
+    }
+}
+```
+
+* simple
+
+```c++
+thermoType
+{
+    type            htHydroThermo;
+    mixture         pureMixture;
+    transport       const;
+    thermo          const;
+    equationOfState Boussinesq;
+    specie          specie;
+    energy          temperature; //sensibleEnthalpy, temperature
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       18;
+    }
+    equationOfState
+    {
+        rho0            1000;
+        T0              273.15;
+        beta            0.001;
+    }
+    thermodynamics
+    {
+        Cp          5100;
+    }
+    transport
+    {
+        mu          0.0001;
+    }
+}
+```
+
+# Debug
+The crash problem are mostly due to complex number, e.g. using `sqrt` to calculate squart root of a negative value. negative value to `log`, etc.
