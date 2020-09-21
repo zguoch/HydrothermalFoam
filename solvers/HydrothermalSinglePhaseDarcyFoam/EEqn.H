@@ -30,8 +30,7 @@ if (thermo.he().name()=="T")
         +
         mu/permeability*magSqr(U)
         +
-        T*alphaP*(fvc::ddt(p)+(U & fvc::grad(p)))
-        // dLnRho_dLnT= T*alphaP
+        fvm::Sp(alphaP*(porosity*fvc::ddt(p)+(U & fvc::grad(p))),T)
     );
 
     TEqn.solve();
