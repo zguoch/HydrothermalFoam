@@ -94,7 +94,11 @@ The directory structure and components ofHydrothermalFoamare shown in :numref:`f
 
 1. **Build freesteam-2.1 library**. The freesteam project is constructed by scons_, which is a open source software constructiontool dependent on `python 2`_, and based on GSL_ (GNUScientificLibrary). Therefore python 2, scons and GSL have to be installed firstly, then change directory to freesteam-2.1 in HydrothermalFoam source code and type command of :code:`scons INSTALL_PREFIX=$FOAM_USER_LIBBIN install` to compile freesteam library named :code:`libfreesteam.so`. See home page of freesteam-2.1_ project for more details.
 
-2. **Build libraries of customized boundary conditions and thermo-physical model**. Change directory to libraries and type command of :code:`./Allmake` to compile the libraries named :code:`libHydroThermoPhysicalModels.so, libHydrothermalBoundaryConditions.so`.
+2. **Build libraries of customized boundary conditions and thermo-physical model**. Change directory to libraries and type command of :code:`./Allmake` to compile the libraries named :code:`libHydroThermoPhysicalModels.so, libHydrothermalBoundaryConditions.so`. 
+
+.. warning::
+
+   It should be noted that if you are using OpenFOAM-8, you have to run `./Allmake-8` to compile thermo-physical model to compatible with OpenFOAM-8. And of course the `Allmake` script is designed for OpenFOAM-7. **This is the only difference between version 7 and version 8.**
 
 3. **Build solver of HydrothermalSinglePhaseDarcyFoam**. Change directory to HydrothermalSinglePhaseDarcyFoam and type command of :code:`wmake` to compile the solver named :code:`HydrothermalSinglePhaseDarcyFoam`.
 
