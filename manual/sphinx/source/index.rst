@@ -7,7 +7,8 @@ HydrothermalFoam Manual
 
 .. admonition:: What's new
 
-   HydrothermalFoam is now compatible with OpenFOAM-8! The only difference is the thermo-physical model. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
+   HydrothermalFoam is now compatible with OpenFOAM-8 since **Nov 6, 2020**! The only difference is the thermo-physical model. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
+
 
 Welcome to the |foam| Manual! Here you will find resources for using HydrothermalFoam and examples of what
 it can do.
