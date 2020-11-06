@@ -7,8 +7,9 @@
 *.vtk
 Out_*
 *_log*
-
-
+HydrothermalFoam/1d/h2_2_rhocpInsideDiv_ddt/
+HydrothermalFoam/1d/h2_3_rhocpInsideDiv_ddt_drop_Dissipation_pv/
+HydrothermalFoam/1d/h2_4_drop_Dissipation_pv/
 
 .DS_Store
 .vscode/

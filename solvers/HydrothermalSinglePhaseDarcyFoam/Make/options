@@ -7,16 +7,11 @@ EXE_INC = \
     -I../../libraries/ThermoModels/basic/hydroThermo \
 
 EXE_LIBS = \
-    -lturbulenceModels \
-    -lincompressibleTurbulenceModels \
-    -lincompressibleTransportModels \
     -lfiniteVolume \
     -lfvOptions \
     -lsampling \
     -lmeshTools \
-    -lcompressibleTransportModels \
     -lfluidThermophysicalModels \
     -lspecie \
-    -lcompressibleTurbulenceModels \
     -L$(FOAM_USER_LIBBIN) \
     -lHydroThermoPhysicalModels \
