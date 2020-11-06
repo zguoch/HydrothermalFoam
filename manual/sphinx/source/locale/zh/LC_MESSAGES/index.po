@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-08 10:40+0200\n"
+"POT-Creation-Date: 2020-11-06 10:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.7.0\n"
 
-#: ../../source/index.rst:27
+#: ../../source/index.rst:31
 msgid "Contents"
 msgstr "目录"
 
@@ -27,8 +27,22 @@ msgid "HydrothermalFoam Manual"
 msgstr "HydrothermalFoam使用手册"
 
 #: ../../source/index.rst:8
+msgid "最近更新"
+msgstr ""
+
+#: ../../source/index.rst:10
+msgid ""
+"HydrothermalFoam is now compatible with OpenFOAM-8! The only difference "
+"is the thermo-physical model. see :numref:`installation_thermophysical` "
+":ref:`installation_thermophysical` ."
+msgstr ""
+"HydrothermalFoam 现在已支持 OpenFOAM-8! 唯一的不同点是 "
+"热物理模型. 详见 :numref:`installation_thermophysical` "
+":ref:`installation_thermophysical` ."
+
+#: ../../source/index.rst:12
 msgid ""
 "Welcome to the |foam| Manual! Here you will find resources for using "
 "HydrothermalFoam and examples of what it can do."
-msgstr ""
-"欢迎访问 |foam| 的使用手册! 其中展示了一些关于使用 |foam| 的教程、例子和其他相关资源。"
+msgstr "欢迎访问 |foam| 的使用手册! 其中展示了一些关于使用 |foam| 的教程、例子和其他相关资源。"
+

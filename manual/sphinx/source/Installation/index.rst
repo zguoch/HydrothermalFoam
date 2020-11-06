@@ -69,6 +69,8 @@ The |foam| v1.0 is developed based on OpenFOAM-7, which can be installed accordi
 `Other Linux <https://openfoam.org/download/7-linux/>`_, 
 `macOS <https://openfoam.org/download/7-macos/>`_ and `Windows <https://openfoam.org/download/windows-10/>`_ platform, respectively.
 
+.. _installation_thermophysical:
+
 Build HydrothermalFoam
 ----------------------------
 

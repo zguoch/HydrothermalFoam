@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-14 17:00+0200\n"
+"POT-Creation-Date: 2020-11-06 10:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -449,48 +449,17 @@ msgid "Properties"
 msgstr "属性"
 
 #: ../../source/Models_Equations/index.rst:385
+#, fuzzy
 msgid ""
-"The parameters in the governing equations can be classified as transport "
-"and thermophysical properties."
+"The parameters in the governing equations can be classified as properties"
+" of porous medium and fluid, respectively."
 msgstr "控制方程中的参数可以分为与运输有关的属性和与热物理有关的属性，分别称之为运输属性和热物理属性。"
 
 #: ../../source/Models_Equations/index.rst:390
-msgid "Transport properties"
-msgstr "运输属性"
-
-#: ../../source/Models_Equations/index.rst:392
-msgid ""
-"The transport properties in |foam| are :code:`porosity`, thermal "
-"conductivity :code:`kr` of rock, specific heat capacity :code:`cp_rock` "
-"of rock, density :code:`rho_rock` of rock. All the transport properties "
-"are stored in :code:`constant/transportProperties` file, see "
-":numref:`lst:transportProperties` for example."
-msgstr ""
-"|foam|\\ 中的运输属性有岩石的\\ :code:`porosity`\\ 、热传导系数\\ :code:`kr`\\ ， 比热\\ "
-":code:`cp_rock`\\ 以及密度\\ :code:`rho_rock`\\ 。所有的运输属性都存储在\\ "
-":code:`constant/transportProperties`\\ 字典文件中，见\\ "
-":numref:`lst:transportProperties`\\ 。"
-
-#: ../../source/Models_Equations/index.rst:397
-msgid "Example of transport properties."
-msgstr "运输属性字典文件示例"
-
-#: ../../source/Models_Equations/index.rst:406
-msgid ""
-"The head (line 1-8 in :numref:`lst:transportProperties`) of the "
-"transportProperties file always keep the same, users just need to modify "
-"the transport properties (line 10-13 in "
-":numref:`lst:transportProperties`) for a specific hydrothermal system."
-msgstr ""
-"运输属性的字典文件头(:numref:`lst:transportProperties`\\ "
-"中的1-8行)通常都是保持不变的，不建议用户去修改。用户只需要根据自己研究问题的实际情况修改属性值即可(:numref:`lst:transportProperties`\\"
-" 中的10-13行)。"
-
-#: ../../source/Models_Equations/index.rst:411
 msgid "Thermophysical properties"
 msgstr "热物理属性"
 
-#: ../../source/Models_Equations/index.rst:413
+#: ../../source/Models_Equations/index.rst:392
 msgid ""
 "The thermophysical properties describe the equation of state (EOS) and "
 "thermodynamic properties of a specific fluid, e.g. water. For single "
@@ -503,43 +472,84 @@ msgid ""
 "water :code:`htHydroThermo` is shown in "
 ":numref:`lst:thermophysicalProperties`."
 msgstr ""
-"热物理属性描述了某种特定流体（比如，水）的状态方程及其热力学性质。"
-"对于单相热液循环模拟，"
-"我们开发了\ `OpenFOAM "
-"热物理模型 <https://cfd.direct/openfoam/user-"
-"guide/v6-thermophysical/>`_ (命名为\ :code:`htHydroThermo`)用于描述水的状态方程和热力学性质，"
-"此热物理模型的开发是基于\ IAPWS-IF97_\ 和\ `freesteam-2.1`_\ 项目。与OpenFOAM中其他求解器中的\ `"
-"热物理模型 <https://cfd.direct/openfoam/user-"
-"guide/v6-thermophysical/>`_\ 类似, 水的热物理"
-"模型\ :code:`htHydroThermo`\ 的用法见\ "
-":numref:`lst:thermophysicalProperties`\ 。"
+"热物理属性描述了某种特定流体（比如，水）的状态方程及其热力学性质。对于单相热液循环模拟，我们开发了\\ `OpenFOAM 热物理模型 "
+"<https://cfd.direct/openfoam/user-guide/v6-thermophysical/>`_ (命名为\\ "
+":code:`htHydroThermo`)用于描述水的状态方程和热力学性质，此热物理模型的开发是基于\\ IAPWS-IF97_\\ 和\\ "
+"`freesteam-2.1`_\\ 项目。与OpenFOAM中其他求解器中的\\ `热物理模型 "
+"<https://cfd.direct/openfoam/user-guide/v6-thermophysical/>`_\\ 类似, "
+"水的热物理模型\\ :code:`htHydroThermo`\\ 的用法见\\ "
+":numref:`lst:thermophysicalProperties`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:419
+#: ../../source/Models_Equations/index.rst:398
 msgid "Usage of thermophysical model of :code:`htHydroThermo`."
-msgstr "热物理模型\ :code:`htHydroThermo`\ 的用法示例"
+msgstr "热物理模型\\ :code:`htHydroThermo`\\ 的用法示例"
 
-#: ../../source/Models_Equations/index.rst:428
+#: ../../source/Models_Equations/index.rst:407
 msgid ""
 ":code:`htHydroThermo` is the unique support thermophysical model for "
 "solver of :code:`HydrothermalSinglePhaseDarcyFoam` so far. Therefore, "
 "**please always copy** :numref:`lst:thermophysicalProperties` **and save "
 "it in file of** :code:`constant/thermophysicalProperties`."
 msgstr ""
-"目前，\ :code:`htHydroThermo`\ 是求解器\ :code:`HydrothermalSinglePhaseDarcyFoam`\ 唯一支持的热物理模型。"
-"因此，"
-"**请直接拷贝** :numref:`lst:thermophysicalProperties` **并保存在"
-"字典文件** :code:`constant/thermophysicalProperties`\ 中。"
+"目前，\\ :code:`htHydroThermo`\\ 是求解器\\ "
+":code:`HydrothermalSinglePhaseDarcyFoam`\\ 唯一支持的热物理模型。因此，**请直接拷贝** "
+":numref:`lst:thermophysicalProperties` **并保存在字典文件** "
+":code:`constant/thermophysicalProperties`\\ 中。"
 
-#: ../../source/Models_Equations/index.rst:432
+#: ../../source/Models_Equations/index.rst:411
 msgid ""
 "The temperature and pressure limitation of :code:`htHydroThermo` are "
 ":math:`[273.15, 1073.15]\\ K` and :math:`[10^5, 10^8]\\ Pa`, "
 "respectively. Please make sure the temperature and pressure field value "
 "are in the valid range."
 msgstr ""
-"热物理模型\ :code:`htHydroThermo`\ 的温度和压力有效范围分别为\  "
-":math:`[273.15, 1073.15]\\ K`\ 和\ :math:`[10^5, 10^8]\\ Pa`\ 。"
-"所以，在使用过程中必须保证温度和压力在有效范围内。"
+"热物理模型\\ :code:`htHydroThermo`\\ 的温度和压力有效范围分别为\\  :math:`[273.15, "
+"1073.15]\\ K`\\ 和\\ :math:`[10^5, 10^8]\\ Pa`\\ "
+"。所以，在使用过程中必须保证温度和压力在有效范围内。"
 
+#: ../../source/Models_Equations/index.rst:418
+#, fuzzy
+msgid "Porous medium properties"
+msgstr "运输属性"
 
+#: ../../source/Models_Equations/index.rst:420
+#, fuzzy
+msgid ""
+"The properties of porous media in |foam| are :code:`porosity`, thermal "
+"conductivity :code:`kr` of rock, specific heat capacity :code:`cp_rock` "
+"of rock, density :code:`rho_rock` of rock. All the porous media "
+"properties are stored in sub-dictionary named :code:`porousMedia` in "
+":code:`constant/thermophysicalProperties` file, see "
+":numref:`lst:transportProperties` for example."
+msgstr ""
+"|foam|\\ 中的运输属性有岩石的\\ :code:`porosity`\\ 、热传导系数\\ :code:`kr`\\ ， 比热\\ "
+":code:`cp_rock`\\ 以及密度\\ :code:`rho_rock`\\ 。所有的运输属性都存储在\\ "
+":code:`constant/transportProperties`\\ 字典文件中，见\\ "
+":numref:`lst:transportProperties`\\ 。"
+
+#: ../../source/Models_Equations/index.rst:425
+msgid "Example of transport properties."
+msgstr "运输属性字典文件示例"
+
+#: ../../source/Models_Equations/index.rst:434
+msgid ""
+"This is the new changes in `v1.0.1 "
+"<https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/f5419df319d6a9b7da5872841635e58f259a3394>`_"
+" in contrast with `v1.0.0 "
+"<https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/70d2d2ce51281e1fc09b4638b8ddbf1362ce2b32>`_"
+" which is the first version submitted to Geoscientific Model Development."
+msgstr ""
+
+#~ msgid ""
+#~ "The head (line 1-8 in "
+#~ ":numref:`lst:transportProperties`) of the "
+#~ "transportProperties file always keep the "
+#~ "same, users just need to modify "
+#~ "the transport properties (line 10-13 in"
+#~ " :numref:`lst:transportProperties`) for a "
+#~ "specific hydrothermal system."
+#~ msgstr ""
+#~ "运输属性的字典文件头(:numref:`lst:transportProperties`\\ "
+#~ "中的1-8行)通常都是保持不变的，不建议用户去修改。用户只需要根据自己研究问题的实际情况修改属性值即可(:numref:`lst:transportProperties`\\"
+#~ " 中的10-13行)。"
 

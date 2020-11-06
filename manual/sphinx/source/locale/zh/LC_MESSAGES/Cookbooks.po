@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-05-14 23:25+0200\n"
+"POT-Creation-Date: 2020-11-06 10:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -563,6 +563,33 @@ msgid ""
 ":numref:`fig:3Dbox_par:mesh`."
 msgstr "被分解的三维盒子模型的网格见\\ :numref:`fig:3Dbox_par:mesh`\\ 。"
 
+#: ../../source/Cookbooks/box/parallelComputing.rst:73
+#, fuzzy
+msgid "Compar serial and parallel computing"
+msgstr "并行计算"
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:77
+msgid ""
+"Compar serial and parallel computing performance of 2D box model with "
+"different boundary conditions."
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:81
+msgid "fixedValue and fixedFluxPressure"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:92
+msgid "fixedValue and noFlux"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:104
+msgid "fixedHeatFlux"
+msgstr ""
+
+#: ../../source/Cookbooks/box/parallelComputing.rst:116
+msgid "fixedGradient"
+msgstr ""
+
 #: ../../source/Cookbooks/box/timeDependentPerm.rst:8
 msgid "Time-dependent permeability"
 msgstr "随时间变化的渗透率"
@@ -902,15 +929,14 @@ msgid ""
 "shown in :numref:`fig:singlepass_Lowell2014:model`."
 msgstr ""
 "如果我们同时考虑pass "
-"model(:numref:`fig:singlepass:model`)右侧也有注水区，这种情况下的热液循环模式可能有所不同。模型示意图见\ :numref:`fig:singlepass_Lowell2014:model`\ 。"
+"model(:numref:`fig:singlepass:model`)右侧也有注水区，这种情况下的热液循环模式可能有所不同。模型示意图见\\ "
+":numref:`fig:singlepass_Lowell2014:model`\\ 。"
 
 #: ../../source/Cookbooks/singlePass/index.rst:88
 msgid ""
 "Schematic of the full single-pass model (reproduced from "
 ":cite:`lowell2014`)."
-msgstr ""
-"完整single-pass模型示意图(根据\ "
-":cite:`lowell2014`\ 重新绘制)。"
+msgstr "完整single-pass模型示意图(根据\\ :cite:`lowell2014`\\ 重新绘制)。"
 
 #: ../../source/Cookbooks/singlePass/index.rst:90
 msgid ""
@@ -918,23 +944,20 @@ msgid ""
 "model geometry, mesh and boundary conditions are shown in "
 ":numref:`fig:singlepass2:model`."
 msgstr ""
-"我们这里使用\ |foam|\ 模拟了完整的single pass模型的热液循环模式,"
-"模型的几何结构、网格和边界条件见\ "
-":numref:`fig:singlepass2:model`\ 。"
+"我们这里使用\\ |foam|\\ 模拟了完整的single pass模型的热液循环模式,模型的几何结构、网格和边界条件见\\ "
+":numref:`fig:singlepass2:model`\\ 。"
 
 #: ../../source/Cookbooks/singlePass/index.rst:98
 msgid ""
 "Model geometry, mesh and boundary conditions of the improved 2D single "
 "pass model."
-msgstr ""
-"二维完整single pass模型的几何结构、网格和边界条件 "
+msgstr "二维完整single pass模型的几何结构、网格和边界条件 "
 
 #: ../../source/Cookbooks/singlePass/index.rst:102
 msgid ""
 "The temperature evolution and streamlines of the full "
 ":ref:`sec_cookbook_singlepass_2D` are shown below."
-msgstr ""
-":ref:`sec_cookbook_singlepass_2D`\ 模型的温度演化和流线显示如下。"
+msgstr ":ref:`sec_cookbook_singlepass_2D`\\ 模型的温度演化和流线显示如下。"
 
 #: ../../source/Cookbooks/singlePass/index.rst:125
 msgid ""
@@ -942,7 +965,8 @@ msgid ""
 ":ref:`sec_cookbook_singlepass_2D` are in "
 ":numref:`fig:singlepass:result_T`."
 msgstr ""
-":ref:`sec_cookbook_singlepass_2D`\ 模型的温度演化和流线见\ :numref:`fig:singlepass:result_T`\ 。"
+":ref:`sec_cookbook_singlepass_2D`\\ 模型的温度演化和流线见\\ "
+":numref:`fig:singlepass:result_T`\\ 。"
 
 #: ../../source/Cookbooks/singlePass/index.rst:134
 msgid "Two-limb single pass model"
@@ -954,27 +978,24 @@ msgid ""
 "model geometry, mesh and boundary conditions are shown in "
 ":numref:`fig:singlepass_twolimb:model`"
 msgstr ""
-"所有的输入文件可以在\ |singlepass_twolimb|\ 目录中找到。"
-"模型的几何结构、网格和边界条件见\ "
-":numref:`fig:singlepass_twolimb:model`\ 。"
+"所有的输入文件可以在\\ |singlepass_twolimb|\\ 目录中找到。模型的几何结构、网格和边界条件见\\ "
+":numref:`fig:singlepass_twolimb:model`\\ 。"
 
 #: ../../source/Cookbooks/singlePass/index.rst:143
 msgid ""
 "Model geometry, mesh and boundary conditions of the two-dimensional two-"
 "limb single pass model."
-msgstr ""
-"二维双支Single pass模型的几何结构、网格和边界条件"
+msgstr "二维双支Single pass模型的几何结构、网格和边界条件"
 
 #: ../../source/Cookbooks/singlePass/index.rst:147
 msgid ""
 "The temperature evolution and streamlines of the two-limb single pass "
 "model are shown below."
-msgstr ""
-"二维双支Single pass模型的温度演化和流线显示如下"
+msgstr "二维双支Single pass模型的温度演化和流线显示如下"
 
 #: ../../source/Cookbooks/singlePass/index.rst:170
 msgid ""
 "The temperature evolution and streamlines of the two-limb single pass "
 "model are in :numref:`fig:singlepass_twolimb:result_T`."
-msgstr ""
-"二维双支Single pass模型的温度演化和流线见\ :numref:`fig:singlepass_twolimb:result_T`\ 。"
+msgstr "二维双支Single pass模型的温度演化和流线见\\ :numref:`fig:singlepass_twolimb:result_T`\\ 。"
+
