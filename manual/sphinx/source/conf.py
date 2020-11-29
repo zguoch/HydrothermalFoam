@@ -59,9 +59,13 @@ gettext_compact = True
 gettext_auto_build=True
 # Set smartquotes_action to 'qe' to disable Smart Quotes transform of -- and ---
 smartquotes_action = 'qe'
+# customize OpenFOAM syntax highlight
+from sphinx.highlighting import lexers
+from pygments_OpenFOAM.foam import OpenFOAMLexer
+lexers['foam'] = OpenFOAMLexer(startinline=True)
 # default language to highlight source code
-highlight_language = 'cpp'
-pygments_style = 'xcode'
+highlight_language = 'foam'
+pygments_style = 'emacs' # xcode,monokai,emacs,autumn,vs,solarized-dark
 
 # -- Project configuration ------------------------------------------------
 project = 'HydrothermalFoam'

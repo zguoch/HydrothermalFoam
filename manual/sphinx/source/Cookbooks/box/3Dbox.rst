@@ -18,7 +18,7 @@ We just to make the following three changes to make a 3D box model,
 
 #. Unlike 2D model, we don't need to set :code:`frontAndBack` to empty patch in :code:`polyMesh/boundary` file. See :numref:`sec:convertGmsh` for empty boundary of 2D model.
 
-.. code-block:: bash
+.. code-block:: foam
     :linenos:
     :name: lst:3Dbox:BC_T
     :caption: Bottom boundary condition of :code:`T` of the 3D box model.

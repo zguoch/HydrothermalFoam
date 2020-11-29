@@ -56,7 +56,7 @@ The key entries are :code:`vertices`, :code:`blocks` and :code:`boundary`.
 - **boundary** contains sub-dictionarys for defining boundary patches. The name (e.g. :code:`right` or whatever the user like) of the sub-dictionary is the boundary patch name which will be used in filed data (see :numref:`sec:boundaryConditions`). There are two key entries, :code:`type` and :code:`faces` in each sub-dictionary. The :code:`type` is typically set to :code:`patch` or :code:`empty` for a non-computing boundary patch of a non-three-dimensional case. :code:`faces` is a list of block faces that make up the patch with a user defined name (see lines 43-46 for :code:`right` patch or lines 67-71 for :code:`frontAndBack` patch shown as transparent surface in :numref:`fig:blockMesh`)
 
 .. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/blockMeshDict
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :emphasize-lines: 5-6,10
@@ -102,7 +102,7 @@ An gmsh geometry script file of a 3D box is shown in :numref:`lst:3Dbox_geo`
 (:download:`box.geo <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/2d/gmsh2DBox/gmsh/box.geo>`).
 
 .. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
-   :language: cpp
+   :language: foam
    :linenos:
    :lines: 1-27
    :emphasize-lines: 23-27
@@ -130,7 +130,7 @@ This volume name will be used to set field distribution, e.g. permeability (see 
 The specification of boundary pathch name and cell region name can be done by :code:`Physical` keyword, see :numref:`lst:3Dbox_geo_boundary`.
 
 .. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
-   :language: cpp
+   :language: foam
    :linenos:
    :lines: 28-35
    :caption: Example of boundary patch definition in gmsh geometry script.
@@ -141,7 +141,7 @@ The specification of boundary pathch name and cell region name can be done by :c
    The user can also set specific color for each pathch and volume (see blow) to check boundary mesh.
    
    .. literalinclude:: /../../../cookbooks/2d/gmsh2DBox/gmsh/box.geo
-      :language: cpp
+      :language: foam
       :linenos:
       :lines: 36-
 
@@ -279,7 +279,7 @@ A field data file basicly contains its
 
 
 .. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/0/T
-   :language: cpp
+   :language: foam
    :emphasize-lines: 5,6,9-11,21-25
    :linenos:
    :lines: 8-
@@ -333,7 +333,7 @@ A few entries that need to be emphasized are highlighted in the :numref:`lst:con
 - **libs** contains some shared libraries using in the case. These three libraries listed in **lines 46-48** must be inlcuded in **libs** sub-dictionary for customized thermophysical model and boundary conditions.
 
 .. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/controlDict
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :emphasize-lines: 9, 27-32
@@ -362,7 +362,7 @@ or `source code of the solver <https://gitlab.com/gmdpapers/hydrothermalfoam/-/t
 for more detail implementation of each terms.
 
 .. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/fvSchemes
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :emphasize-lines: 17,18,23,24,29,30,40-44
@@ -396,7 +396,7 @@ used to update the explicit non-orthogonal correction of Laplacian term (see Ope
 :code:`nNonOrthogonalCorrectors` is typically set to 0 or 1.
 
 .. literalinclude:: /../../../cookbooks/2d/Regular2DBox/system/fvSolution
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :emphasize-lines: 37-40
@@ -417,7 +417,7 @@ which reads dictionary file :code:`setFieldsDict` in :code:`system` directory.
 An example of :code:`setFieldsDict` is shown in :numref:`lst:setFieldsDict` (see :numref:`sec:cookbooks_pipe`).
 
 .. literalinclude:: /../../../cookbooks/pipe_3D/system/setFieldsDict
-   :language: cpp
+   :language: foam
    :linenos:
    :lines: 8-
    :caption: Example of :code:`setFieldsDict` file.
@@ -482,7 +482,7 @@ e.g. :download:`run.sh <https://gitlab.com/gmdpapers/hydrothermalfoam/-/blob/mas
    See `OpenFOAM user guide <https://cfd.direct/openfoam/user-guide/v6-running-applications-parallel/>`_ for more details about parallel computing.
 
 .. literalinclude:: /../../../cookbooks/3Dbox_par/system/decomposeParDict
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8-
    :caption: Example of :code:`decomposeParDict` dictionary file.

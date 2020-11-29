@@ -10,7 +10,7 @@ All the input files can be found in |nonUniformFixedValueBC| directory.
 This exmple, based on :ref:`cookbook_helloworld`, presents how to set a nonuniform fixed boundary condition by using :code:`codedFixedValue` BC type (see :numref:`lst:nonUniformFixedValueBC:T`)
 
 .. literalinclude:: /../../../cookbooks/nonUniformFixedValueBC/0/T
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 37-51
    :emphasize-lines: 7, 13

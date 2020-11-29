@@ -38,7 +38,7 @@ The :code:`controlDict` file is the first and most important file, which is loca
 Create :code:`controlDict` file in :code:`system` directory with script shown in :numref:`lst:helloworld:controlDict`.
 
 .. literalinclude:: /../../../cookbooks/helloworld/system/controlDict
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :emphasize-lines: 9
@@ -74,21 +74,21 @@ In this step, we need to create I/O data files of field :code:`p`, :code:`T` and
 This three files are shown in :code:`lst:helloworld:p`, :code:`lst:helloworld:T` and :code:`lst:helloworld:permeability`, respectively.
 
 .. literalinclude:: /../../../cookbooks/helloworld/0/p
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :caption: Data field :code:`p`.
    :name: lst:helloworld:p
 
 .. literalinclude:: /../../../cookbooks/helloworld/0/T
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :caption: Data field :code:`T`.
    :name: lst:helloworld:T
 
 .. literalinclude:: /../../../cookbooks/helloworld/0/permeability
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :caption: Data field :code:`permeability`.
@@ -117,7 +117,7 @@ and :code:`transportProperties` (:numref:`lst:transportProperties`)
 into the :code:`constant` directory.
 
 .. literalinclude:: /../../../cookbooks/helloworld/constant/g
-   :language: bash
+   :language: foam
    :linenos:
    :lines: 8- 
    :caption: Constant property file :code:`g`.
