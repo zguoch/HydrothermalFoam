@@ -123,7 +123,7 @@ volScalarField enthalpy
         runTime.timeName(),
         mesh,
         IOobject::NO_READ,
-        IOobject::NO_WRITE
+        IOobject::AUTO_WRITE
     ),
     thermo.enthalpy()
 );

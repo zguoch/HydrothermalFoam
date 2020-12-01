@@ -71,6 +71,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
             alphaPCells[celli] = mixture_.alphaP(S);
             betaTCells[celli] = mixture_.betaT(S);
             muCells[celli] = mixture_.mu(S);
+            enthalpyCells[celli] = mixture_.enthalpy(S);
         }
     }else
     {
@@ -160,6 +161,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
             fvPatchScalarField& palphaP = alphaPBf[patchi];
             fvPatchScalarField& pbetaT = betaTBf[patchi];
             fvPatchScalarField& pmu = muBf[patchi];
+            fvPatchScalarField& penthalpy = enthalpyBf[patchi];
             forAll(pT, facei)
             {
                 const typename MixtureType::thermoType& mixture_ =
@@ -169,6 +171,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                 palphaP[facei] = mixture_.alphaP(S);
                 pbetaT[facei] = mixture_.betaT(S);
                 pmu[facei] = mixture_.mu(S);
+                penthalpy[facei] = mixture_.enthalpy(S);
             }
         }
     }else
