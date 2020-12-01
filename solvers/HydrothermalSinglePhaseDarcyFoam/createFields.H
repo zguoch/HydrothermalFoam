@@ -114,6 +114,19 @@ volScalarField Cp
     ),
     thermo.Cp()
 );
+//  specific enthalpy
+volScalarField enthalpy
+(
+    IOobject
+    (
+        "Cp",
+        runTime.timeName(),
+        mesh,
+        IOobject::NO_READ,
+        IOobject::NO_WRITE
+    ),
+    thermo.enthalpy()
+);
 
 //  thermal expansivity
 volScalarField alphaP

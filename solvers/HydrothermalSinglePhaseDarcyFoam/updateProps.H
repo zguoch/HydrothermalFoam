@@ -4,6 +4,7 @@ mu=thermo.mu();
 Cp=thermo.Cp();
 alphaP=thermo.alphaP();
 betaT=thermo.betaT();
+enthalpy=thermo.enthalpy();
 // update heat flux
 heatFlux = -kr*fvc::grad(T);
 
