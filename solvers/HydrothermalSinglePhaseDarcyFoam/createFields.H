@@ -119,7 +119,7 @@ volScalarField enthalpy
 (
     IOobject
     (
-        "Cp",
+        "enthalpy",
         runTime.timeName(),
         mesh,
         IOobject::NO_READ,
