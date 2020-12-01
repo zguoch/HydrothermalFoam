@@ -46,6 +46,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
     scalarField& alphaPCells = this->alphaP_.primitiveFieldRef();
     scalarField& betaTCells = this->betaT_.primitiveFieldRef();
     scalarField& muCells = this->mu_.primitiveFieldRef();
+    scalarField& enthalpyCells = this->enthalpy_.primitiveFieldRef();
     // scalarField& alphaCells = this->alpha_.primitiveFieldRef();
     if(this->he().name()=="T")//Energy equation in terms of temperature, don't need to calculate T here
     {
@@ -69,6 +70,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
             betaTCells[celli] = mixture_.betaT(pCells[celli], TCells[celli]);
 
             muCells[celli] = mixture_.mu(pCells[celli], TCells[celli]);
+            enthalpyCells[celli] = mixture_.enthalpy(pCells[celli], TCells[celli]);
             // alphaCells[celli] = mixture_.alphah(pCells[celli], TCells[celli]);
         }
     }else
@@ -91,6 +93,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
             betaTCells[celli] = mixture_.betaT(pCells[celli], TCells[celli]);
 
             muCells[celli] = mixture_.mu(pCells[celli], TCells[celli]);
+            enthalpyCells[celli] = mixture_.enthalpy(pCells[celli], TCells[celli]);
             // alphaCells[celli] = mixture_.alphah(pCells[celli], TCells[celli]);
         }
     }
@@ -103,6 +106,8 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
 
     // volScalarField::Boundary& psiBf =
     //     this->psi_.boundaryFieldRef();
+    volScalarField::Boundary& enthalpyBf =
+        this->enthalpy_.boundaryFieldRef();
 
     volScalarField::Boundary& rhoBf =
         this->rho_.boundaryFieldRef();
@@ -134,6 +139,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
             fvPatchScalarField& pbetaT = betaTBf[patchi];
             fvPatchScalarField& phe = heBf[patchi];
             fvPatchScalarField& pmu = muBf[patchi];
+            fvPatchScalarField& penthalpy = enthalpyBf[patchi];
             // fvPatchScalarField& palpha = alphaBf[patchi];
 
             if (pT.fixesValue())
@@ -150,6 +156,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                     palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
                     pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
                     pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
+                    penthalpy[facei] = mixture_.enthalpy(pp[facei], pT[facei]);
                     // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
                 }
             }
@@ -167,6 +174,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                     palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
                     pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
                     pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
+                    penthalpy[facei] = mixture_.enthalpy(pp[facei], pT[facei]);
                     // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
                 }
             }
@@ -183,6 +191,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
             fvPatchScalarField& pbetaT = betaTBf[patchi];
             fvPatchScalarField& phe = heBf[patchi];
             fvPatchScalarField& pmu = muBf[patchi];
+            fvPatchScalarField& penthalpy = enthalpyBf[patchi];
             // fvPatchScalarField& palpha = alphaBf[patchi];
 
             if (pT.fixesValue())
@@ -199,6 +208,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                     palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
                     pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
                     pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
+                    penthalpy[facei] = mixture_.enthalpy(pp[facei], pT[facei]);
                     // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
                 }
             }
@@ -216,6 +226,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::calculate()
                     palphaP[facei] = mixture_.alphaP(pp[facei], pT[facei]);
                     pbetaT[facei] = mixture_.betaT(pp[facei], pT[facei]);
                     pmu[facei] = mixture_.mu(pp[facei], pT[facei]);
+                    penthalpy[facei] = mixture_.enthalpy(pp[facei], pT[facei]);
                     // palpha[facei] = mixture_.alphah(pp[facei], pT[facei]);
                 }
             }
