@@ -321,7 +321,7 @@ void Foam::htHydroThermo<BasicPsiThermo, MixtureType>::correct()
     if(!initialized_h_mass)
     {
         const scalarField& pCells = this->p_;
-        const scalarField& TCells = this->T_.primitiveFieldRef();
+        scalarField& TCells = this->T_.primitiveFieldRef();
         scalarField& heCells = this->he();
         scalarField& massCells = this->mass_.primitiveFieldRef();
         // because the boundary conditions have been already initialized in heHydroThermo.C->init(),

@@ -39,13 +39,15 @@ Foam::IAPWSEOS<Specie>::IAPWSEOS
     rho_rock_(dict.subDict("porousMedia").lookup("rho_rock")),
     cp_rock_(dict.subDict("porousMedia").lookup("cp_rock")),
     porosity_(dict.subDict("porousMedia").lookup("porosity")),
-    kr_(dict.subDict("porousMedia").lookup("kr"))
+    kr_(dict.subDict("porousMedia").lookup("kr")),
+    cutoffT_(dict.lookupOrDefault("cutoffT",1473.15)) //default is 1200 deg.C (magmatic temperature)
 {
     rhoCp_r=rho_rock_.value() * cp_rock_.value();
     m_porosity=porosity_.value();
     porosityRhoCp_r=rhoCp_r * (1-m_porosity);
     m_rho_rock=rho_rock_.value();
     m_cp_rock=cp_rock_.value();
+    m_cutoffT = cutoffT_.value();
 }
 
 
@@ -64,7 +66,7 @@ void Foam::IAPWSEOS<Specie>::write(Ostream& os) const
     dict.add("porosity", porosity_);
     dict.add("kr", kr_);
     
-    os  << indent << "IAPWS-IF97 EOS";
+    os  << indent << "IAPWS-IF97 EOS"<<" cutoff temperature is "<<m_cutoffT;
 
     os  << decrIndent << token::END_BLOCK << nl;
 }

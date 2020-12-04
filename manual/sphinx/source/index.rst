@@ -7,8 +7,9 @@ HydrothermalFoam Manual
 
 .. admonition:: What's new
 
-   HydrothermalFoam is now compatible with OpenFOAM-8 since **Nov 6, 2020**! The only difference is the thermo-physical model. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
-
+   - [Nov. 2020]: HydrothermalFoam is now compatible with OpenFOAM-8! The only difference is the thermo-physical model. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
+   - Dec. 2020]: Add access of **enthalpy** for IAPWS thermal-physical model. [
+   - [Dec. 2020]: Add :code:`cutoffT` option for IAPWS thermal-physical model to cutoff temperature to avoid temperature higher magmatic temperature of MOR when using :code:`hydrothermalHeatFlux` boundary condition. 
 
 Welcome to the |foam| Manual! Here you will find resources for using HydrothermalFoam and examples of what
 it can do.
