@@ -280,7 +280,7 @@ heat flux on the boundary patch (named :code:`heatsource`) is a constant equal t
 
     heatsource
     {
-        type        HydrothermalHeatFlux;
+        type        hydrothermalHeatFlux;
         shape       fixed; //Optional, default is fixed.
         q           uniform 5; //W/m^2
         value       uniform 0; //Placeholder
