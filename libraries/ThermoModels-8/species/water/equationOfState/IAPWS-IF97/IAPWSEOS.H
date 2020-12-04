@@ -91,8 +91,9 @@ class IAPWSEOS
     dimensionedScalar cp_rock_; //rock specific heat
     dimensionedScalar porosity_; //porosity
     dimensionedScalar kr_; //thermal conductivity of rock
+    dimensionedScalar cutoffT_;
     // value of rock properties
-    scalar rhoCp_r,m_porosity, porosityRhoCp_r, m_rho_rock, m_cp_rock;
+    scalar rhoCp_r,m_porosity, porosityRhoCp_r, m_rho_rock, m_cp_rock, m_cutoffT;
 public:
 
     // Constructors
@@ -148,7 +149,7 @@ public:
 
             // Private Data
             inline SteamState get_State_ph(scalar p, scalar h) const;
-            inline SteamState get_State_pT(scalar p, scalar T) const;
+            inline SteamState get_State_pT(scalar p, scalar& T) const;
 
             //- Return temperature  calculated from p and h
             inline scalar T_ph(scalar p, scalar h) const;

@@ -395,13 +395,46 @@ we developed a `OpenFOAM thermophysical model <https://cfd.direct/openfoam/user-
 Similar as other `OpenFOAM thermophysical model <https://cfd.direct/openfoam/user-guide/v6-thermophysical/>`_ for other specific solvers, 
 the usage of water :code:`htHydroThermo` is shown in :numref:`lst:thermophysicalProperties`.
 
-.. literalinclude:: /../../../benchmarks/HydrothermalFoam/2d/constant/thermophysicalProperties
-   :language: bash
+.. code-block:: foam
    :emphasize-lines: 12-18
    :linenos:
-   :lines: 8-
    :caption: Usage of thermophysical model of :code:`htHydroThermo`.
    :name: lst:thermophysicalProperties
+
+    FoamFile
+    {
+        version     2.0;
+        format      ascii;
+        class       dictionary;
+        location    "constant";
+        object      thermophysicalProperties;
+    }
+
+    thermoType
+    {
+        type            htHydroThermo;
+        mixture         pureMixture;
+        transport       IAPWS;
+        thermo          IAPWS;
+        equationOfState IAPWS; 
+        specie          specie;
+        energy          temperature;
+    }
+    cutoffT 1000; // optional. Default is 1473.15 K.
+    mixture
+    {
+        specie
+        {
+            molWeight       18;
+        }
+        porousMedia
+        {
+            porosity porosity [0 0 0 0 0 0 0] 0.1;
+            kr kr [1 1 -3 -1 0 0 0] 2;
+            cp_rock cp_rock [0 2 -2 -1 0 0 0] 880;
+            rho_rock rho_rock [1 -3 0 0 0 0 0] 2700;
+        }
+    }
 
 .. note::
     :code:`htHydroThermo` is the unique support thermophysical model for solver of :code:`HydrothermalSinglePhaseDarcyFoam` so far. 

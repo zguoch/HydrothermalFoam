@@ -120,11 +120,13 @@ template<class Specie>
 inline SteamState Foam::IAPWSEOS<Specie>::get_State_pT
 (
     scalar p,
-    scalar T
+    scalar& T
 ) const
 {
-    if(!CheckSetLim_pT(p,T))FatalErrorInFunction<<"Check p, T range failed"<<abort(FatalError);
-    return freesteam_set_pT(p,T);
+    double T0 = T;
+    if(!CheckSetLim_pT(p,T0))FatalErrorInFunction<<"Check p, T range failed"<<abort(FatalError);
+    if(T>m_cutoffT)T=m_cutoffT;
+    return freesteam_set_pT(p,T0);
 }
 
 template<class Specie>
@@ -408,8 +410,9 @@ template<class Specie>
 inline Foam::scalar Foam::IAPWSEOS<Specie>::Cp(scalar p, scalar T) const
 {
     // this is called by heHydroThermo.C -> Cp()
-    if(!CheckSetLim_pT(p,T))FatalErrorInFunction<<"Check p, T range failed"<<abort(FatalError);
-    return freesteam_cp(freesteam_set_pT(p,T));
+    double T0 = T;
+    if(!CheckSetLim_pT(p,T0))FatalErrorInFunction<<"Check p, T range failed"<<abort(FatalError);
+    return freesteam_cp(freesteam_set_pT(p,T0));
 }
 
 
