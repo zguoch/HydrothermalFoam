@@ -1,0 +1,8 @@
+build
+lib
+bin
+*.o
+example/waterEOS
+example/build
+gsl-2.6/src/build
+gsl-2.6/gsl
