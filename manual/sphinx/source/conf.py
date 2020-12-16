@@ -51,6 +51,7 @@ source_encoding = 'utf-8-sig'
 source_suffix = '.rst'
 master_doc = 'index'
 templates_path = ['_templates']
+bibtex_bibfiles = ['manual.bib']
 
 # internationalization
 language = 'en'
@@ -201,6 +202,7 @@ def setup(app):
     app.add_javascript(
         "https://cdn.jsdelivr.net/npm/clipboard@1/dist/clipboard.min.js")
     
+# ====================================================================
 # new defined cite style
 from pybtex.style.formatting.unsrt import Style as UnsrtStyle
 from pybtex.plugin import register_plugin
@@ -270,3 +272,4 @@ class APAStyle(UnsrtStyle):
     default_label_style = APALabelStyle
 
 register_plugin('pybtex.style.formatting', 'apa', APAStyle)
+# # ====================================================================
