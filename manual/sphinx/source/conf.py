@@ -40,10 +40,11 @@ release = ''
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = ['sphinx.ext.mathjax', 
-              'jinja','sphinxcontrib.bibtex',
+              'jinja',
+              'sphinxcontrib.bibtex',
               'sphinx.ext.graphviz',
               'sphinx.ext.ifconfig',
-              'sphinx_tabs.tabs' #tab view extension
+              'sphinx_inline_tabs'
               ]
 sphinx_tabs_nowarn=True
 graphviz_output_format='svg'

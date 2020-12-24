@@ -39,22 +39,20 @@ is decomposed into 4 regions by using :code:`decomposePar` command in step 2.
 
     The decomposed mesh of the 3D box model is shown in the following static figure and interactive vtk scene.
 
-    .. tabs::
+    .. tab:: Mesh
 
-        .. tab:: Mesh
-
-            .. figure:: /_figures/3Dbox_par_mesh.png
-                :align: center
-
-                The decomposed mesh of the 3D box.
-
-        .. tab:: Interactive
+        .. figure:: /_figures/3Dbox_par_mesh.png
+            :align: center
 
             The decomposed mesh of the 3D box.
 
-            .. raw:: html
-                
-                <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_par_mesh.vtkjs" width="100%" height="500px"></iframe>
+    .. tab:: Interactive
+
+        The decomposed mesh of the 3D box.
+
+        .. raw:: html
+            
+            <iframe src="../../_static/vtk_js/index.html?fileURL=3Dbox_par_mesh.vtkjs" width="100%" height="500px"></iframe>
 
 .. only:: latex
 
@@ -76,52 +74,50 @@ Compar serial and parallel computing
 
     Compar serial and parallel computing performance of 2D box model with different boundary conditions.
 
-    .. tabs::
+    .. tab:: fixedValue and fixedFluxPressure
 
-        .. tab:: fixedValue and fixedFluxPressure
+        .. raw:: html
 
-            .. raw:: html
+            <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedTfixedFluxPressure">Source code of the case: fixedTfixedFluxPressure</a>
 
-                <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedTfixedFluxPressure">Source code of the case: fixedTfixedFluxPressure</a>
+            <video width=100% autoplay controls>
+                <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Parallel%20computing_2DBox_fixedFluxPressure.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
 
-                <video width=100% autoplay controls>
-                    <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Parallel%20computing_2DBox_fixedFluxPressure.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
+    .. tab:: fixedValue and noFlux
 
-        .. tab:: fixedValue and noFlux
+        .. raw:: html
 
-            .. raw:: html
-
-                <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedTnoFlux">Source code of the case: fixedTnoFlux</a>
+            <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedTnoFlux">Source code of the case: fixedTnoFlux</a>
 
 
-                <video width=100% autoplay controls>
-                    <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Serial_Parallel_2DBox_fixedTnoFlux.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
+            <video width=100% autoplay controls>
+                <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Serial_Parallel_2DBox_fixedTnoFlux.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
 
-        .. tab:: fixedHeatFlux
+    .. tab:: fixedHeatFlux
 
-            .. raw:: html
+        .. raw:: html
 
-                <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedHeatFlux">Source code of the case: fixedHeatFlux</a>
-
-
-                <video width=100% autoplay controls>
-                    <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Serial_Parallel_2DBox_fixedHeatFlux.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-
-        .. tab:: fixedGradient
-
-            .. raw:: html
-
-                <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedGradient_T">Source code of the case: fixedGradient_T</a>
+            <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedHeatFlux">Source code of the case: fixedHeatFlux</a>
 
 
-                <video width=100% autoplay controls>
-                    <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Serial_Parallel_2DBox_fixedGradient_T.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
+            <video width=100% autoplay controls>
+                <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Serial_Parallel_2DBox_fixedHeatFlux.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
+
+    .. tab:: fixedGradient
+
+        .. raw:: html
+
+            <a href="https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/parallel_serial/fixedGradient_T">Source code of the case: fixedGradient_T</a>
+
+
+            <video width=100% autoplay controls>
+                <source src="https://raw.githubusercontent.com/zguoch/HydrothermalFoam_static/master/video/T_Serial_Parallel_2DBox_fixedGradient_T.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
 

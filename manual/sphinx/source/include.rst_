@@ -16,6 +16,8 @@
 
 .. _scons: https://scons.org
 
+.. _cmake: https://cmake.org
+
 .. _python 2: https://www.python.org/downloads/release/python-272/
 
 .. _GSL: https://www.gnu.org/software/gsl/doc/html/
@@ -49,6 +51,14 @@
 .. _cookbooks/singlepass_twolimb: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass_twolimb
 
 .. _cookbooks/singlepass_3D: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/cookbooks/singlepass_3D
+
+.. _502c669e: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/502c669ed7d37429490eea1ed8fd0f02d5bfba12/libraries
+
+.. _0c42a6c2: https://gitlab.com/gmdpapers/hydrothermalfoam/-/commit/0c42a6c2cd48fdff147e3b1c045c5ac4cf67fee8
+
+.. _a0419165: https://gitlab.com/gmdpapers/hydrothermalfoam/-/commit/a0419165b0fb520b97c25b6fa487592447981552
+
+.. _60232254: https://gitlab.com/gmdpapers/hydrothermalfoam/-/commit/60232254645a49c07ccbbd6fe6ed327d7b8d4031
 
 .. |helloworld| replace:: `cookbooks/helloworld`_
 

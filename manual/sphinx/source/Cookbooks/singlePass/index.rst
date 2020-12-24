@@ -47,24 +47,22 @@ the model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
     The model setup is similar to :cite:`lowell2007`.
     The temperature evolution and streamlines of the :ref:`sec_cookbook_singlepass_2D` are shown below.
 
-    .. tabs::
+    .. tab:: Temperature evolution
 
-        .. tab:: Temperature evolution
+        .. raw:: html
 
-            .. raw:: html
+            <video width=100% autoplay loop>
+                <source src="../../_static/video/results_singlepass.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
 
-                <video width=100% autoplay loop>
-                    <source src="../../_static/video/results_singlepass.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
+    .. tab:: Streamlines and velocity arrows
 
-        .. tab:: Streamlines and velocity arrows
+        This is a interactive vtk scense.
 
-            This is a interactive vtk scense.
-
-            .. raw:: html
-                
-                <iframe src="../../_static/vtk_js/index.html?fileURL=singlepass_result.vtkjs" width="100%" height="500px"></iframe>
+        .. raw:: html
+            
+            <iframe src="../../_static/vtk_js/index.html?fileURL=singlepass_result.vtkjs" width="100%" height="500px"></iframe>
 
 .. only:: latex
 
@@ -101,24 +99,22 @@ the model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
 
     The temperature evolution and streamlines of the full :ref:`sec_cookbook_singlepass_2D` are shown below.
 
-    .. tabs::
+    .. tab:: Temperature evolution
 
-        .. tab:: Temperature evolution
+        .. raw:: html
 
-            .. raw:: html
+            <video width=100% autoplay loop>
+                <source src="../../_static/video/results_singlepass2.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
 
-                <video width=100% autoplay loop>
-                    <source src="../../_static/video/results_singlepass2.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
+    .. tab:: Streamlines and velocity arrows
 
-        .. tab:: Streamlines and velocity arrows
+        This is a interactive vtk scense.
 
-            This is a interactive vtk scense.
-
-            .. raw:: html
-                
-                <iframe src="../../_static/vtk_js/index.html?fileURL=singlepass2_result.vtkjs" width="100%" height="500px"></iframe>
+        .. raw:: html
+            
+            <iframe src="../../_static/vtk_js/index.html?fileURL=singlepass2_result.vtkjs" width="100%" height="500px"></iframe>
 
 .. only:: latex
 
@@ -146,24 +142,22 @@ The model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
 
     The temperature evolution and streamlines of the two-limb single pass model are shown below.
 
-    .. tabs::
+    .. tab:: Temperature evolution
 
-        .. tab:: Temperature evolution
+        .. raw:: html
 
-            .. raw:: html
+            <video width=100% autoplay loop>
+                <source src="../../_static/video/results_singlepass_twolimb.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+            </video>
 
-                <video width=100% autoplay loop>
-                    <source src="../../_static/video/results_singlepass_twolimb.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
+    .. tab:: Streamlines and velocity arrows
 
-        .. tab:: Streamlines and velocity arrows
+        This is a interactive vtk scense.
 
-            This is a interactive vtk scense.
-
-            .. raw:: html
-                
-                <iframe src="../../_static/vtk_js/index.html?fileURL=singlepass_twolimb_result.vtkjs" width="100%" height="500px"></iframe>
+        .. raw:: html
+            
+            <iframe src="../../_static/vtk_js/index.html?fileURL=singlepass_twolimb_result.vtkjs" width="100%" height="500px"></iframe>
 
 .. only:: latex
 
