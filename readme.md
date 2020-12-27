@@ -29,18 +29,21 @@ for building specialized hydrothermal flow models.
 
 # How to cite
 
-* [Endnote](https://gmd.copernicus.org/preprints/gmd-2020-140/gmd-2020-140.ris)
+* [Endnote](https://gmd.copernicus.org/articles/13/6547/2020/gmd-13-6547-2020.ris)
 
-* [BibTex entry](https://gmd.copernicus.org/preprints/gmd-2020-140/gmd-2020-140.bib)
+* [BibTex entry](https://gmd.copernicus.org/articles/13/6547/2020/gmd-13-6547-2020.bib)
 
 ```
-@article{guo2020hydrothermalfoam,
-author = {Guo, Zhikui and R{\"{u}}pke, Lars and Tao, Chunhui},
-doi = {10.5194/gmd-2020-140},
-journal = {Geoscientific Model Development},
-number = {July},
-title = {{HydrothermalFoam v1 . 0 : a 3-D hydro-thermo-transport model for natural submarine hydrothermal systems}},
-year = {2020}
+@Article{guo2020hydrothermalfoam,
+AUTHOR = {Guo, Z. and R\"upke, L. and Tao, C.},
+TITLE = {\textit{HydrothermalFoam} v1.0: a 3-D hydrothermal transport model \hack{\break} for natural submarine hydrothermal systems},
+JOURNAL = {Geoscientific Model Development},
+VOLUME = {13},
+YEAR = {2020},
+NUMBER = {12},
+PAGES = {6547--6565},
+URL = {https://gmd.copernicus.org/articles/13/6547/2020/},
+DOI = {10.5194/gmd-13-6547-2020}
 }
 ```
 

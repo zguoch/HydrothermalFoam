@@ -120,7 +120,7 @@ html_context = {
         ),
         (
             '<img src="https://img.shields.io/badge/Article-Geoscientific%20Model%20Development-orange.svg" alt="Article">',
-            'https://doi.org/10.5194/gmd-2020-140'
+            'https://doi.org/10.5194/gmd-13-6547-2020'
         )
     ],
 }
