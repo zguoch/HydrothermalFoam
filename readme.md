@@ -5,6 +5,7 @@
 [![](https://img.shields.io/docker/pulls/zguo/hydrothermalfoam?label=Docker%20image%20pulls)](https://hub.docker.com/r/zguo/hydrothermalfoam)
 [![](https://img.shields.io/visual-studio-marketplace/i/zhikui.vscode-openfoam?label=VS%20Code-OpenFOAM)](https://marketplace.visualstudio.com/items?itemName=zhikui.vscode-openfoam)
 ![](https://img.shields.io/badge/dynamic/json.svg?label=Source%20code&color=yellow&suffix=%20fetches&query=$.fetches.total&uri=https://gitlab.com/api/v4/projects/17901406/statistics?access_token=iyDQVx7ffDx9x-PrgRWz)
+[![](https://img.shields.io/badge/Publication-10.5194%2Fgmd--13--6547--2020-important)](https://doi.org/10.5194/gmd-13-6547-2020)
 
 # About HydrothermalFOAM
 **HydrothermalFoam** —combination of **hydrothermal** and **OpenFOAM** — 
