@@ -206,7 +206,7 @@ texinfo_documents = [
 ]
 
 def setup(app):
-    app.add_stylesheet("style.css")
+    app.add_css_file("style.css")
     # app.add_javascript("js/custom.js")
     app.add_javascript(
         "https://cdn.jsdelivr.net/npm/clipboard@1/dist/clipboard.min.js")
