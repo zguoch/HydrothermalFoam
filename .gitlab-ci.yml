@@ -15,7 +15,7 @@ pages:
   # sphinx manual
   # to use sphinxcontrib-bibtex, the sphinx version must be 1.6.7 or lower
   - pip install sphinx==1.6.7
-  - pip install sphinxcontrib-bibtex sphinx_inline_tabs
+  - pip install sphinxcontrib-bibtex sphinx_inline_tabs sphinx_sitemap
   - pip install sphinx-intl
   - sphinx-intl build # generate translation .mo files
   - sphinx-build -b html manual/sphinx/source public/manual/en
