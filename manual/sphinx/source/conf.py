@@ -44,7 +44,8 @@ extensions = ['sphinx.ext.mathjax',
               'sphinxcontrib.bibtex',
               'sphinx.ext.graphviz',
               'sphinx.ext.ifconfig',
-              'sphinx_inline_tabs'
+              'sphinx_inline_tabs',
+              'sphinx_sitemap'
               ]
 sphinx_tabs_nowarn=True
 graphviz_output_format='svg'
