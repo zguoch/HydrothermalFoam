@@ -47,6 +47,7 @@ extensions = ['sphinx.ext.mathjax',
               'sphinx_inline_tabs',
               'sphinx_sitemap'
               ]
+html_baseurl="https://www.hydrothermalfoam.info"  # for sitemap
 sphinx_tabs_nowarn=True
 graphviz_output_format='svg'
 source_encoding = 'utf-8-sig'
