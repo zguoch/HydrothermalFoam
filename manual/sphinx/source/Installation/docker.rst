@@ -68,7 +68,7 @@ This complicated looking command builds the docker container and creates a “sh
 
 .. 3. **Install a container** from the docker image by running shell script which can be fond in source code directory of `docker <https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/docker>`_ (see also :numref:`lst_docker_mac` and :numref:`lst_docker_win`). The :code:`HydrothermalFoam_runs` directory is a shared folder between the container and host machine. 
 
-After understanding the above steps, you could do it step by step, but you could also assemble all steps in a single shell script, e.g. :code:`.ps1` file (:numref:`lst_docker_win`) for Windows powershell, :code:`.sh` file (:numref:`lst_docker_mac`) under Mac/Linux, then run the shell shell script to create docker container in one step.
+After understanding the above steps, you could do it step by step, but you could also assemble all steps in a single shell script, e.g. :code:`.ps1` file (:numref:`lst_docker_win`) for Windows powershell, :code:`.sh` file (:numref:`lst_docker_mac`) under Mac/Linux, then run the shell script to create docker container in one step.
 
 .. tab:: Mac/Linux 
 
@@ -117,7 +117,8 @@ Highly recommended tools
     .. _sec:install_vscode:
 
     Visual Studio Code
-    ------------------
+    -----------------------
+
     Working with OpenFoam involves a lot of editing of text files and you can use your favorite text editor for this. However, we strongly recommend to use `Microsoft's Visual Studio Code <https://code.visualstudio.com/>`_. 
 
     Open Visual Studio Code and open two shells side-by-side at the bottom (powershell on Windows and terminal on Mac). We will use the convention that we use the terminal to the right-hand side as our “virtual machine (docker) shell” and the terminal to the left as our local shell.
@@ -149,17 +150,20 @@ Highly recommended tools
     .. _sec:install_paraview:
 
     Paraview
-    --------
+    ------------
+
     We will use Kiteware's Paraview_ to visualize the modeling results. Download and install the latest version. It also really helps to add paraview to the system path, so that it can be called from the command line.
 
 .. tab:: python
 
     Python
     --------
+
     We will use python to analyze some of the numerical results and to dive deeper in to the details of the numerical methods use. In case you are already having a working python environment, read no further. If not, we recommend `Miniconda <https://docs.conda.io/en/latest/miniconda.html>`_. Follow the miniconda installation instructions and afterwards create a virtual environment for this course. If you are asked to automatically activate the base environment (add it to the system path), chose "no". It's usually a good idea to keep the normal OS python environment intact and only activate a miniconda environment when you need it.
 
     Download and install miniconda
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
     Just follow the installation instructions and keep the default options. We recommend to install python 3. During the installation, choose to **not** add it to your path (that's the default). Adding miniconda/anaconda to your :code:`$PATH` may seem convinent but there are several reason to not do it.
 
         * Python is used by many different tools on your computer, which probably expect that just calling python will use the Python (and additional packages) installed by the operating system. None of these will be available to Miniconda's Python.
@@ -167,7 +171,8 @@ Highly recommended tools
         * The conda environment we will create contains several binary dependencies and we do not want to interfer with defaults on your system when, e.g. compiling software unrelated to our lecture.
 
     Create a virtual environment
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
     We will create a so-called virtual environment with all the python packages we will use during this class. To not infer with your default python installation, we will do this in a virtual environment. To get started open a terminal with activated base miniconda installation. 
 
     .. admonition:: Starting python
@@ -202,7 +207,7 @@ Highly recommended tools
         pip install iapws
 
     Switching between environments
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
     You can activate and deactivate environments like this:
 
