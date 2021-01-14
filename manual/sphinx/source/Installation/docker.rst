@@ -84,7 +84,7 @@ After understanding the above steps, you could do it step by step, but you could
 
 .. tab:: Windows
 
-    Click the download button and run command: :code:`ps installMacHydrothermalFoam.sh` in windows powershell.
+    Try to copy the following code to windows powershell or run it in any way.
 
     .. literalinclude:: /_static/shellScript/docker/installWindowsHydrothermalFoam.ps1
         :language: bat
