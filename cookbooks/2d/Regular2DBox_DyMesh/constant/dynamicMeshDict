@@ -20,17 +20,17 @@ dynamicFvMesh   dynamicRefineFvMesh;
 dynamicRefineFvMeshCoeffs
 {
     // How often to refine
-    refineInterval  1;
+    refineInterval  2;
 
     // Field to be refinement on
     field           T;
 
     // Refine field inbetween lower..upper
-    lowerRefineLevel 473.15;
-    upperRefineLevel 573.15;
+    lowerRefineLevel 600.15;
+    upperRefineLevel 673.15;
 
     // If value < unrefineLevel unrefine
-    //unrefineLevel   279;
+    unrefineLevel   573;
 
     // Have slower than 2:1 refinement
     nBufferLayers   1;
@@ -39,15 +39,15 @@ dynamicRefineFvMeshCoeffs
     maxRefinement   2;
 
     // Stop refinement if maxCells reached
-    maxCells        500000;
+    maxCells        50000000;
 
     // Flux field and corresponding velocity field. Fluxes on changed
     // faces get recalculated by interpolating the velocity. Use 'none'
     // on surfaceScalarFields that do not need to be reinterpolated.
     correctFluxes
     (
-        (phi none)
-        (meshPhi none)
+        (phi rhoU)
+        // (meshPhi none)
     );
 
     // Write the refinement level as a volScalarField

@@ -58,6 +58,6 @@ PIMPLE
 {
     nNonOrthogonalCorrectors 0;
     correctPhi          yes;
-    checkMeshCourantNo  yes;
+    checkMeshCourantNo  no;
     moveMeshOuterCorrectors no;
 }
