@@ -24,7 +24,25 @@ it can do.
       .. raw:: html
 
          <div class="iframe-16x9">
-            <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://www.youtube.com/embed/6czcxC90gp0"></iframe>
+            <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://www.youtube.com/embed/6czcxC90gp0?rel=0&amp;autoplay=1&mute=1"></iframe>
+         </div>
+
+.. tab:: Ridge Seminar Series Talk (5)
+
+   .. ifconfig:: language=='zh'
+
+      .. raw:: html
+
+         <div class="iframe-16x9">
+         <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://www.youtube.com/embed/bLBkc9ikoYc"></iframe>
+         </div>
+
+   .. ifconfig:: language=='en'
+
+      .. raw:: html
+
+         <div class="iframe-16x9">
+            <iframe allowfullscreen width="560" height="315" frameborder="0" src="https://www.youtube.com/embed/bLBkc9ikoYc"></iframe>
          </div>
 
 .. tab:: Change log
