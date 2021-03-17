@@ -27,7 +27,40 @@
   {% block htmltitle %}
   <title>{{ title|striptags|e }}{{ titlesuffix }}</title>
   {% endblock %}
-
+  <meta name="author" content="HydrothermalFoam authors: Zhikui Guo, Lars Rüpke">
+  <meta name="keywords" content="OpenFOAM, black smoker, hydrothermal vent, venting, thermodynamics, Equation of State, hydrothermal, submarine hydrothermal system, numerical simulation, PDE, numerical modeling, geoscience, geofluid, geofluids, hydrothermal circulation">
+  <title>{{ .Title }}</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "HydrothermalFoam",
+      "operatingSystem": "Linux, macOS Catalina, Docker",
+      "applicationCategory": "UtilitiesApplication",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.6",
+        "ratingCount": "2"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": "https://www.hydrothermalfoam.info/",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://query.hydrothermalfoam.info/search?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+      </script>
   {# FAVICON #}
   {% if favicon %}
     <link rel="shortcut icon" href="{{ pathto('_static/' + favicon, 1) }}"/>
