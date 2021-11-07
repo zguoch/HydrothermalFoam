@@ -1,0 +1,22 @@
+-include $(GENERAL_RULES)/mplibType
+
+EXE_INC = \
+    -I$(LIB_SRC)/transportModels/compressible/compressibleTransportModel  \
+    -I$(LIB_SRC)/sampling/lnInclude \
+    -I$(LIB_SRC)/meshTools/lnInclude \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/thermophysicalModels/basic/lnInclude \
+    -I../../../libraries/ThermoModels/basic/hydroThermo \
+    $(PFLAGS) $(PINC)
+
+EXE_LIBS = \
+    -lfiniteVolume \
+    -lfvOptions \
+    -lsampling \
+    -lmeshTools \
+    -lfluidThermophysicalModels \
+    -lspecie \
+    -L$(FOAM_USER_LIBBIN) \
+    -lHydroThermoPhysicalModels \
+    -L$(FOAM_USER_LIBBIN) \
+    -ltest_solver_lib \
