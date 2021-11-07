@@ -90,6 +90,7 @@ class HydrothermalHeatFlux
      * 
      */
     scalar qmax_,qmin_,x0_,z0_,c_;
+    scalar x1_, x2_, q1_, q2_; //variables for linear heat flux boundary
 public:
 
     //- Runtime type information

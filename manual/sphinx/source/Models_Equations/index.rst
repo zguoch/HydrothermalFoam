@@ -274,17 +274,71 @@ For example, it is applied on bottom boundary representing heat source.
 A basic example is shown in :numref:`lst:BC_hydrothermalHeatFlux`, 
 heat flux on the boundary patch (named :code:`heatsource`) is a constant equal to :math:`5\ W/m^2`.
 
-.. code-block:: cpp
-    :caption: Example of hydrothermalHeatFlux BC
-    :name: lst:BC_hydrothermalHeatFlux
+.. tab:: fixed 
 
-    heatsource
-    {
-        type        hydrothermalHeatFlux;
-        shape       fixed; //Optional, default is fixed.
-        q           uniform 5; //W/m^2
-        value       uniform 0; //Placeholder
-    }
+    .. code-block:: cpp
+        :caption: Example of fixed hydrothermalHeatFlux BC
+        :name: lst:BC_hydrothermalHeatFlux
+
+        heatsource
+        {
+            type        hydrothermalHeatFlux;
+            shape       fixed; //Optional, default is fixed.
+            q           uniform 5; //W/m^2
+            value       uniform 0; //Placeholder
+        }
+
+.. tab:: gaussian2d 
+
+    .. code-block:: cpp
+        :caption: Example of gaussian shaped 2d hydrothermalHeatFlux BC
+
+        heatsource
+        {
+            type        hydrothermalHeatFlux;
+            q           uniform 0.05; //placeholder
+            value       uniform 0; //placeholder
+            shape       gaussian2d;
+            x0          0;
+            qmax        5;
+            qmin        0.05;
+            c           500;
+        }
+
+.. tab:: gaussian3d 
+
+    .. code-block:: cpp
+        :caption: Example of gaussian shaped 3d hydrothermalHeatFlux BC
+
+        heatsource
+        {
+            type        hydrothermalHeatFlux;
+            q           uniform 0.05; //placeholder
+            value       uniform 0; //placeholder
+            shape       gaussian2d;
+            x0          0;
+            z0          0;
+            qmax        5;
+            qmin        0.05;
+            c           500;
+        }
+
+.. tab:: linear2d 
+
+    .. code-block:: cpp
+        :caption: Example of linear shaped 2d hydrothermalHeatFlux BC
+
+        heatsource
+        {
+            type        hydrothermalHeatFlux;
+            q           uniform 0.05; //placeholder
+            value       uniform 0; //placeholder
+            shape       linear2d;
+            x1          0; // point1 coordinate. !!! Note that this is only support 2D cases and x-axis
+            x2          1; // point2 coordinate
+            q1          0.01; //heat flux at point1 (W/m^2)
+            q2          0.02; //heat flux at point2 (W/m^2)
+        }
 
 The :code:`hydrothermalHeatFlux` also support Gaussian shape heat flux, see equation :eq:`eq:gauss_hf` and :numref:`fig:gauss_hf`.
 

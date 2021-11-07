@@ -63,7 +63,11 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     qmin_(ptf.qmin_),
     x0_(ptf.x0_),
     z0_(ptf.z0_),
-    c_(ptf.c_)
+    c_(ptf.c_),
+    x1_(ptf.x1_),
+    x2_(ptf.x2_),
+    q1_(ptf.q1_),
+    q2_(ptf.q2_)
 {
     patchType() = ptf.patchType();
 
@@ -105,7 +109,11 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     qmin_(dict.lookupOrDefault<scalar>("qmin", 0)),
     x0_(dict.lookupOrDefault<scalar>("x0", 0)),
     z0_(dict.lookupOrDefault<scalar>("z0_", 0)),
-    c_(dict.lookupOrDefault<scalar>("c", 1))
+    c_(dict.lookupOrDefault<scalar>("c", 1)),
+    x1_(dict.lookupOrDefault<scalar>("x1", 0)),
+    x2_(dict.lookupOrDefault<scalar>("x2", 1)),
+    q1_(dict.lookupOrDefault<scalar>("q1", 0)),
+    q2_(dict.lookupOrDefault<scalar>("q2", 0))
 {
     if (dict.found("value") && dict.found("gradient"))
     {
@@ -135,7 +143,11 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     qmin_(ptf.qmin_),
     x0_(ptf.x0_),
     z0_(ptf.z0_),
-    c_(ptf.c_)
+    c_(ptf.c_),
+    x1_(ptf.x1_),
+    x2_(ptf.x2_),
+    q1_(ptf.q1_),
+    q2_(ptf.q2_)
 {}
 
 Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
@@ -152,7 +164,11 @@ Foam::HydrothermalHeatFlux::HydrothermalHeatFlux
     qmin_(ptf.qmin_),
     x0_(ptf.x0_),
     z0_(ptf.z0_),
-    c_(ptf.c_)
+    c_(ptf.c_),
+    x1_(ptf.x1_),
+    x2_(ptf.x2_),
+    q1_(ptf.q1_),
+    q2_(ptf.q2_)
 {}
 
 // * * * * * * * * * * * * * * * Member Functions  * * * * * * * * * * * * * //
@@ -178,6 +194,11 @@ void Foam::HydrothermalHeatFlux::updateCoeffs()
         scalarField x(this->patch().Cf().component(0)); 
         scalarField y(this->patch().Cf().component(2)); 
         gradient()=(qmin_ + (qmax_-qmin_)*exp(-((x-x0_)*(x-x0_) + (y-z0_)*(y-z0_))/(2*c_*c_)))/kr.value(); 
+    }else if(shape_=="linear2d")
+    {
+        scalar slope = (q2_ - q1_)/(x2_ - x1_);
+        scalarField x(this->patch().Cf().component(0)); 
+        gradient()=((x-x1_)*slope + q1_)/kr.value(); 
     }
     fixedGradientFvPatchScalarField::updateCoeffs();
 }

@@ -49,6 +49,7 @@ it can do.
 
    .. admonition:: What's new
 
+      - [Oct. 2021] (f8572e49_): Add a :code:`linear2d` shape for the :code:`shape` of :code:`hydrothermalHeatFlux` boundary condition. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
       - [Nov. 2020] (60232254_): HydrothermalFoam is now compatible with OpenFOAM-8! The only difference is the thermo-physical model. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
       - [01 Dec. 2020] (a0419165_): Add access of **enthalpy** for IAPWS thermal-physical model. 
       - [04 Dec. 2020] (0c42a6c2_): Add :code:`cutoffT` option for IAPWS thermal-physical model to cutoff temperature to avoid temperature higher magmatic temperature of MOR when using :code:`hydrothermalHeatFlux` boundary condition. see below and :numref:`lst:thermophysicalProperties` for example.
