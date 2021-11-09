@@ -1,0 +1,3 @@
+HydrothermalSinglePhaseDarcyFoam.C
+
+LIB = $(FOAM_USER_LIBBIN)/libtest_solver_lib
