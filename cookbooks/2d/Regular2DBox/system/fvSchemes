@@ -23,12 +23,14 @@ gradSchemes
     default         none;
     grad(p)         Gauss linear;
     grad(T)         Gauss linear;
+    grad(p_static)       Gauss linear;
 }
 divSchemes
 {
     default         none;
     div(phi,T)      Gauss upwind;
     div((phi*interpolate(Cp)),T) Gauss vanLeer;
+    div(phi_g,p_static)  Gauss upwind;
 }
 laplacianSchemes
 {

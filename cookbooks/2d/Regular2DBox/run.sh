@@ -6,6 +6,11 @@ cd ${0%/*} || exit 1    # Run from this directory
 
 application=`getApplication`
 
-./clean.sh
+# . clean.sh
+
+rm log.*
+foamListTimes -rm
 runApplication blockMesh
 runApplication $application
+# paraFoam
+# . extractPlumeT.sh
