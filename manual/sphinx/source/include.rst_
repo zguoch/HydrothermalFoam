@@ -68,6 +68,8 @@
 
 .. _f8572e49: https://gitlab.com/gmdpapers/hydrothermalfoam/-/commit/f8572e4922140221e77526f09cdce94d90fe129f
 
+.. _50967d54: https://gitlab.com/gmdpapers/hydrothermalfoam/-/commit/50967d54a0cb225588547c69fb688e43721eef7e
+
 .. |helloworld| replace:: `cookbooks/helloworld`_
 
 .. |nonUniformFixedValueBC| replace:: `cookbooks/nonUniformFixedValueBC`_

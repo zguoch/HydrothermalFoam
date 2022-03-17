@@ -49,7 +49,7 @@ it can do.
 
    .. admonition:: What's new
 
-      - [Mar. 2022] (): Add |psFoam| and related manual (:ref:`hydrostaticpressure`)
+      - [Mar. 2022] (50967d54_): Add |psFoam| and related manual (:ref:`hydrostaticpressure`)
       - [Oct. 2021] (f8572e49_): Add a :code:`linear2d` shape for the :code:`shape` of :code:`hydrothermalHeatFlux` boundary condition. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
       - [Nov. 2020] (60232254_): HydrothermalFoam is now compatible with OpenFOAM-8! The only difference is the thermo-physical model. see :numref:`installation_thermophysical` :ref:`installation_thermophysical` .
       - [01 Dec. 2020] (a0419165_): Add access of **enthalpy** for IAPWS thermal-physical model. 
