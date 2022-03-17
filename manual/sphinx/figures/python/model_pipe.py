@@ -6,7 +6,6 @@ from matplotlib.ticker import MultipleLocator
 from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 import numpy as np
 import os
-from console_progressbar import ProgressBar
 from colored import fg, bg, attr
 C_GREEN=fg('green')
 C_RED=fg('red')
@@ -33,6 +32,7 @@ fieldName='T'
 
 # read mesh data
 x,y,z, edges=foamToVTK.readPatchMesh(caseDir,patchname,time,coord2km=False,depthPositive=True,eval_patchIndex='((z==np.max(z)) & (y>=-300))')
+
 # figure
 fig=plt.figure(figsize=scifig.figsize_cm(24,x=x,y=y))
 ax=plt.gca()

@@ -9,31 +9,46 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-06 10:49+0100\n"
+"POT-Creation-Date: 2022-03-17 15:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.7.0\n"
+"Generated-By: Babel 2.9.1\n"
 
-#: ../../source/index.rst:32
+#: ../../source/index.rst:79
 msgid "Contents"
 msgstr "目录"
 
-#: ../../source/index.rst:6
+#: ../../source/index.rst:7
 msgid "HydrothermalFoam Manual"
 msgstr "HydrothermalFoam使用手册"
 
-#: ../../source/index.rst:8
+#: ../../source/index.rst:9
+msgid ""
+"Welcome to the |foam| Manual! Here you will find resources for using "
+"HydrothermalFoam and examples of what it can do."
+msgstr "欢迎访问 |foam| 的使用手册! 其中展示了一些关于使用 |foam| 的教程、例子和其他相关资源。"
+
+#: ../../source/index.rst:50
 msgid "What's new"
 msgstr ""
 
-#: ../../source/index.rst:10
+#: ../../source/index.rst:52
 msgid ""
-"HydrothermalFoam is now compatible with OpenFOAM-8 since **Nov 6, 2020**!"
-" The only difference is the thermo-physical model. see "
+"[Oct. 2021] (f8572e49_): Add a :code:`linear2d` shape for the "
+":code:`shape` of :code:`hydrothermalHeatFlux` boundary condition. see "
+":numref:`installation_thermophysical` :ref:`installation_thermophysical` "
+"."
+msgstr ""
+
+#: ../../source/index.rst:53
+#, fuzzy
+msgid ""
+"[Nov. 2020] (60232254_): HydrothermalFoam is now compatible with "
+"OpenFOAM-8! The only difference is the thermo-physical model. see "
 ":numref:`installation_thermophysical` :ref:`installation_thermophysical` "
 "."
 msgstr ""
@@ -41,8 +56,24 @@ msgstr ""
 ":numref:`installation_thermophysical` :ref:`installation_thermophysical` "
 "."
 
-#: ../../source/index.rst:13
+#: ../../source/index.rst:54
 msgid ""
-"Welcome to the |foam| Manual! Here you will find resources for using "
-"HydrothermalFoam and examples of what it can do."
-msgstr "欢迎访问 |foam| 的使用手册! 其中展示了一些关于使用 |foam| 的教程、例子和其他相关资源。"
+"[01 Dec. 2020] (a0419165_): Add access of **enthalpy** for IAPWS thermal-"
+"physical model."
+msgstr ""
+
+#: ../../source/index.rst:55
+msgid ""
+"[04 Dec. 2020] (0c42a6c2_): Add :code:`cutoffT` option for IAPWS thermal-"
+"physical model to cutoff temperature to avoid temperature higher magmatic"
+" temperature of MOR when using :code:`hydrothermalHeatFlux` boundary "
+"condition. see below and :numref:`lst:thermophysicalProperties` for "
+"example."
+msgstr ""
+
+#: ../../source/index.rst:77
+msgid ""
+"[16 Dec. 2020] (502c669e_): Update compilation of freesteam, see "
+":ref:`installation_thermophysical_build_freesteam`"
+msgstr ""
+

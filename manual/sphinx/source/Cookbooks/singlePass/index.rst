@@ -58,7 +58,7 @@ the model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
 
     .. tab:: Streamlines and velocity arrows
 
-        This is a interactive vtk scense.
+        This is an interactive vtk scense.
 
         .. raw:: html
             
@@ -110,7 +110,7 @@ the model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
 
     .. tab:: Streamlines and velocity arrows
 
-        This is a interactive vtk scense.
+        This is an interactive vtk scense.
 
         .. raw:: html
             
@@ -153,7 +153,7 @@ The model geometry, mesh and boundary conditions are shown in :numref:`fig:singl
 
     .. tab:: Streamlines and velocity arrows
 
-        This is a interactive vtk scense.
+        This is an interactive vtk scense.
 
         .. raw:: html
             

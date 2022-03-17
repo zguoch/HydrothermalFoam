@@ -16,6 +16,10 @@
 
 .. _HydrothermalFoam: https://gitlab.com/gmdpapers/hydrothermalfoam
 
+.. _HydrostaticPressureFoam: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/solvers/HydrothermalSinglePhaseDarcyFoam/HydrostaticPressureFoam
+
+.. _HydrothermalSinglePhaseDarcyFoam: https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/master/solvers/HydrothermalSinglePhaseDarcyFoam
+
 .. _scons: https://scons.org
 
 .. _cmake: https://cmake.org
@@ -89,13 +93,14 @@
 
 .. |foam| replace:: HydrothermalFoam_
 
-.. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam
+.. |darcyfoam| replace:: HydrothermalSinglePhaseDarcyFoam_
+
+.. |psFoam| replace:: HydrostaticPressureFoam_
 
 .. |anhydritefoam| replace:: HydrothermalSinglePhaseDarcyAnhydriteFoam
 
 .. |paper_hydrothermalfoam| replace:: the manuscript(Guo, Ruepke & Tao, 2020)
 
 .. |degC| replace:: :math:`^{\circ}\text{C}`
-
 
 

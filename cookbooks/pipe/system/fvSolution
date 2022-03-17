@@ -41,6 +41,18 @@ solvers
         $T;
         relTol          0;
     }
+    p_static
+    {
+        solver          PBiCG;
+        preconditioner  DILU;
+        tolerance       1e-16;
+        relTol          0;
+    }
+    p_staticFinal
+    {
+        $p_static;
+        relTol          0;
+    }
 }
 
 PIMPLE

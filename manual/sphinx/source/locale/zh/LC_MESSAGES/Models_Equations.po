@@ -9,24 +9,44 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-06 10:24+0100\n"
+"POT-Creation-Date: 2022-03-17 15:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.7.0\n"
+"Generated-By: Babel 2.9.1\n"
+
+#: ../../source/Models_Equations/hydrostaticPressure.rst:5
+msgid "Hydrostatic pressure"
+msgstr ""
+
+#: ../../source/Models_Equations/hydrostaticPressure.rst:11
+msgid "Equation"
+msgstr ""
+
+#: ../../source/Models_Equations/hydrostaticPressure.rst:13
+msgid "The hydrostatic pressure is defined as :eq:`eq:p_static`,"
+msgstr ""
+
+#: ../../source/Models_Equations/hydrostaticPressure.rst:15
+msgid "\\nabla p_{static} =\\rho \\vec{g}"
+msgstr ""
 
 #: ../../source/Models_Equations/index.rst:5
 msgid "Model description"
 msgstr "模型描述"
 
-#: ../../source/Models_Equations/index.rst:11
+#: ../../source/Models_Equations/model.rst:5
+msgid "Single phase hydrothermal flow"
+msgstr ""
+
+#: ../../source/Models_Equations/model.rst:11
 msgid "Solver and equations"
 msgstr "求解器和方程"
 
-#: ../../source/Models_Equations/index.rst:13
+#: ../../source/Models_Equations/model.rst:13
 msgid ""
 "The solver is named :code:`HydrothermalSinglePhaseDarcyFoam`, which is "
 "designed to resolve fluid flow within submarine hydrothermal circulation "
@@ -38,24 +58,24 @@ msgstr ""
 "，用于求解海底热液循环系统中热液流体流动的动力学问题。热液流体流动规律的控制方程为：达西定律(方程\\ :eq:`eq:darcy`), "
 "连续性方程 (方程\\ :eq:`eq:conti`) 和能量守恒方程 (方程\\ :eq:`eq:temperature`),"
 
-#: ../../source/Models_Equations/index.rst:18
+#: ../../source/Models_Equations/model.rst:18
 msgid "\\vec{U} = - \\frac{k}{\\mu_f} (\\nabla p -\\rho \\vec{g})"
 msgstr ""
 
-#: ../../source/Models_Equations/index.rst:23
+#: ../../source/Models_Equations/model.rst:23
 msgid ""
 "\\varepsilon \\frac{\\partial \\rho_f}{\\partial t} + \\nabla \\cdot "
 "(\\vec{U} \\rho_f)"
 msgstr ""
 
-#: ../../source/Models_Equations/index.rst:28
+#: ../../source/Models_Equations/model.rst:28
 msgid ""
 "\\varepsilon \\rho_f \\left( \\beta_f \\frac{\\partial p}{\\partial t} - "
 "\\alpha_f \\frac{\\partial T}{\\partial t} \\right) = \\nabla \\cdot "
 "\\left( \\rho_f \\frac{k}{\\mu_f} (\\nabla p - \\rho_f \\vec{g}) \\right)"
 msgstr ""
 
-#: ../../source/Models_Equations/index.rst:33
+#: ../../source/Models_Equations/model.rst:33
 msgid ""
 "(\\varepsilon \\rho_f C_{pf} + (1-\\varepsilon)\\rho_r "
 "C_{pr})\\frac{\\partial T}{\\partial t} = \\nabla \\cdot (\\lambda_r "
@@ -64,7 +84,7 @@ msgid ""
 "\\rho_f}{\\partial ln T} \\right)_p \\frac{Dp}{Dt}"
 msgstr ""
 
-#: ../../source/Models_Equations/index.rst:38
+#: ../../source/Models_Equations/model.rst:38
 msgid ""
 "where the pressure equation :eq:`eq:pressure` is derived from continuity "
 "equation :eq:`eq:conti` and Darcy's law :eq:`eq:darcy` (see "
@@ -73,23 +93,23 @@ msgstr ""
 "其中压力方程\\ :eq:`eq:pressure`\\ 是连续性方程\\ :eq:`eq:conti`\\ 与达西定律\\ "
 ":eq:`eq:darcy`\\ 结合起来推导得到的。 (见\\ :cite:`hasenclever2014hybrid`)。"
 
-#: ../../source/Models_Equations/index.rst:41
+#: ../../source/Models_Equations/model.rst:41
 msgid ""
 "see |paper_hydrothermalfoam| for details of symbols and mathematical "
 "model description."
 msgstr "符号的详细意义及数学模型描述见\\ |paper_hydrothermalfoam|\\ 。"
 
-#: ../../source/Models_Equations/index.rst:46
+#: ../../source/Models_Equations/model.rst:46
 msgid "Boundary conditions"
 msgstr "边界条件"
 
-#: ../../source/Models_Equations/index.rst:48
+#: ../../source/Models_Equations/model.rst:48
 msgid ""
 "The available boundary conditions (BCs) of temperature and pressure for "
 ":code:`HydrothermalSinglePhaseDarcyFoam` are presented below."
 msgstr "求解器\\ :code:`HydrothermalSinglePhaseDarcyFoam`\\ 可用的边界条件列举如下。"
 
-#: ../../source/Models_Equations/index.rst:51
+#: ../../source/Models_Equations/model.rst:51
 msgid ""
 "Syntax of all the input files of OpenFOAM, thus of |foam| is C++ style. "
 "The basic form of a boundary condition can be written as following "
@@ -98,7 +118,7 @@ msgstr ""
 "OpenFOAM所有的输入文件的语法格式都是类似于C++的，当然\\ |foam|\\ 也继承了这种特性。 "
 "边界条件的定义是一种字典类型，其基本格式如下"
 
-#: ../../source/Models_Equations/index.rst:64
+#: ../../source/Models_Equations/model.rst:64
 msgid ""
 "where :code:`type` and :code:`value` are always compulsive keys, and "
 "sometime the :code:`value` key is just a placeholder but have to be "
@@ -111,30 +131,30 @@ msgstr ""
 "表示一些可选的参数，用于一些特殊的边界条件的定义，比如\\ :code:`HydrothermalHeatFlux`\\ 边界条件中的\\ "
 ":code:`qmax`\\ 参数。"
 
-#: ../../source/Models_Equations/index.rst:70
+#: ../../source/Models_Equations/model.rst:70
 msgid "Basic boundary conditions"
 msgstr "基本边界条件"
 
-#: ../../source/Models_Equations/index.rst:75
+#: ../../source/Models_Equations/model.rst:75
 msgid "Empty BC: :code:`empty`"
 msgstr "空边界条件：\\ :code:`empty`"
 
-#: ../../source/Models_Equations/index.rst:77
+#: ../../source/Models_Equations/model.rst:77
 msgid ""
 "The empty BC is used and only applied on non-computed patches for one-"
 "dimensional and two-dimensional models. See :numref:`lst:BC_empty` for "
 "example."
 msgstr "空边界条件一般用于一维和二维情况下，用于指定没有参与计算的边界。示例见\\ :numref:`lst:BC_empty`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:79
+#: ../../source/Models_Equations/model.rst:79
 msgid "Example of empty BC for a 2D model"
 msgstr "一个二维模型中的空边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:91
+#: ../../source/Models_Equations/model.rst:91
 msgid "Fixed value BC: :code:`fixedValue`"
 msgstr "固定值边界条件：\\ :code:`fixedValue`"
 
-#: ../../source/Models_Equations/index.rst:93
+#: ../../source/Models_Equations/model.rst:93
 msgid ""
 "This is the basic and commonly used Dirichlet BC in OpenFOAM, "
 ":math:`f=f_0\\ on\\ \\partial \\Omega`, where :math:`f` denotes some "
@@ -145,15 +165,15 @@ msgstr ""
 "\\Omega`, 其中\\ :math:`f`\\ 表示某个场，而\\ :math:`\\Omega`\\ 表示某个边界(*下同*)示例见\\ "
 ":numref:`lst:BC_fixedValue`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:97
+#: ../../source/Models_Equations/model.rst:97
 msgid "Example of fixedValue BC"
 msgstr "固定值边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:110
+#: ../../source/Models_Equations/model.rst:110
 msgid "Fixed gradient: :code:`fixedGradient`"
 msgstr "固定梯度边界条件: :code:`fixedGradient`"
 
-#: ../../source/Models_Equations/index.rst:112
+#: ../../source/Models_Equations/model.rst:112
 msgid ""
 "Just like its name, fixedGradient specify a Neumann boundary condition on"
 " a patch. :math:`\\nabla f=g_0\\ on\\ \\partial \\Omega`. See "
@@ -162,15 +182,15 @@ msgstr ""
 "从其名字中就可以很容易看出, 固定梯度边界条件是用来指定一个边界上的第二类边界条件值的：\\ :math:`\\nabla f=g_0\\ "
 "对于边界\\ \\partial \\Omega`\\ 。示例见\\ :numref:`lst:BC_fixedGradient`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:116
+#: ../../source/Models_Equations/model.rst:116
 msgid "Example of fixedGradient BC."
 msgstr "固定梯度边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:129
+#: ../../source/Models_Equations/model.rst:129
 msgid "Zero gradient: :code:`zeroGradient`"
 msgstr "零梯度边界条件: :code:`zeroGradient`"
 
-#: ../../source/Models_Equations/index.rst:131
+#: ../../source/Models_Equations/model.rst:131
 msgid ""
 "It is a special case of :code:`fixedGradient`. :math:`\\nabla f=0\\ on\\ "
 "\\partial \\Omega`. See :numref:`lst:BC_zeroGradient` for example."
@@ -178,11 +198,11 @@ msgstr ""
 "这是一种特殊的固定梯度边界条件\\ :math:`\\nabla f=0\\ 对于边界\\ \\partial \\Omega`\\ 。示例见\\"
 " :numref:`lst:BC_zeroGradient` \\。"
 
-#: ../../source/Models_Equations/index.rst:135
+#: ../../source/Models_Equations/model.rst:135
 msgid "Example of zeroGradient BC for temperature."
 msgstr "零梯度边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:145
+#: ../../source/Models_Equations/model.rst:145
 msgid ""
 ":code:`zeroGradient` **is always applied for permeability**. Because "
 "permeability is not a primary variable and thus dont't need to solve it. "
@@ -194,11 +214,11 @@ msgstr ""
 "**渗透率(permeability)通常都使用零梯度边界条件**：\\ :code:`zeroGradient`\\ "
 "。有两个原因：（1）求解器中并没有渗透率的控制方程，即不用求解以渗透率为变量的偏微分方程，实际上不需要给渗透率指定边界条件。（2）在实际的热液循环模拟中，渗透率往往不是一个固定值，而是与温度场类似也可以看做是一个长，是空间的函数有时候或者还是时间的函数。所以需要向温度和压力一样给出输入文件，给出其初始场分布。而对于OpenFOAM的输入场数据文件，必须指定边界条件，就像上面讲到的边界条件字典中的占位符一样。所以，为了不影响渗透率在边界上的值，其边界条件总是建议设置为零梯度。"
 
-#: ../../source/Models_Equations/index.rst:153
+#: ../../source/Models_Equations/model.rst:153
 msgid "Fixed flux pressure: :code:`fixedFluxPressure`"
 msgstr "固定物质通量边界条件\\ :code:`fixedFluxPressure`"
 
-#: ../../source/Models_Equations/index.rst:155
+#: ../../source/Models_Equations/model.rst:155
 msgid ""
 "This boundary condition sets the pressure gradient to the provided value "
 "such that the flux on the boundary is that specified by the velocity "
@@ -211,7 +231,7 @@ msgstr ""
 "此边界条件是针对压力场给定的，其实给压力指定一个第二类边界条件。示例见\\ "
 ":numref:`lst:BC_fixedFluxPressure`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:161
+#: ../../source/Models_Equations/model.rst:161
 msgid ""
 "We highly recommend the new defined :code:`noFlux` or "
 ":code:`hydrothermalMassFluxPressure` (see :numref:`sec:BC_pressure`, "
@@ -222,15 +242,15 @@ msgstr ""
 ":code:`hydrothermalMassFluxPressure` (见\\ :numref:`sec:BC_pressure`, "
 ":numref:`sec:BC_hydrothermalMassFluxPressure`)。"
 
-#: ../../source/Models_Equations/index.rst:163
+#: ../../source/Models_Equations/model.rst:163
 msgid "Example of fixedFluxPressure BC"
 msgstr "固定物质通量边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:175
+#: ../../source/Models_Equations/model.rst:175
 msgid "Inlet and outlet BC: :code:`inletOutlet`"
 msgstr "入口和出口边界条件：\\ :code:`inletOutlet`"
 
-#: ../../source/Models_Equations/index.rst:177
+#: ../../source/Models_Equations/model.rst:177
 msgid ""
 "This is a generic outflow boundary condition and is commonly applied to "
 "temperature :code:`T` at seafloor boundary. It is a mixed boundary "
@@ -242,25 +262,25 @@ msgstr ""
 ":code:`zeroGradient`\\ 边界条件，如果是冷的海水从海底流入热液系统，则用\\ :code:`fixedValue`\\ "
 "边界条件。二者的切换是通过流体的速度方向确定的。示例见\\ :numref:`lst:BC_inletOutlet`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:181
+#: ../../source/Models_Equations/model.rst:181
 msgid "Example of inletOutlet BC"
 msgstr "入口出口边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:196
+#: ../../source/Models_Equations/model.rst:196
 msgid "Customized boundary conditions for pressure"
 msgstr "自定义压力边界条件"
 
-#: ../../source/Models_Equations/index.rst:198
+#: ../../source/Models_Equations/model.rst:198
 msgid ""
 "The following customized boundary conditions of pressure :code:`p` are "
 "designed for seafloor hydrothermal models."
 msgstr "下面列出了为海底热液循环模型中的压力场\\ :code:`p`\\ 设计的自定义边界条件。"
 
-#: ../../source/Models_Equations/index.rst:203
+#: ../../source/Models_Equations/model.rst:203
 msgid "Zero mass flux BC: :code:`noFlux`"
 msgstr "零通量边界条件：\\ :code:`noFlux`"
 
-#: ../../source/Models_Equations/index.rst:205
+#: ../../source/Models_Equations/model.rst:205
 msgid ""
 "This boundary condition is always applied on impermeable insulating "
 "boundary, e.g. side wall. See :numref:`lst:BC_noFlux` for example and "
@@ -269,15 +289,15 @@ msgstr ""
 "此边界条件通常用于绝热费渗透性的边界，比如一个模型的两侧，或者物质通量为零的底部边界。示例见\\ "
 ":numref:`lst:BC_noFlux`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:208
+#: ../../source/Models_Equations/model.rst:208
 msgid "Example of noFlux BC"
 msgstr "零通量边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:224
+#: ../../source/Models_Equations/model.rst:224
 msgid "Seafloor BC: :code:`submarinePressure`"
 msgstr "海底压力边界条件：\\ :code:`submarinePressure`"
 
-#: ../../source/Models_Equations/index.rst:226
+#: ../../source/Models_Equations/model.rst:226
 msgid ""
 "This is a spatial coordinate dependent Dirichlet BC and is derived from "
 ":code:`fixedValue` BC. The pressure boundary value is the hydrostatic "
@@ -290,15 +310,15 @@ msgstr ""
 " 坐标值计算静水压。这个边界条件通常应用于对应于海底的边界面。实例见\\ :numref:`lst:BC_submarinePressure`\\"
 " 。"
 
-#: ../../source/Models_Equations/index.rst:232
+#: ../../source/Models_Equations/model.rst:232
 msgid "Example of submarinePressure BC"
 msgstr "海底压力边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:244
+#: ../../source/Models_Equations/model.rst:244
 msgid "Mass flux BC: :code:`hydrothermalMassFluxPressure`"
 msgstr "物质通量边界条件：\\ :code:`hydrothermalMassFluxPressure`"
 
-#: ../../source/Models_Equations/index.rst:246
+#: ../../source/Models_Equations/model.rst:246
 msgid ""
 "According Darcy's law :eq:`eq:darcy`, gradient of pressure can be "
 "expressed by velocity, thus expressed by mass flux. See "
@@ -307,11 +327,11 @@ msgstr ""
 "根据达西定律\\ :eq:`eq:darcy`\\ ，压力的梯度可以用速度表示，因此可以用物质通量来表示。示例见\\ "
 ":numref:`lst:BC_hydrothermalMassFluxPressure`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:250
+#: ../../source/Models_Equations/model.rst:250
 msgid "Example of hydrothermalMassFluxPressure BC"
 msgstr "物质通量边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:260
+#: ../../source/Models_Equations/model.rst:260
 msgid ""
 "where :code:`q` in the dictionary denotes mass flux value with unit of "
 ":math:`kg/m^2/s`. If mass flux represents inflow through the boundary, "
@@ -320,15 +340,15 @@ msgstr ""
 "其中边界条件字典中的\\ :code:`q`\\ 关键词就是表示物质通量，单位为\\ :math:`kg/m^2/s`\\ "
 "。如果物质通量通过边界流向网格内部，则数值为负；反之为正。"
 
-#: ../../source/Models_Equations/index.rst:265
+#: ../../source/Models_Equations/model.rst:265
 msgid "Customized boundary conditions for temperature"
 msgstr "自定义温度边界条件"
 
-#: ../../source/Models_Equations/index.rst:270
+#: ../../source/Models_Equations/model.rst:270
 msgid "Heat flux BC: :code:`hydrothermalHeatFlux`"
 msgstr "热通量边界条件：:code:`hydrothermalHeatFlux`"
 
-#: ../../source/Models_Equations/index.rst:272
+#: ../../source/Models_Equations/model.rst:272
 msgid ""
 "A commonly used Neumann boundary condition of temperature :code:`T` in "
 "hydrothermal modeling is heat flux (:math:`W/m^2`) BC. For example, it is"
@@ -342,11 +362,27 @@ msgstr ""
 ":numref:`lst:BC_hydrothermalHeatFlux`\\ ，底部边界(命名为\\ "
 ":code:`heatsource`)的热通量为\\ :math:`5\\ W/m^2`\\ ，表示热液系统的驱动热源。"
 
-#: ../../source/Models_Equations/index.rst:277
-msgid "Example of hydrothermalHeatFlux BC"
+#: ../../source/Models_Equations/model.rst:279
+#, fuzzy
+msgid "Example of fixed hydrothermalHeatFlux BC"
 msgstr "热通量边界条件示例"
 
-#: ../../source/Models_Equations/index.rst:289
+#: ../../source/Models_Equations/model.rst:293
+#, fuzzy
+msgid "Example of gaussian shaped 2d hydrothermalHeatFlux BC"
+msgstr "热通量边界条件示例"
+
+#: ../../source/Models_Equations/model.rst:310
+#, fuzzy
+msgid "Example of gaussian shaped 3d hydrothermalHeatFlux BC"
+msgstr "热通量边界条件示例"
+
+#: ../../source/Models_Equations/model.rst:328
+#, fuzzy
+msgid "Example of linear shaped 2d hydrothermalHeatFlux BC"
+msgstr "热通量边界条件示例"
+
+#: ../../source/Models_Equations/model.rst:343
 msgid ""
 "The :code:`hydrothermalHeatFlux` also support Gaussian shape heat flux, "
 "see equation :eq:`eq:gauss_hf` and :numref:`fig:gauss_hf`."
@@ -354,13 +390,13 @@ msgstr ""
 "热通量边界条件\\ :code:`hydrothermalHeatFlux`\\ 也支持常用的高斯型热通量分布，见公式\\ "
 ":eq:`eq:gauss_hf`\\ 和\\ :numref:`fig:gauss_hf`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:291
+#: ../../source/Models_Equations/model.rst:345
 msgid ""
 "q_h(x,z) = q_{min} + (q_{max}-q_{min})e^{-\\frac{(x-x_0)^2 + "
 "(y-z_0)^2}{2c^2}}"
 msgstr ""
 
-#: ../../source/Models_Equations/index.rst:296
+#: ../../source/Models_Equations/model.rst:350
 msgid ""
 "See :numref:`lst:BC_hydrothermalHeatFlux_2D` and "
 ":numref:`lst:BC_hydrothermalHeatFlux_3D` for 2D and 3D example, "
@@ -370,27 +406,27 @@ msgstr ""
 ":numref:`lst:BC_hydrothermalHeatFlux_2D`\\ 和\\ "
 ":numref:`lst:BC_hydrothermalHeatFlux_3D`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:298
+#: ../../source/Models_Equations/model.rst:352
 msgid ""
 "Example of Gaussian shape heat flux BC for 2D model (see also "
 ":numref:`fig:gauss_hf`)"
 msgstr "高斯型分布的热通量边界条件的二维使用示例(见\\ :numref:`fig:gauss_hf`)"
 
-#: ../../source/Models_Equations/index.rst:319
+#: ../../source/Models_Equations/model.rst:373
 msgid ""
 "Gaussian shape heat flux curve corresponding to "
 ":numref:`lst:BC_hydrothermalHeatFlux_2D`."
 msgstr "与\\ :numref:`lst:BC_hydrothermalHeatFlux_2D`\\ 指定的热通量边界条件的热通量沿着边界的变化曲线。"
 
-#: ../../source/Models_Equations/index.rst:321
+#: ../../source/Models_Equations/model.rst:375
 msgid "Example of Gaussian shape heat flux BC for 3D model"
 msgstr "高斯型热通量边界条件在三维模型中的使用实例"
 
-#: ../../source/Models_Equations/index.rst:339
+#: ../../source/Models_Equations/model.rst:393
 msgid "Coded boundary conditions"
 msgstr "代码定义边界条件"
 
-#: ../../source/Models_Equations/index.rst:341
+#: ../../source/Models_Equations/model.rst:395
 msgid ""
 "The :code:`fixedValue` BC metioned above basiclly specifys a constant "
 "boundary condition value. OpenFOAM provided a so-called dynamic compiling"
@@ -400,17 +436,17 @@ msgstr ""
 "上面提到的\\ :code:`fixedValue`\\ "
 "只是指定了一个常数边界条件值。OpenFOAM提供了一种所谓的动态编译机制，可以通过代码在运行时自定义固定值边界条件。比如与坐标有关的固定值边界条件。"
 
-#: ../../source/Models_Equations/index.rst:344
+#: ../../source/Models_Equations/model.rst:398
 msgid "**Coded fixed value BC**: :code:`codedFixedValue`"
 msgstr "代码自定义固定值边界条件：\\ :code:`codedFixedValue`"
 
-#: ../../source/Models_Equations/index.rst:347
+#: ../../source/Models_Equations/model.rst:401
 msgid ""
 "Some programing experience of OpenFOAM, at least C++ is required to use "
 "this boundary condition."
 msgstr "使用此边界条件需要OpenFOAM编程基础，至少需要具备C++的编程经验。"
 
-#: ../../source/Models_Equations/index.rst:349
+#: ../../source/Models_Equations/model.rst:403
 msgid ""
 "An example of a Gaussian shape fixed temperature boundary condition is "
 "shown in :numref:`lst:BC_codedFixedValue`."
@@ -418,11 +454,11 @@ msgstr ""
 "与上面讲到的高斯型热通量边界条件类似，我们也可以用代码在运行时动态定义一个高斯型的固定值温度边界条件，见\\ "
 ":numref:`lst:BC_codedFixedValue`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:351
+#: ../../source/Models_Equations/model.rst:405
 msgid "Example of Gaussian shape fixed temperature (:code:`T`) BC of a 2D model."
 msgstr "代码自定义高斯型固定值温度(:code:`T`)边界条件在二维模型中的使用实例"
 
-#: ../../source/Models_Equations/index.rst:372
+#: ../../source/Models_Equations/model.rst:426
 msgid ""
 "The code shown in :numref:`lst:BC_codedFixedValue` implements a Dirichlet"
 " boundary condition for temperature :code:`T` which varies along "
@@ -438,28 +474,28 @@ msgstr ""
 ":code:`codedMixed`\\ 边界条件用于在运行时动态编译/自定义混合边界条件。更多细节见\\ `OpenFOAM "
 "documentation <https://openfoam.org>`_\\ 。"
 
-#: ../../source/Models_Equations/index.rst:380
+#: ../../source/Models_Equations/model.rst:434
 msgid ""
 "Gaussian shape temperature curve corresponding to "
 ":numref:`lst:BC_codedFixedValue`."
 msgstr "与\\ :numref:`lst:BC_codedFixedValue`\\ 对应的温度边界条件变化曲线"
 
-#: ../../source/Models_Equations/index.rst:383
+#: ../../source/Models_Equations/model.rst:437
 msgid "Properties"
 msgstr "属性"
 
-#: ../../source/Models_Equations/index.rst:385
+#: ../../source/Models_Equations/model.rst:439
 #, fuzzy
 msgid ""
 "The parameters in the governing equations can be classified as properties"
 " of porous medium and fluid, respectively."
 msgstr "控制方程中的参数可以分为与运输有关的属性和与热物理有关的属性，分别称之为运输属性和热物理属性。"
 
-#: ../../source/Models_Equations/index.rst:390
+#: ../../source/Models_Equations/model.rst:444
 msgid "Thermophysical properties"
 msgstr "热物理属性"
 
-#: ../../source/Models_Equations/index.rst:392
+#: ../../source/Models_Equations/model.rst:446
 msgid ""
 "The thermophysical properties describe the equation of state (EOS) and "
 "thermodynamic properties of a specific fluid, e.g. water. For single "
@@ -480,11 +516,11 @@ msgstr ""
 "水的热物理模型\\ :code:`htHydroThermo`\\ 的用法见\\ "
 ":numref:`lst:thermophysicalProperties`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:398
+#: ../../source/Models_Equations/model.rst:452
 msgid "Usage of thermophysical model of :code:`htHydroThermo`."
 msgstr "热物理模型\\ :code:`htHydroThermo`\\ 的用法示例"
 
-#: ../../source/Models_Equations/index.rst:407
+#: ../../source/Models_Equations/model.rst:494
 msgid ""
 ":code:`htHydroThermo` is the unique support thermophysical model for "
 "solver of :code:`HydrothermalSinglePhaseDarcyFoam` so far. Therefore, "
@@ -496,7 +532,7 @@ msgstr ""
 ":numref:`lst:thermophysicalProperties` **并保存在字典文件** "
 ":code:`constant/thermophysicalProperties`\\ 中。"
 
-#: ../../source/Models_Equations/index.rst:411
+#: ../../source/Models_Equations/model.rst:498
 msgid ""
 "The temperature and pressure limitation of :code:`htHydroThermo` are "
 ":math:`[273.15, 1073.15]\\ K` and :math:`[10^5, 10^8]\\ Pa`, "
@@ -507,12 +543,12 @@ msgstr ""
 "1073.15]\\ K`\\ 和\\ :math:`[10^5, 10^8]\\ Pa`\\ "
 "。所以，在使用过程中必须保证温度和压力在有效范围内。"
 
-#: ../../source/Models_Equations/index.rst:418
+#: ../../source/Models_Equations/model.rst:505
 #, fuzzy
 msgid "Porous medium properties"
 msgstr "运输属性"
 
-#: ../../source/Models_Equations/index.rst:420
+#: ../../source/Models_Equations/model.rst:507
 #, fuzzy
 msgid ""
 "The properties of porous media in |foam| are :code:`porosity`, thermal "
@@ -527,11 +563,11 @@ msgstr ""
 ":code:`constant/transportProperties`\\ 字典文件中，见\\ "
 ":numref:`lst:transportProperties`\\ 。"
 
-#: ../../source/Models_Equations/index.rst:425
+#: ../../source/Models_Equations/model.rst:512
 msgid "Example of transport properties."
 msgstr "运输属性字典文件示例"
 
-#: ../../source/Models_Equations/index.rst:434
+#: ../../source/Models_Equations/model.rst:521
 msgid ""
 "This is the new changes in `v1.0.1 "
 "<https://gitlab.com/gmdpapers/hydrothermalfoam/-/tree/f5419df319d6a9b7da5872841635e58f259a3394>`_"

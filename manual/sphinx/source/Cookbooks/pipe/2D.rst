@@ -64,7 +64,7 @@ There are five highlights in the pipe model.
 
     .. tab:: Streamlines and velocity arrows
 
-        This is a interactive vtk scense.
+        This is an interactive vtk scense.
 
         .. raw:: html
             

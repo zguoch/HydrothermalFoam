@@ -37,6 +37,7 @@
 //---------------------------------------------
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
+// Keep other things same as HydrothermalSinglePhaseDarcyFoam !!!
 int main(int argc, char *argv[])
 {
     #include "postProcess.H"
@@ -46,34 +47,21 @@ int main(int argc, char *argv[])
     #include "createMesh.H"
     #include "createControl.H"
     #include "createFields.H"
+    // create p_static field and initialize it as p
+    volScalarField p_static(IOobject( "p_static", runTime.timeName(), mesh, IOobject::NO_READ, IOobject::AUTO_WRITE), p);
     #include "createTimeControls.H"
     {
         #include "readTimeControls.H"
-        volScalarField rAU(permeability/mu); //K/mu
+        volScalarField rAU(permeability/mu); //This is required by noFlux boundary condition of p
         surfaceScalarField rhorAUf("rhorAUf", fvc::interpolate(rho*rAU));//rho/A on surface
         surfaceScalarField phig("phig",(fvc::interpolate(rho)*rhorAUf * g) & mesh.Sf());
-        surfaceScalarField phi_g
-        (
-            IOobject
-            (
-                "phi_g",
-                runTime.timeName(),
-                mesh,
-                IOobject::READ_IF_PRESENT,
-                IOobject::AUTO_WRITE
-            ),
-            g0 & mesh.Sf()
-        );
+        surfaceScalarField phi_g("phi_g", g & mesh.Sf());
 
-        fvScalarMatrix psEqn
-        (
-            fvm::div(phi_g,p_static) == rho*magSqr(g0)
-        );
+        fvScalarMatrix psEqn( fvm::div(phi_g,p_static) == rho*magSqr(g) );
         psEqn.solve();
         volScalarField p_dynamic("p_dynamic", p - p_static);
         p_static.write();
         p_dynamic.write();
-
     }
 
     Info<< "End\n" << endl;

@@ -9,14 +9,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HydrothermalFoam 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-06 10:24+0100\n"
+"POT-Creation-Date: 2022-03-17 15:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.7.0\n"
+"Generated-By: Babel 2.9.1\n"
 
 #: ../../source/Cookbooks/box/3Dbox.rst:8
 msgid "3D box"
@@ -77,51 +77,34 @@ msgid ""
 "following static figure and interactive vtk scene."
 msgstr "网格和温度的底部边界条件分别显示为下面的 静态图片和交互式的VTK场景。"
 
-#: ../../source/Cookbooks/box/3Dbox.rst:51
-#: ../../source/Cookbooks/box/parallelComputing.rst:44
-#: ../../source/Cookbooks/pipe/2D.rst:16 ../../source/Cookbooks/pipe/3D.rst:17
-msgid "Mesh"
-msgstr "网格"
-
-#: ../../source/Cookbooks/box/3Dbox.rst:56
-#: ../../source/Cookbooks/box/3Dbox.rst:81
+#: ../../source/Cookbooks/box/3Dbox.rst:54
+#: ../../source/Cookbooks/box/3Dbox.rst:79
 msgid "The screenshot of mesh of 3D box model."
 msgstr "三维盒子模型的网格"
 
-#: ../../source/Cookbooks/box/3Dbox.rst:58
-msgid "BC"
-msgstr "边界条件"
-
-#: ../../source/Cookbooks/box/3Dbox.rst:63
-#: ../../source/Cookbooks/box/3Dbox.rst:87
+#: ../../source/Cookbooks/box/3Dbox.rst:61
+#: ../../source/Cookbooks/box/3Dbox.rst:85
 msgid "The bottom boundary condition of temperature of the 3D box model."
 msgstr "三维盒子模型的温度底部边界条件"
 
 #: ../../source/Cookbooks/box/3Dbox.rst:65
-#: ../../source/Cookbooks/box/parallelComputing.rst:51
-#: ../../source/Cookbooks/pipe/2D.rst:23 ../../source/Cookbooks/pipe/3D.rst:24
-#: ../../source/Cookbooks/pipe/3D.rst:38
-msgid "Interactive"
-msgstr "交互式"
-
-#: ../../source/Cookbooks/box/3Dbox.rst:67
 msgid "Mesh and bottom boundary condition of temperature."
 msgstr "网格和温度的底部边界条件"
 
-#: ../../source/Cookbooks/box/3Dbox.rst:75
+#: ../../source/Cookbooks/box/3Dbox.rst:73
 msgid ""
 "The mesh is shown in :numref:`fig:3Dbox:mesh` and the bottom boundary "
 "condition of temperature is shown in :numref:`fig:3Dbox:bcT`."
 msgstr "网格见\\ :numref:`fig:3Dbox:mesh`\\ ，温度的底部边界条件见\\ :numref:`fig:3Dbox:bcT`\\ 。"
 
-#: ../../source/Cookbooks/box/3Dbox.rst:92
-#: ../../source/Cookbooks/box/3Dbox.rst:100
+#: ../../source/Cookbooks/box/3Dbox.rst:90
+#: ../../source/Cookbooks/box/3Dbox.rst:98
 msgid ""
 "The isothermal surface of 300 |degC| , flow arrows and stream lines are "
 "shown below."
 msgstr "300 |degC|\\ 等温面、流场箭头和流线显示如下。"
 
-#: ../../source/Cookbooks/box/3Dbox.rst:106
+#: ../../source/Cookbooks/box/3Dbox.rst:104
 msgid ""
 "The isothermal surface of 300 |degC| = 573.15 K, flow arrows and stream "
 "lines of the 3D box simulation at 265 year. The unit of temperature in "
@@ -551,43 +534,27 @@ msgid ""
 "figure and interactive vtk scene."
 msgstr "被分解的三维盒子模型的网格如下面的静态图片和交互式VTK场景所示。"
 
-#: ../../source/Cookbooks/box/parallelComputing.rst:49
-#: ../../source/Cookbooks/box/parallelComputing.rst:53
-#: ../../source/Cookbooks/box/parallelComputing.rst:67
+#: ../../source/Cookbooks/box/parallelComputing.rst:47
+#: ../../source/Cookbooks/box/parallelComputing.rst:51
+#: ../../source/Cookbooks/box/parallelComputing.rst:65
 msgid "The decomposed mesh of the 3D box."
 msgstr "被分解的三维盒子模型的网格"
 
-#: ../../source/Cookbooks/box/parallelComputing.rst:61
+#: ../../source/Cookbooks/box/parallelComputing.rst:59
 msgid ""
 "The decomposed mesh of the 3D box model is shown in "
 ":numref:`fig:3Dbox_par:mesh`."
 msgstr "被分解的三维盒子模型的网格见\\ :numref:`fig:3Dbox_par:mesh`\\ 。"
 
-#: ../../source/Cookbooks/box/parallelComputing.rst:73
+#: ../../source/Cookbooks/box/parallelComputing.rst:71
 #, fuzzy
 msgid "Compar serial and parallel computing"
 msgstr "并行计算"
 
-#: ../../source/Cookbooks/box/parallelComputing.rst:77
+#: ../../source/Cookbooks/box/parallelComputing.rst:75
 msgid ""
 "Compar serial and parallel computing performance of 2D box model with "
 "different boundary conditions."
-msgstr ""
-
-#: ../../source/Cookbooks/box/parallelComputing.rst:81
-msgid "fixedValue and fixedFluxPressure"
-msgstr ""
-
-#: ../../source/Cookbooks/box/parallelComputing.rst:92
-msgid "fixedValue and noFlux"
-msgstr ""
-
-#: ../../source/Cookbooks/box/parallelComputing.rst:104
-msgid "fixedHeatFlux"
-msgstr ""
-
-#: ../../source/Cookbooks/box/parallelComputing.rst:116
-msgid "fixedGradient"
 msgstr ""
 
 #: ../../source/Cookbooks/box/timeDependentPerm.rst:8
@@ -674,22 +641,22 @@ msgid ""
 "hydrothermal circulation in oceanic crust."
 msgstr "下图所示的管道模型可以近似模拟洋壳中热液循环的简单情形。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:21 ../../source/Cookbooks/pipe/2D.rst:25
-#: ../../source/Cookbooks/pipe/2D.rst:39
+#: ../../source/Cookbooks/pipe/2D.rst:19 ../../source/Cookbooks/pipe/2D.rst:23
+#: ../../source/Cookbooks/pipe/2D.rst:37
 msgid "Mesh and boundary condions of the pipe model."
 msgstr "管道模型的网格和边界条件"
 
-#: ../../source/Cookbooks/pipe/2D.rst:33
+#: ../../source/Cookbooks/pipe/2D.rst:31
 msgid ""
 "The pipe model, illustrated in :numref:`fig:pipe:mesh`, could mimic a "
 "simplified scenario of hydrothermal circulation in oceanic crust."
 msgstr ":numref:`fig:pipe:mesh`\\ 所示的管道模型可以近似模拟洋壳中热液循环的简单情形。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:41
+#: ../../source/Cookbooks/pipe/2D.rst:39
 msgid "There are five highlights in the pipe model."
 msgstr "管道模型中将展示五个亮点。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:43
+#: ../../source/Cookbooks/pipe/2D.rst:41
 msgid ""
 "To simulate a focused upflow zone in the deeper crust (e.g. layer 2B) "
 "where permeability is sufficiently low (:math:`k=10^{-15}\\ m^2`) to "
@@ -703,17 +670,17 @@ msgstr ""
 " (:math:`\\phi=1\\ g/m^2/s`)边界条件以及对温度使用\\ :code:`fixedValue` "
 "(:math:`T_{bot} = 400\\ ^{\\circ}\\text{C}`)边界条件。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:45
+#: ../../source/Cookbooks/pipe/2D.rst:43
 msgid ""
 "Hybrid mesh, triangular mesh and regular mesh, is generated by gmsh_ . "
 "The mesh in the central zone is regular."
 msgstr "用\\ gmsh_\\ 生成三角网和规则网混合的网格，流体主要对流的中心区域使用规则网。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:47
+#: ../../source/Cookbooks/pipe/2D.rst:45
 msgid "Different resolution of mesh is set by gmsh_ ."
 msgstr "利用\\ gmsh_\\ 设置不同区域不同网格分辨率。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:49
+#: ../../source/Cookbooks/pipe/2D.rst:47
 msgid ""
 "Permeability field is specified with different value for layer 2A and "
 "layer 2B by :code:`zoneToCell` keyword in :code:`setFieldDict` file."
@@ -721,45 +688,31 @@ msgstr ""
 "不同区域设置不同的渗透率，通过\\ :code:`setFieldDict`\\ 文件中的\\ :code:`zoneToCell`\\ "
 "关键词来实现。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:51
+#: ../../source/Cookbooks/pipe/2D.rst:49
 msgid ""
 "To simulate hydrothermal flow discharge out of seafloor, a "
 ":code:`inletOutlet` boundary condition of temperature is applied on the "
 "pipe top."
 msgstr "为了模拟热液在海底喷发的情况，在管道模型的顶部对温度使用\\ :code:`inletOutlet`\\ 边界条件。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:56
+#: ../../source/Cookbooks/pipe/2D.rst:54
 msgid ""
 "The temperature evolution and streamlines of the "
 ":ref:`sec_cookbook_pipe_2D` model are shown below."
 msgstr ":ref:`sec_cookbook_pipe_2D`\\ 模型的温度演化和流线显示如下。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:60
-#: ../../source/Cookbooks/singlePass/index.rst:52
-#: ../../source/Cookbooks/singlePass/index.rst:106
-#: ../../source/Cookbooks/singlePass/index.rst:151
-msgid "Temperature evolution"
-msgstr "温度演化"
-
-#: ../../source/Cookbooks/pipe/2D.rst:69
+#: ../../source/Cookbooks/pipe/2D.rst:67
 #: ../../source/Cookbooks/singlePass/index.rst:61
-#: ../../source/Cookbooks/singlePass/index.rst:115
-#: ../../source/Cookbooks/singlePass/index.rst:160
-msgid "Streamlines and velocity arrows"
-msgstr "流线和速度场箭头"
-
-#: ../../source/Cookbooks/pipe/2D.rst:71
-#: ../../source/Cookbooks/singlePass/index.rst:63
-#: ../../source/Cookbooks/singlePass/index.rst:117
-#: ../../source/Cookbooks/singlePass/index.rst:162
-msgid "This is a interactive vtk scense."
+#: ../../source/Cookbooks/singlePass/index.rst:113
+#: ../../source/Cookbooks/singlePass/index.rst:156
+msgid "This is an interactive vtk scense."
 msgstr "这是一个交互式的VTK场景"
 
-#: ../../source/Cookbooks/pipe/2D.rst:79
+#: ../../source/Cookbooks/pipe/2D.rst:75
 msgid "The temperature result is shown in :numref:`fig:pipe:result_T`."
 msgstr "温度结果见\\ :numref:`fig:pipe:result_T`\\ 。"
 
-#: ../../source/Cookbooks/pipe/2D.rst:85
+#: ../../source/Cookbooks/pipe/2D.rst:81
 msgid "Temperature result of the :ref:`sec_cookbook_pipe_2D` model."
 msgstr ":ref:`sec_cookbook_pipe_2D`\\ 模型的温度模拟结果"
 
@@ -782,16 +735,12 @@ msgstr ""
 "下图所示的三维管道模型可以通过对二维管道模型(见\\ "
 ":numref:`sec_cookbook_pipe_2D`)绕中心轴线旋转得到当然也可以将二维管道模型(:ref:`sec_cookbook_pipe_2D`)向第三个方向延伸得到。"
 
-#: ../../source/Cookbooks/pipe/3D.rst:22 ../../source/Cookbooks/pipe/3D.rst:26
-#: ../../source/Cookbooks/pipe/3D.rst:36 ../../source/Cookbooks/pipe/3D.rst:40
+#: ../../source/Cookbooks/pipe/3D.rst:20 ../../source/Cookbooks/pipe/3D.rst:24
+#: ../../source/Cookbooks/pipe/3D.rst:34 ../../source/Cookbooks/pipe/3D.rst:38
 msgid "Mesh and boundary condions of the 3D pipe model."
 msgstr "三维管道模型的网格和边界条件"
 
-#: ../../source/Cookbooks/pipe/3D.rst:31
-msgid "Mesh2"
-msgstr ""
-
-#: ../../source/Cookbooks/pipe/3D.rst:48
+#: ../../source/Cookbooks/pipe/3D.rst:46
 msgid ""
 "The three-dimensional pipe model, illustrated in "
 ":numref:`fig:pipe_3D:mesh`, is the result of a two-dimensional model(see "
@@ -803,15 +752,15 @@ msgstr ""
 ":numref:`sec_cookbook_pipe_2D`)绕中心轴线旋转得到当然也可以将二维管道模型(:ref:`sec_cookbook_pipe_2D`)向第三个方向延伸得到(见\\"
 " :numref:`fig:pipe_3D:mesh2`)。"
 
-#: ../../source/Cookbooks/pipe/3D.rst:55
+#: ../../source/Cookbooks/pipe/3D.rst:53
 msgid "Mesh of the 3D pipe model."
 msgstr "三维管道模型的网格"
 
-#: ../../source/Cookbooks/pipe/3D.rst:61
+#: ../../source/Cookbooks/pipe/3D.rst:59
 msgid "Alternative mesh of the 3D pipe model."
 msgstr "向第三个方向延伸得到的三维管道模型网格"
 
-#: ../../source/Cookbooks/pipe/3D.rst:65
+#: ../../source/Cookbooks/pipe/3D.rst:63
 msgid ""
 "The boundary conditions setup is similar to the "
 ":ref:`sec_cookbook_pipe_2D` model. One can also run this example in "
@@ -821,20 +770,20 @@ msgstr ""
 "边界条件的设置与\\ :ref:`sec_cookbook_pipe_2D`\\ 模型相似。用户也可以用并行计算运行此算例，见\\ "
 ":numref:`sec:convection_3Dbox_par`\\ 。模拟结果显示如下。"
 
-#: ../../source/Cookbooks/pipe/3D.rst:71
+#: ../../source/Cookbooks/pipe/3D.rst:69
 msgid ""
 "The isothermal surface (red) of 200 |degC| , flow arrows and stream lines"
 " of the 3D pipe simulation at 80 year are shown below."
 msgstr "三维管道模型在80年的模拟结果：200 |degC| 等温面（红色）、流场箭头和流线显示如下"
 
-#: ../../source/Cookbooks/pipe/3D.rst:79
+#: ../../source/Cookbooks/pipe/3D.rst:77
 #, fuzzy
 msgid ""
 "The isothermal surface of 200 |degC| , flow arrows and stream lines are "
 "shown in :numref:`fig:pipe_3D:result`."
 msgstr "200 |degC| 等温面、流场箭头和流线见\\ :numref:`fig:pipe_3D:result`\\ 。"
 
-#: ../../source/Cookbooks/pipe/3D.rst:85
+#: ../../source/Cookbooks/pipe/3D.rst:83
 msgid ""
 "The isothermal surface (red) of 200 |degC| = 473.15 K, flow arrows and "
 "stream lines of the 3D pipe simulation at 80 year. The unit of "
@@ -906,7 +855,7 @@ msgstr ""
 "模型参数设置与\\ :cite:`lowell2007`\\ 类似。\\ :ref:`sec_cookbook_singlepass_2D`\\ "
 "模型的温度演化和流线分布显示如下。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:71
+#: ../../source/Cookbooks/singlePass/index.rst:69
 msgid ""
 "The model setup is similar to :cite:`lowell2007`. The temperature "
 "evolution and streamlines of the :ref:`sec_cookbook_singlepass_2D` are in"
@@ -915,13 +864,13 @@ msgstr ""
 "模型参数设置与\\ :cite:`lowell2007`\\ 类似。\\ :ref:`sec_cookbook_singlepass_2D`\\ "
 "模型的温度演化和流线分布见\\ :numref:`fig:singlepass:result_T`\\ 。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:78
-#: ../../source/Cookbooks/singlePass/index.rst:131
-#: ../../source/Cookbooks/singlePass/index.rst:176
+#: ../../source/Cookbooks/singlePass/index.rst:76
+#: ../../source/Cookbooks/singlePass/index.rst:127
+#: ../../source/Cookbooks/singlePass/index.rst:170
 msgid "Temperature result of the :ref:`sec_cookbook_singlepass_2D`."
 msgstr ":ref:`sec_cookbook_singlepass_2D`\\ 模型的温度模拟结果"
 
-#: ../../source/Cookbooks/singlePass/index.rst:80
+#: ../../source/Cookbooks/singlePass/index.rst:78
 msgid ""
 "If we consider the recharge zone on the right side in single pass model "
 "shown in :numref:`fig:singlepass:model`, the hydrothermal circulation "
@@ -932,13 +881,13 @@ msgstr ""
 "model(:numref:`fig:singlepass:model`)右侧也有注水区，这种情况下的热液循环模式可能有所不同。模型示意图见\\ "
 ":numref:`fig:singlepass_Lowell2014:model`\\ 。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:88
+#: ../../source/Cookbooks/singlePass/index.rst:86
 msgid ""
 "Schematic of the full single-pass model (reproduced from "
 ":cite:`lowell2014`)."
 msgstr "完整single-pass模型示意图(根据\\ :cite:`lowell2014`\\ 重新绘制)。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:90
+#: ../../source/Cookbooks/singlePass/index.rst:88
 msgid ""
 "Here we present the full single pass mode simulation using |foam|, the "
 "model geometry, mesh and boundary conditions are shown in "
@@ -947,19 +896,19 @@ msgstr ""
 "我们这里使用\\ |foam|\\ 模拟了完整的single pass模型的热液循环模式,模型的几何结构、网格和边界条件见\\ "
 ":numref:`fig:singlepass2:model`\\ 。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:98
+#: ../../source/Cookbooks/singlePass/index.rst:96
 msgid ""
 "Model geometry, mesh and boundary conditions of the improved 2D single "
 "pass model."
 msgstr "二维完整single pass模型的几何结构、网格和边界条件 "
 
-#: ../../source/Cookbooks/singlePass/index.rst:102
+#: ../../source/Cookbooks/singlePass/index.rst:100
 msgid ""
 "The temperature evolution and streamlines of the full "
 ":ref:`sec_cookbook_singlepass_2D` are shown below."
 msgstr ":ref:`sec_cookbook_singlepass_2D`\\ 模型的温度演化和流线显示如下。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:125
+#: ../../source/Cookbooks/singlePass/index.rst:121
 msgid ""
 "The temperature evolution and streamlines of the full "
 ":ref:`sec_cookbook_singlepass_2D` are in "
@@ -968,11 +917,11 @@ msgstr ""
 ":ref:`sec_cookbook_singlepass_2D`\\ 模型的温度演化和流线见\\ "
 ":numref:`fig:singlepass:result_T`\\ 。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:134
+#: ../../source/Cookbooks/singlePass/index.rst:130
 msgid "Two-limb single pass model"
 msgstr "双支single pass模型"
 
-#: ../../source/Cookbooks/singlePass/index.rst:136
+#: ../../source/Cookbooks/singlePass/index.rst:132
 msgid ""
 "All the input files can be found in |singlepass_twolimb| directory. The "
 "model geometry, mesh and boundary conditions are shown in "
@@ -981,21 +930,51 @@ msgstr ""
 "所有的输入文件可以在\\ |singlepass_twolimb|\\ 目录中找到。模型的几何结构、网格和边界条件见\\ "
 ":numref:`fig:singlepass_twolimb:model`\\ 。"
 
-#: ../../source/Cookbooks/singlePass/index.rst:143
+#: ../../source/Cookbooks/singlePass/index.rst:139
 msgid ""
 "Model geometry, mesh and boundary conditions of the two-dimensional two-"
 "limb single pass model."
 msgstr "二维双支Single pass模型的几何结构、网格和边界条件"
 
-#: ../../source/Cookbooks/singlePass/index.rst:147
+#: ../../source/Cookbooks/singlePass/index.rst:143
 msgid ""
 "The temperature evolution and streamlines of the two-limb single pass "
 "model are shown below."
 msgstr "二维双支Single pass模型的温度演化和流线显示如下"
 
-#: ../../source/Cookbooks/singlePass/index.rst:170
+#: ../../source/Cookbooks/singlePass/index.rst:164
 msgid ""
 "The temperature evolution and streamlines of the two-limb single pass "
 "model are in :numref:`fig:singlepass_twolimb:result_T`."
 msgstr "二维双支Single pass模型的温度演化和流线见\\ :numref:`fig:singlepass_twolimb:result_T`\\ 。"
+
+#~ msgid "Mesh"
+#~ msgstr "网格"
+
+#~ msgid "BC"
+#~ msgstr "边界条件"
+
+#~ msgid "Interactive"
+#~ msgstr "交互式"
+
+#~ msgid "fixedValue and fixedFluxPressure"
+#~ msgstr ""
+
+#~ msgid "fixedValue and noFlux"
+#~ msgstr ""
+
+#~ msgid "fixedHeatFlux"
+#~ msgstr ""
+
+#~ msgid "fixedGradient"
+#~ msgstr ""
+
+#~ msgid "Temperature evolution"
+#~ msgstr "温度演化"
+
+#~ msgid "Streamlines and velocity arrows"
+#~ msgstr "流线和速度场箭头"
+
+#~ msgid "Mesh2"
+#~ msgstr ""
 
