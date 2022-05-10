@@ -88,3 +88,8 @@ it can do.
    Tutorial/index.rst
    Cookbooks/index.rst
    refs.rst
+
+.. toctree::
+   :hidden:
+
+   imprint.rst

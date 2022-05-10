@@ -104,6 +104,10 @@ html_theme_options = {
 html_context = {
     "menu_links": [
         (
+            '<i class="fa fa-stamp"></i> Imprint',
+            "https://www.hydrothermalfoam.info/manual/en/imprint.html",
+        ),
+        (
             '<i class="fa fa-envelope fa-fw"></i> Contact',
             "mailto:zguo@geomar.de",
             
@@ -133,11 +137,11 @@ html_context = {
             'https://hub.docker.com/r/zguo/hydrothermalfoam'
         ),
         (
-            '<img src="https://pypi.org/static/images/logo-small.6eef541e.svg" height=14px> <img src="https://img.shields.io/pypi/dm/scipyfoam?label=sciPyFoam" alt="sciPyFoam">',
+            '<img src="https://pypi.org/static/images/logo-small.95de8436.svg" height=14px> <img src="https://img.shields.io/pypi/dm/scipyfoam?label=sciPyFoam" alt="sciPyFoam">',
             'https://pypi.org/project/sciPyFoam/'
         ),
         (
-            '<img src="https://pypi.org/static/images/logo-small.6eef541e.svg" height=14px> <img src="https://img.shields.io/pypi/dm/pyswEOS?label=pyswEOS" alt="sciPyFoam">',
+            '<img src="https://pypi.org/static/images/logo-small.95de8436.svg" height=14px> <img src="https://img.shields.io/pypi/dm/pyswEOS?label=pyswEOS" alt="sciPyFoam">',
             'https://pypi.org/project/pyswEOS/'
         ),
     ],
